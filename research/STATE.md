@@ -10,8 +10,8 @@ Restart checkpoint. Read this first in every session.
 | Phase | idle; the next `go` starts iteration 8 |
 | Branch | `moe-gpu-optimize` |
 | Last code commit | the EXP-0007 commit (iteration 7), on `b2586549c` |
-| Upstream base | `cddaa915a`, through merge `10c477876` (2026-11-25); the router moved, so B1's references and the four traces are new (BENCHMARKS.md) |
-| Build | rebuilt 2026-11-25 00:46 local time from the merge's tree, just before it was committed (its build info names the parent `980791788`); no source has changed since |
+| Upstream base | `08cd108a1`, merged 2026-12-02 (was `cddaa915a` via `10c477876`); the router did not move, B1's `cddaa915a` references and the four traces stand |
+| Build | rebuilt 2026-12-02 from the merged tree before the merge was committed (its build info names the parent `331eee23a`); no source has changed since |
 | Tree | clean after the merge check commit; nothing pushed |
 
 ## Last completed iteration
@@ -59,7 +59,24 @@ about 19968 MiB available at launch, held by a balloon (19880 to 20028;
 processes' memory to the pagefile again; desktop apps may page back in slowly
 for a while.
 
-## Previous step: the upstream merge check of `10c477876` (2026-11-25)
+## Previous step: the merge of upstream `08cd108a1` (2026-12-02)
+
+222 upstream commits; two conflicts, both mechanical (the cache's tensor count
+with upstream's new quant scales, and the moe-cache-tune.py trace variable).
+Checked in `research/results/baseline/rebase-08cd108a1/` before committing:
+
+- **Router check passed**: all 14 B1 rows identical to the `cddaa915a`
+  references; the traces stay valid.
+- **B3 14 of 14**, all 15 outputs byte-identical to the `10c477876` check's.
+- test-backend-ops MUL_MAT_ID 1099 of 1099. Buffer sizes unchanged.
+- **Decode: no change detected** (runs 2-8 +1.8%, inside the 2.6% spread;
+  the first run sat apart again).
+- A five-reviewer read-only review of the merged tree found nothing
+  (`review.md`): ggml and the graph code are identical to upstream, quant
+  scales are uploaded on every slot fill of the fork's policy, and the
+  scheduler's new async input copies skip host weights.
+
+## Earlier: the upstream merge check of `10c477876` (2026-11-25)
 
 Merge `10c477876` of upstream `cddaa915a`, keeping the branch's eviction policy
 over upstream's ClassLRU (#31233), checked in

@@ -1,0 +1,7 @@
+merge   : 331eee23a (research: record the check of upstream merge 10c477876)
+merging : 08cd108a1 into 331eee23a
+model   : C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+avail   : 12426 MiB
+game    : no VIractal.exe
+started : 2026-12-02T15:51:47Z
+finished: 2026-12-02T16:18:05Z

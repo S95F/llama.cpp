@@ -898,6 +898,14 @@ crossover is unchanged in size (+10.3 points at 586 MiB, +28.6 at 528).
 Earlier simulated tables were computed on the old traces; their conclusions
 were not re-checked on the new ones.
 
+**Passed after the merge of upstream `08cd108a1`** (222 commits, 2026-12-02,
+`research/results/baseline/rebase-08cd108a1/`): all 14 B1 rows, both arms at
+seven sizes, identical to the `cddaa915a` references to the integer counts, and
+B3's 15 outputs byte-identical to the `10c477876` check's. So the four traces
+re-collected at `10c477876` stay valid. This merge brought quant scales into
+the cache (#28898, none for this model) and async host input copies in the
+scheduler (#30685, which skip host weights).
+
 ## Resolved: the simulated tables hold on `d854d98b`, and on every base through `a91eab67d` for the `prompt` trace (the router check; the other three traces assumed); `cddaa915a` moved the router again (see above)
 
 **Level 1.** EXP-0001 settled this. Upstream's own commits between `78a8ae1` and

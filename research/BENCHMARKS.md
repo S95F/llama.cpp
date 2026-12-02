@@ -46,7 +46,7 @@ so above the crossover, where the shipping policy does not sample, it differs
 from both (EXP-0003's `s16` rows at 1024 and 2048 MiB). Sweep `mib` over
 `256,384,528,586,645,1024,2048`. 255 tokens are generated after the first.
 
-### Reference, base `cddaa915a` (merge `10c477876`, 2026-11-25)
+### Reference, base `cddaa915a` (merge `10c477876`, 2026-11-25; exact on `08cd108a1`)
 
 Source: `research/results/baseline/rebase-10c477876/b1.csv`. **Use this table
 from `10c477876` on; do not compare it with the older ones.** The router changed
@@ -92,7 +92,10 @@ policy is the sampled distance-weighted victim with 32 samples.
 is fully deterministic: if it reproduces the current reference (`60.25% /
 59733.91 MiB` since `10c477876`; `61.38% / 58033.62 MiB` before) the traces are
 still valid for the new base. It has reproduced exactly across `d854d98b`,
-`a4699400e`, `5df437a57` (EXP-0004) and `2ca33f0d7`. On `2ca33f0d7` the whole
+`a4699400e`, `5df437a57` (EXP-0004) and `2ca33f0d7`, and the new reference
+across the merge of upstream `08cd108a1` (2026-12-02), where all 14 rows of the
+`cddaa915a` table reproduced to the integer counts
+(`research/results/baseline/rebase-08cd108a1/b1.csv`). On `2ca33f0d7` the whole
 shipping column reproduced to the integer counts, and the upstream column at
 528 and 2048 MiB, the two sizes run
 (`research/results/baseline/rebase-2ca33f0d7/b1.csv`).
@@ -177,6 +180,38 @@ Noise floor at 18 GiB free: **+-1.3%**. Absolute throughput is 10 to 15% higher
 than the 16.1 GiB session at every size. **The larger ratios in the 16.1 GiB
 table are not an improvement** - host memory pressure penalises whichever arm
 reads more bytes, which is the upstream arm, inflating the ratio.
+
+### Across the merge of upstream `08cd108a1`, 2048 MiB only, 2026-12-02
+
+The merged tree (built before the merge was committed) against the pre-merge
+`331eee23a` (built in a worktree at `C:\nsys\premerge_331eee23a`), same protocol
+as `10c477876` below, ABBA then BAAB, `GGML_CUDA_REGISTER_HOST=1` in both arms,
+18214 to 18474 MiB available, `VIractal.exe` not running and the GPU at 7 to 9%
+and about 18 W at every launch (`baseline/rebase-08cd108a1/bench.md`, per-rep
+samples in `bench.jsonl`, reduced by `summarize.py`). The B1 2048 MiB run's
+stdout and buffer sizes are identical across the merge
+(`buffers_across_merge.txt`).
+
+| | merged tok/s | pre-merge tok/s | change |
+|---|---:|---:|---:|
+| block 1 (ABBA) | 13.85 | 12.43 | +11.4% |
+| block 2 (BAAB) | 12.72 | 12.60 | +0.9% |
+| all eight runs | 13.28 | 12.52 | +6.1% |
+
+**No decode change detected across the merge.** The first process again sits
+apart, this time high (run 1, merged, 14.91; its reps 7.26, 15.99, 15.53,
+20.86 are the highest of all eight runs), as at `10c477876` (low) and
+`2ca33f0d7` (high): the first-run effect is now seen at three checks in both
+directions, so it is a property of the session, not of either build. Runs 2
+to 8: merged 12.74 (12.69 to 12.80), pre-merge 12.52 (12.38 to 12.70), +1.8%,
+inside the pre-merge runs' own 2.6% spread; this drops run 1 after seeing the
+data and is no longer order-balanced. Upstream's async host input copies
+(#30685) are a plausible source of a small gain, not tested.
+
+Absolute throughput is about half of the `10c477876` check's (12.5 against 28
+tok/s per run) at 2.1 to 2.6 GiB less available RAM (18.2 to 18.5 against 20.6
+to 20.9 GiB). Not investigated (OPEN_QUESTIONS.md Q20 is the standing question
+on these swings); do not mix the two sessions.
 
 ### Across the merge `10c477876`, 2048 MiB only, 2026-11-25
 
@@ -288,7 +323,12 @@ short of that.
 **Reference: all configurations byte-identical.** This is a pass/fail gate, not
 a measurement. Any difference is a bug.
 
-Last run on the merge `10c477876` (upstream `cddaa915a`): 14 of 14 OK,
+Last run on the merge of upstream `08cd108a1` (2026-12-02, before it was
+committed): 14 of 14 OK, `PIN_PROFILE` set, all 15 outputs byte-identical to
+cache-off and to the `10c477876` check's
+(`baseline/rebase-08cd108a1/b3_correctness_gpu256.txt`, `b3_across_merge.txt`).
+
+Before it, on the merge `10c477876` (upstream `cddaa915a`): 14 of 14 OK,
 `PIN_PROFILE` set, all 15 outputs byte-identical to cache-off
 (`baseline/rebase-10c477876/b3_correctness_gpu256.txt`). They differ from
 EXP-0007's pre-merge outputs from byte 535 on, all at the same place, because
@@ -313,7 +353,7 @@ against the CPU reference.
 
 A baseline build of upstream master does **not** currently exist for `d854d98b`
 or any later base, so the two `upstream-*` rows have not run on any of them,
-the current `cddaa915a` included.
+the current `08cd108a1` included.
 
 ## B4 - Prompt processing
 
@@ -612,6 +652,14 @@ Committed so far:
   review before the merge stayed in the session's local workflow log and is
   not committed.
 
+- `research/results/baseline/rebase-08cd108a1/` - the check of the merge of
+  upstream `08cd108a1`, named after the upstream base because it ran before the
+  merge was committed: B1 (`b1.csv`, identical to `rebase-10c477876`'s), B3 and
+  its diff against the `10c477876` outputs, test-backend-ops MUL_MAT_ID, the
+  buffer sizes and decode timing across the merge (`bench.sh`, `bench.md`,
+  `bench.jsonl`, `summarize.py`), and the record of a five-reviewer read-only
+  review of the merged tree (`review.md`, no findings). Logs in
+  `C:\nsys\rebase_08cd108a1` stay outside git.
 - `research/results/baseline/rebase-10c477876/` - the check of the upstream
   merge `10c477876`: B1 at seven sizes in both arms (`b1.csv`), B3 (first
   attempt, note, rerun) and its diff against EXP-0007's outputs,

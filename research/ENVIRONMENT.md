@@ -128,7 +128,7 @@ Other models on disk, none MoE, available if a dense control is needed:
 |---|---|
 | Working dir | `C:\code\llama.cpp-fork` |
 | Branch | `moe-gpu-optimize`, tracking `origin/moe-gpu-optimize` |
-| Upstream base | `cddaa915a` through merge `10c477876`, 2026-11-25 (was `a91eab67d` via `2ca33f0d7`, `63b4b303b` via `5df437a57`, and before that `a4699400e`, `d854d98b` and `78a8ae1`) |
+| Upstream base | `08cd108a1`, merged 2026-12-02 (was `cddaa915a` via `10c477876`, `a91eab67d` via `2ca33f0d7`, `63b4b303b` via `5df437a57`, and before that `a4699400e`, `d854d98b` and `78a8ae1`) |
 | `origin` | `https://github.com/S95F/llama.cpp.git` (the fork) |
 | `upstream` | `https://github.com/ggml-org/llama.cpp.git` |
 
