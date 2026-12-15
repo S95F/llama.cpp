@@ -21,6 +21,9 @@ NGEN=${NGEN:-64}
 NPROMPT=${NPROMPT:-512}
 SIZES=${SIZES:-384,528,645,1024,2048,3072}
 
+# the uploads read through mmap, as when these results were recorded (direct I/O is opt-in on this branch)
+export LLAMA_MOE_CACHE_DIRECT_IO=0
+
 mkdir -p "$OUT"
 echo "model   : $MODEL"
 echo "binaries: $BIN"
@@ -54,7 +57,7 @@ echo "== pp$NPROMPT =="
 echo "== pinning =="
 {
     echo "### pageable mmap (default)"
-    "$BIN/llama-bench" -m "$MODEL" -ngl 99 -ncmoe "$NCMOE" -mcmoe 1024 \
+    GGML_CUDA_REGISTER_HOST=0 "$BIN/llama-bench" -m "$MODEL" -ngl 99 -ncmoe "$NCMOE" -mcmoe 1024 \
         -n "$NGEN" -p 0 -r "$REPS" -t "$THREADS" -o md 2>&1
 
     for mib in 2048 4096 8192; do

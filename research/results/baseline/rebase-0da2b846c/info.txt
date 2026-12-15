@@ -1,0 +1,9 @@
+merge   : 0f2b8b12a (research: record the check of upstream merge 08cd108a1)
+merging : 0da2b846c into 0f2b8b12a
+pre     : C:/nsys/premerge_331eee23a/build/bin (0f2b8b12a)
+model   : C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+avail   : 16134 MiB
+game    : no VIractal.exe
+env     : GGML_CUDA_REGISTER_HOST=1 LLAMA_MOE_CACHE_DIRECT_IO=0
+started : 2026-12-15T02:50:48Z
+finished: 2026-12-15T03:14:00Z

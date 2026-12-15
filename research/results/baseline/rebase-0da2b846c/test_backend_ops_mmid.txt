@@ -1,0 +1,3 @@
+  1575/1575 tests passed
+  Backend CUDA0: OK
+exit 0

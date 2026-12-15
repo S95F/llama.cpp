@@ -26,6 +26,9 @@ export GGML_OP_OFFLOAD_MIN_BATCH=${GGML_OP_OFFLOAD_MIN_BATCH:-1}
 # only the rows that ask for it pin host experts, whatever the caller's environment says (EXP-0007)
 export GGML_CUDA_REGISTER_HOST=0
 
+# only the rows that ask for it read the uploaded experts with direct I/O (upstream 2ed8d0971; opt-in on this branch)
+export LLAMA_MOE_CACHE_DIRECT_IO=0
+
 mkdir -p "$OUT"
 rm -f "$OUT"/*.txt
 PROMPT=moe-bench/prompt.txt
@@ -79,6 +82,13 @@ if [ -n "${PIN_PROFILE:-}" ]; then
     LLAMA_MOE_PREFETCH=1 LLAMA_MOE_PIN_PROFILE="$PIN_PROFILE" run cache2048-pinprof-prefetch "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
     LLAMA_MOE_PREFETCH=2 LLAMA_MOE_PIN_PROFILE="$PIN_PROFILE" run cache2048-pinprof-prefetch2 "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
 fi
+
+# nor reading the uploaded experts with direct I/O, alone and next to experts pinned by profile or online (ranges with a pinned byte skip the reader)
+run cache2048-dio "$BIN" LLAMA_MOE_CACHE_DIRECT_IO=1 --moe-cache-mib 2048
+if [ -n "${PIN_PROFILE:-}" ]; then
+    LLAMA_MOE_CACHE_DIRECT_IO=1 LLAMA_MOE_PIN_PROFILE="$PIN_PROFILE" run cache2048-pinprof-dio "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
+fi
+LLAMA_MOE_CACHE_DIRECT_IO=1 LLAMA_MOE_PIN_ONLINE=16 run cache2048-pinonline-dio "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
 
 if [ -n "$BASE_BIN" ]; then
     run upstream-off  "$BASE_BIN" - --moe-cache-mib 0

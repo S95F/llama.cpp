@@ -4,15 +4,42 @@ Restart checkpoint. Read this first in every session.
 
 | | |
 |---|---|
-| Status | `COMPLETE` - iteration 7 complete; iteration 8 not started |
+| Status | `COMPLETE` - the merge check of upstream `0da2b846c` complete; iteration 8 not started |
 | Iteration | 7 (EXP-0007) complete |
 | Experiment ID | EXP-0007 (R12 batched prefetch, Q18 fault attribution, R16b one level), **Adopt** |
 | Phase | idle; the next `go` starts iteration 8 |
 | Branch | `moe-gpu-optimize` |
-| Last code commit | the EXP-0007 commit (iteration 7), on `b2586549c` |
-| Upstream base | `08cd108a1`, merged 2026-12-02 (was `cddaa915a` via `10c477876`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | rebuilt 2026-12-02 from the merged tree before the merge was committed (its build info names the parent `331eee23a`); no source has changed since |
-| Tree | clean after the merge check commit; nothing pushed |
+| Last code commit | the merge of upstream `0da2b846c` (its MoE cache conflicts resolved by hand); before it the EXP-0007 commit (iteration 7) |
+| Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
+| Build | rebuilt 2026-12-14 from the merged tree before the merge was committed (its build info names the parent `0f2b8b12a`) |
+| Tree | clean after the merge check commit |
+
+## Last step: the merge of upstream `0da2b846c` (2026-12-14)
+
+379 upstream commits merged on top of `0f2b8b12a` (tag
+`pre-upstream-merge-2026-12-14`). 18 conflict hunks, all in the MoE cache,
+resolved from a read-only mapping of both sides: the fork's policy everywhere;
+upstream's lookup within the graph (ClassLRU on the device) kept as dead code
+(`in_graph = false`); the fork's `pin_host_experts` the only code that
+registers host memory (explicit `GGML_CUDA_REGISTER_HOST` opt-in, although the
+backend now allows registration by default on Windows); upstream's direct-I/O
+reader opt-in (`LLAMA_MOE_CACHE_DIRECT_IO=1`, never for a range with a pinned
+byte). Paused once for a game before the runs. Checked in
+`research/results/baseline/rebase-0da2b846c/` before committing:
+
+- **Router check passed**: all 14 B1 rows identical to the `cddaa915a`
+  references, and the 2048 MiB selection trace equal on both builds at all
+  10201 lookups.
+- **B3 17 of 17**, three new direct-I/O rows included; the 15 outputs with a
+  pre-merge counterpart are byte-identical to the `08cd108a1` check's.
+- test-backend-ops MUL_MAT_ID 1575 of 1575; test-moe-cache-ops 14 of 14;
+  test-llama-archs `qwen35moe` 3 of 3 and `deepseek2` 6 of 6 (its three MoE
+  cache cases included), each with registration off and on.
+- **Decode: no change detected** (runs 2-8 +0.5%; the first run sat apart
+  again, high). The CUDA0 compute buffer grew from 501 to 537 MiB.
+- A four-lens read-only review with a skeptic per finding (`review.md`): one
+  copy-log gap fixed before the check; the direct-I/O reader skips ranges that
+  touch a page-rounded pinned edge, by design.
 
 ## Last completed iteration
 
@@ -59,7 +86,7 @@ about 19968 MiB available at launch, held by a balloon (19880 to 20028;
 processes' memory to the pagefile again; desktop apps may page back in slowly
 for a while.
 
-## Previous step: the merge of upstream `08cd108a1` (2026-12-02)
+## Earlier: the merge of upstream `08cd108a1` (2026-12-02)
 
 222 upstream commits; two conflicts, both mechanical (the cache's tensor count
 with upstream's new quant scales, and the moe-cache-tune.py trace variable).

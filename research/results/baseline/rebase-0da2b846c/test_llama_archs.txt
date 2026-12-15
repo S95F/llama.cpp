@@ -1,0 +1,24 @@
+== GGML_CUDA_REGISTER_HOST=0
+Summary: all 3 test(s) passed
+exit 0
+== GGML_CUDA_REGISTER_HOST=1
+Summary: all 3 test(s) passed
+exit 0
+== -a deepseek2, GGML_CUDA_REGISTER_HOST=0 (the archs with host experts and the MoE cache cases)
+|       deepseek2|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (6.94e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.65e-11)|
+|       deepseek2|                                                 Meta|   MoE|SKIP           |     SKIP|SKIP           |
+|       deepseek2|                                         Host experts|   MoE|  OK (6.94e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                            MoE cache|   MoE|  OK (1.68e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                               MoE cache, no eviction|   MoE|  OK (1.68e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                  MoE cache, non-host|   MoE|  OK (1.68e-08)|       OK|  OK (0.00e+00)|
+Summary: all 6 test(s) passed
+== -a deepseek2, GGML_CUDA_REGISTER_HOST=1 (the archs with host experts and the MoE cache cases)
+|       deepseek2|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (6.56e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.60e-11)|
+|       deepseek2|                                                 Meta|   MoE|SKIP           |     SKIP|SKIP           |
+|       deepseek2|                                         Host experts|   MoE|  OK (6.56e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                            MoE cache|   MoE|  OK (1.08e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                               MoE cache, no eviction|   MoE|  OK (1.08e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                  MoE cache, non-host|   MoE|  OK (1.08e-08)|       OK|  OK (0.00e+00)|
+Summary: all 6 test(s) passed

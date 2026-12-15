@@ -906,6 +906,21 @@ re-collected at `10c477876` stay valid. This merge brought quant scales into
 the cache (#28898, none for this model) and async host input copies in the
 scheduler (#30685, which skip host weights).
 
+**Passed after the merge of upstream `0da2b846c`** (379 commits, 2026-12-14,
+`research/results/baseline/rebase-0da2b846c/`): all 14 B1 rows identical to
+the integer counts, and the 2048 MiB selection trace equal on both builds at
+all 10201 lookups, so the router did not move and the four traces stay valid.
+B3 17 of 17. The merge brought three things that overlap this branch, each
+kept off or opt-in here. Upstream's lookup inside the graph (ClassLRU on the
+device, ade310008) is compiled but never runs; the fork plans on the host.
+Upstream's direct-I/O reader for misses (2ed8d0971 and follow-ups) runs only
+with `LLAMA_MOE_CACHE_DIRECT_IO=1` and never for a range with a pinned byte.
+Upstream's default pinning on Windows (`moe_cache_pins`, 90a6562cd) is never
+built, because the fork's `pin_host_experts` must be the only code that
+registers host memory: its table decides which uploads split at pinned edges.
+Upstream also made the backend's `GGML_CUDA_REGISTER_HOST` default to 1 on
+Windows, so harnesses now set it explicitly in every arm.
+
 ## Resolved: the simulated tables hold on `d854d98b`, and on every base through `a91eab67d` for the `prompt` trace (the router check; the other three traces assumed); `cddaa915a` moved the router again (see above)
 
 **Level 1.** EXP-0001 settled this. Upstream's own commits between `78a8ae1` and

@@ -46,7 +46,7 @@ so above the crossover, where the shipping policy does not sample, it differs
 from both (EXP-0003's `s16` rows at 1024 and 2048 MiB). Sweep `mib` over
 `256,384,528,586,645,1024,2048`. 255 tokens are generated after the first.
 
-### Reference, base `cddaa915a` (merge `10c477876`, 2026-11-25; exact on `08cd108a1`)
+### Reference, base `cddaa915a` (merge `10c477876`, 2026-11-25; exact on `08cd108a1` and `0da2b846c`)
 
 Source: `research/results/baseline/rebase-10c477876/b1.csv`. **Use this table
 from `10c477876` on; do not compare it with the older ones.** The router changed
@@ -95,7 +95,8 @@ still valid for the new base. It has reproduced exactly across `d854d98b`,
 `a4699400e`, `5df437a57` (EXP-0004) and `2ca33f0d7`, and the new reference
 across the merge of upstream `08cd108a1` (2026-12-02), where all 14 rows of the
 `cddaa915a` table reproduced to the integer counts
-(`research/results/baseline/rebase-08cd108a1/b1.csv`). On `2ca33f0d7` the whole
+(`research/results/baseline/rebase-08cd108a1/b1.csv`), and again across the
+merge of upstream `0da2b846c` (2026-12-14, `rebase-0da2b846c/b1.csv`). On `2ca33f0d7` the whole
 shipping column reproduced to the integer counts, and the upstream column at
 528 and 2048 MiB, the two sizes run
 (`research/results/baseline/rebase-2ca33f0d7/b1.csv`).
@@ -180,6 +181,29 @@ Noise floor at 18 GiB free: **+-1.3%**. Absolute throughput is 10 to 15% higher
 than the 16.1 GiB session at every size. **The larger ratios in the 16.1 GiB
 table are not an improvement** - host memory pressure penalises whichever arm
 reads more bytes, which is the upstream arm, inflating the ratio.
+
+### Across the merge of upstream `0da2b846c`, 2048 MiB only, 2026-12-14
+
+The merged tree (built before the merge was committed) against the pre-merge
+`0f2b8b12a` (built in the worktree at `C:\nsys\premerge_331eee23a`), same
+protocol as `08cd108a1` below, ABBA then BAAB, `GGML_CUDA_REGISTER_HOST=1` and
+`LLAMA_MOE_CACHE_DIRECT_IO=0` in both arms, 18465 to 19063 MiB available, no
+game running and the GPU at 0% and 24 to 26 W at every launch
+(`baseline/rebase-0da2b846c/bench.md`, `bench.jsonl`, `summarize.py`). The B1
+2048 MiB run's stdout is identical across the merge; the CUDA0 compute buffer
+grew from 501.00 to 537.00 MiB, every other buffer is unchanged
+(`buffers_across_merge.txt`).
+
+| | merged tok/s | pre-merge tok/s | change |
+|---|---:|---:|---:|
+| block 1 (ABBA) | 16.53 | 14.39 | +14.8% |
+| block 2 (BAAB) | 14.58 | 14.58 | -0.0% |
+| all eight runs | 15.55 | 14.49 | +7.4% |
+
+**No decode change detected across the merge.** The first process sits apart
+again, high (run 1, merged, 18.51; reps 10.68, 19.65, 18.37, 25.33), now seen at
+four checks. Runs 2 to 8: merged 14.56 (14.54 to 14.61), pre-merge 14.49 (14.38
+to 14.68), +0.5%, inside the pre-merge runs' own spread.
 
 ### Across the merge of upstream `08cd108a1`, 2048 MiB only, 2026-12-02
 
@@ -302,7 +326,10 @@ registration lands inside the 256 tokens (15000 MiB until `10c477876`, see
 below); `cache2048-prefetch` (pageable,
 `LLAMA_MOE_PREFETCH=1`), and with `PIN_PROFILE` also
 `cache2048-pinprof-prefetch` and `cache2048-pinprof-prefetch2` (modes 1 and 2
-around pinned experts; EXP-0007); and `upstream-off` and `upstream-2048` when a
+around pinned experts; EXP-0007); `cache2048-dio` (upstream's direct-I/O reader,
+`LLAMA_MOE_CACHE_DIRECT_IO=1`), `cache2048-pinonline-dio` and with
+`PIN_PROFILE` `cache2048-pinprof-dio` (the reader next to pinned experts; since
+the merge of upstream `0da2b846c`); and `upstream-off` and `upstream-2048` when a
 baseline build is given.
 
 **The script exports `GGML_CUDA_REGISTER_HOST=0`** (since EXP-0007), so only the
@@ -323,7 +350,13 @@ short of that.
 **Reference: all configurations byte-identical.** This is a pass/fail gate, not
 a measurement. Any difference is a bug.
 
-Last run on the merge of upstream `08cd108a1` (2026-12-02, before it was
+Last run on the merge of upstream `0da2b846c` (2026-12-14, before it was
+committed): 17 of 17 OK, `PIN_PROFILE` set, the three direct-I/O rows
+included; the 15 outputs that have a counterpart are byte-identical to the
+`08cd108a1` check's (`baseline/rebase-0da2b846c/b3_correctness_gpu256.txt`,
+`b3_across_merge.txt`).
+
+Before it, on the merge of upstream `08cd108a1` (2026-12-02, before it was
 committed): 14 of 14 OK, `PIN_PROFILE` set, all 15 outputs byte-identical to
 cache-off and to the `10c477876` check's
 (`baseline/rebase-08cd108a1/b3_correctness_gpu256.txt`, `b3_across_merge.txt`).
@@ -652,6 +685,15 @@ Committed so far:
   review before the merge stayed in the session's local workflow log and is
   not committed.
 
+- `research/results/baseline/rebase-0da2b846c/` - the check of the merge of
+  upstream `0da2b846c`, run before the merge was committed: B1 (`b1.csv`,
+  identical to `rebase-08cd108a1`'s), the 2048 MiB selection trace on both
+  builds (`trace_across_merge.txt`: all 10201 lookups equal), B3 and its diff
+  against the `08cd108a1` outputs, test-backend-ops MUL_MAT_ID,
+  test-moe-cache-ops, test-llama-archs (`qwen35moe`, `deepseek2`), the buffer
+  sizes and decode timing across the merge (`bench.sh`, `bench.md`,
+  `bench.jsonl`, `summarize.py`), and the record of a four-reviewer read-only
+  review (`review.md`). Logs in `C:\nsys\rebase_0da2b846c` stay outside git.
 - `research/results/baseline/rebase-08cd108a1/` - the check of the merge of
   upstream `08cd108a1`, named after the upstream base because it ran before the
   merge was committed: B1 (`b1.csv`, identical to `rebase-10c477876`'s), B3 and
