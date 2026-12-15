@@ -4,17 +4,43 @@ Restart checkpoint. Read this first in every session.
 
 | | |
 |---|---|
-| Status | `COMPLETE` - iteration 8 complete; iteration 9 not started |
-| Iteration | 8 (EXP-0008) complete |
-| Experiment ID | EXP-0008 (R14a pinned slot maps, the ClassLRU arm, the configuration log), **Reject** / **Adopt** |
-| Phase | idle; the next `go` starts iteration 9 |
+| Status | `COMPLETE` - iteration 9 complete; iteration 10 not started |
+| Iteration | 9 (EXP-0009) complete |
+| Experiment ID | EXP-0009 (R22: the hybrid policy as the default), **Adopt** |
+| Phase | idle; the next `go` starts iteration 10 |
 | Branch | `moe-gpu-optimize` |
-| Last code commit | the EXP-0008 commit (iteration 8), on the merge of upstream `0da2b846c` |
+| Last code commit | the EXP-0009 commit (iteration 9), on `4b5f15c6a` (EXP-0008) |
 | Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | rebuilt 2026-12-14 from the EXP-0008 tree (comment-only edits after the gate build) |
-| Tree | clean after the EXP-0008 commit |
+| Build | rebuilt 2026-12-14 23:58 local from the EXP-0009 tree (the gated build plus one comment) |
+| Tree | clean after the EXP-0009 commit |
 
 ## Last completed iteration
+
+**Iteration 9, EXP-0009, 2026-12-14 to 15: Adopt** R22, the hybrid as the
+default eviction: a group with slots for one token's experts or more plans with
+upstream's ClassLRU on the host, a smaller group with the sampled SLRU;
+`LLAMA_MOE_CACHE_POLICY=slru` or `classlru` forces one (anything else warns and
+uses the hybrid), and the load log gives each group's policy with its slots and
+experts per token.
+
+- B1 (`EXP-0009/gate.sh`): 32 of 32 hybrid traces exact group by group, four
+  prompts at eight sizes; `slru` and `lru` 14 of 14 identical to the
+  `cddaa915a` references. The hybrid ties at 256 to 586 MiB and wins on all
+  four prompts at 645 to 2048 MiB (+0.2 to +5.0 points, 0.3 to 8.4% fewer bytes).
+  **At 610 MiB it loses 0.84 points on `prompt_c`** (wins on the other three):
+  the hypothesis fails there as worded (Finding 14, R23).
+- Decode, no game: B2 at 2048 MiB +5.7% (blocks +5.2 and +6.3%); 1024 tokens at
+  1024 MiB -5.0% per token (both blocks); at 2048 MiB not decided (the hybrid
+  runs spread 46 to 57 ms, Q23). The first timing runs had Factorio running and
+  are kept apart (`invalid_game/`).
+- B3 22 of 22; test-backend-ops MUL_MAT_ID, test-moe-cache-ops and
+  test-llama-archs pass. Two review workflows: no functional defect; their
+  harness, warning, comment and doc findings fixed (among them the B1 and B2
+  recipes, which set an empty `LLAMA_MOE_CACHE_SAMPLE` when `sample` was unset).
+- Merge checks now run the router check with `LLAMA_MOE_CACHE_POLICY=slru`
+  (`60.25% / 59733.91 MiB`); the default gives `62.27% / 56705.45 MiB`.
+
+## Earlier: iteration 8
 
 **Iteration 8, EXP-0008, 2026-12-14**, the improvement step of the
 `0da2b846c` sync. A read-only workflow shortlisted changes to the fork's own
@@ -38,7 +64,7 @@ code; three were built and measured.
   and on) all pass. A three-lens review with a verifier per lens found no
   functional defect; its comment and harness findings were fixed.
 
-## Previous step: the merge of upstream `0da2b846c` (2026-12-14)
+## Earlier: the merge of upstream `0da2b846c` (2026-12-14)
 
 379 upstream commits merged on top of `0f2b8b12a` (tag
 `pre-upstream-merge-2026-12-14`). 18 conflict hunks, all in the MoE cache,
@@ -197,14 +223,15 @@ ENVIRONMENT.md.
 
 ## Exact next action on `go`
 
-Choose iteration 9 from ROADMAP priority 1, re-checked against the results:
+Choose iteration 10 from ROADMAP priority 1, re-checked against the results:
 
-- **R22 (needs the user's decision first):** ClassLRU above one token's
-  experts, the SLRU's sampled victim below. EXP-0008 measured ClassLRU ahead
-  on all four prompts from 586 MiB up and behind at 256-384. Ask the user
-  whether the default may change (they kept SLRU at the `10c477876` merge);
-  then a per-group rule in place of the variable, B1 on four traces (hardware
-  for `prompt`, replay for b, c, d), B3, and B2 at 2048 MiB against SLRU.
+- **R23 (offline first):** map the switch between ClassLRU and the SLRU near
+  one token's experts. Port the C++ LCG into `moe_sim.py`'s sampled SLRU so
+  that it is exact below the crossover, check it against EXP-0009's hardware
+  SLRU traces (`C:/nsys/exp0009/gate`, `C:/nsys/exp0008/policy4`), then sweep
+  the switch from 0.85 to 1.2 tokens' worth on four traces with one held out.
+- **Q23 (cheap):** the spread of the hybrid's 1024-token runs at 2048 MiB, with
+  the copy log and hard-fault counts.
 - **R12b (cheap, decides the default):** the probed prefetch where it has not
   run: unpinned cold (128 tokens, `pg-pq` against `pg-pf` and `pg`), unpinned
   warm (1024 tokens), profile pinning at 15000 MiB, and the story prompt
@@ -230,7 +257,10 @@ llama-bench rep checks (now with `GGML_CUDA_REGISTER_HOST` set explicitly).
 
 ## Pending benchmark commands
 
-None queued. `research/results/experiments/EXP-0008/runs.sh` is the light
+None queued. `research/results/experiments/EXP-0009/gate.sh` runs B1 on the
+four prompts with selection traces and checks every group against its policy
+(`decompose.py`), then B3 and the tests; `EXP-0009/bench.sh` is the decode A/B
+of two policies (B2 and 1024-token runs). `research/results/experiments/EXP-0008/runs.sh` is the light
 timeline harness (env.sh, eviction, Nsight, no balloon) with `analyze.py`;
 `gate.sh` runs B1 with the ClassLRU arm, B3 and the tests; `policy4.sh` the
 four-prompt policy comparison. `research/results/experiments/EXP-0007/runs.sh`

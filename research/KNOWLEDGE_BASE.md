@@ -714,6 +714,18 @@ shipping SLRU:
   points (1024 MiB, `prompt`); the shipping SLRU's dip at 645 MiB (31.23%,
   below 586's 32.04%) is part of that.
 - Host cost was not measured. R22 is the hybrid.
+- **EXP-0009 made the hybrid the default** (ClassLRU from one token's experts
+  per group up). Measured group by group on all four prompts, it ties below
+  the switch and wins at 645, 1024 and 2048 MiB, but at 610 MiB (the 36-layer
+  group at 1.035 tokens' worth of slots, ClassLRU; the 3-layer group SLRU in
+  both arms) it loses 0.84 points on `prompt_c` (+2.34, +0.25 and +0.08 on the
+  others). At 1.09 tokens' worth (645 MiB) ClassLRU wins on all four (+0.22
+  to +3.61). Group by group at 586 MiB (ClassLRU replayed offline on the
+  gate's traces, exact): +0.40 to +0.74 points in the 36-layer group at 0.99
+  tokens' worth, against the sampled SLRU, and -0.04 to -0.18 in the 3-layer
+  group at 0.92. So ClassLRU beats the sampled SLRU just below one token, and
+  just above it, where the SLRU no longer samples, the sign at 1.035 depends
+  on the prompt. Where the switch is best is not mapped (R23).
 
 ## Finding 15: a GPU-side wait is worth only the host's lead over the GPU
 
@@ -900,10 +912,12 @@ Level 1, all learned the hard way. FAILED_APPROACHES.md has the detail.
 generated text and therefore invalidates the traces - EXP-0001 spent a whole
 iteration establishing that after the `78a8ae1` to `d854d98b` move.
 
-There is a one-run check. **Run B1 at 2048 MiB and compare against
-`60.25% / 59733.91 MiB`** (since `10c477876`; `61.38% / 58033.62 MiB`
-before). Nothing samples at that size, so the figure is fully
-deterministic; if it reproduces, the traces are still valid.
+There is a one-run check. **Run B1 at 2048 MiB with
+`LLAMA_MOE_CACHE_POLICY=slru` and compare against `60.25% / 59733.91 MiB`**
+(since `10c477876`; `61.38% / 58033.62 MiB` before). Nothing samples at that
+size, so the figure is fully deterministic; if it reproduces, the traces are
+still valid. The hybrid default (EXP-0009) gives `62.27% / 56705.45 MiB` there,
+ClassLRU in every group, which is as deterministic.
 
 Done after the move to `a4699400e` (33 upstream commits, EXP-0003): **exact at
 both 1024 and 2048 MiB**, so that base did *not* move the router and no

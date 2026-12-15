@@ -20,11 +20,13 @@ with the missing test named).
 | EXP-0007 | 2026-11-01 | One `PrefetchVirtualMemory` call per layer over the missed experts' pages beats faulting them in one by one (R12); the pageable copies that fault are the ones not read for long (Q18); less launch headroom slows prefill and raises faults (R16b) | **Adopt** (opt-in `LLAMA_MOE_PREFETCH=2`, probed by working set). H1 falsified; H2-H4 hold | gate G: prefetch then copy 0.27x the faulting copy (cold, 3 experts); warm profile -2.59 ms (-6.2%), address order -1.74 (-3.9%), mode 1 -0.96 and +2.03; cold unpinned mode 1 -12.91 ms (-16.5%); 99.9% of the remaining faults are first reads since the load, re-reads essentially never fault; 1 GiB less headroom +0.5-0.6 s prefill, +0.93 ms warm; correctness 14/14 | [EXP-0007.md](experiments/EXP-0007.md) |
 | EXP-0008 | 2026-12-14 | After the merge of upstream `0da2b846c`: the slot maps in pinned memory save 1.2 to 1.6 ms per token warm (R14a); upstream's ClassLRU as a same-build B1 arm; a configuration log | **Reject** (pinned maps, removed); **Adopt** (opt-in `LLAMA_MOE_CACHE_POLICY=classlru`, the `env` log, `moe-bench/env.sh`) | pinned maps: map wait 28 -> 0.8 us but warm +1.0 to +2.5 ms per token (both reps), B2 +1.1% inside the spread; ClassLRU exact against its port at 7/7 sizes, beats the shipping SLRU 4/4 traces from 586 MiB up (+0.2 to +5.0 points), loses 4/4 at 256-384 (-0.7 to -2.8); B1 14/14 exact, correctness 19/19 | [EXP-0008.md](experiments/EXP-0008.md) |
 
-Next: **EXP-0009**, not chosen until the next `go`. ROADMAP priority 1 is now
-R22 (ClassLRU above one token's experts, needs the user's decision on the
-default policy), R12b (the probed prefetch unpinned, at 15000 MiB and on the
-story prompt, then the default) and R20 (read the never-read pageable experts
-off the decode thread). Not started; awaiting authorization.
+| EXP-0009 | 2026-12-15 | R22: ClassLRU in the groups with slots for one token's experts or more, the sampled SLRU below, as the default | **Adopt** (the hybrid default; `LLAMA_MOE_CACHE_POLICY=slru` or `classlru` forces one) | B1 32 of 32 traces exact group by group; ties at 256-586 MiB, wins 4/4 traces at 645-2048 (+0.2 to +5.0 points, 0.3 to 8.4% fewer bytes); 610 MiB -0.84 on `prompt_c` (hypothesis fails there); B2 2048 MiB +5.7% (both blocks); 1024 tokens at 1024 MiB -5.0%; B3 22/22 | [EXP-0009.md](experiments/EXP-0009.md) |
+
+Next: **EXP-0010**, not chosen until the next `go`. ROADMAP priority 1: R23
+(map the switch near one token's experts; first an exact offline SLRU), R12b
+(the probed prefetch unpinned, at 15000 MiB and on the story prompt, then the
+default) and R20 (read the never-read pageable experts off the decode thread).
+Not started; awaiting authorization.
 
 ## Dependency graph
 
@@ -68,6 +70,9 @@ EXP-0004  (timeline: no overlap; faults, staging, DMA)  DONE
 EXP-0008  (ClassLRU arm, exact against moe-cache-tune.py's port)  DONE
    ^-- B1 on hardware; prompts b, c, d re-traced by their shipping runs
    +-- R22 (ClassLRU above one token's experts, the sampled victim below)
+          +-- EXP-0009 (the hybrid default)  DONE
+                 +-- R23 (map the switch near one token's experts)
+                 +-- Q23 (spread of the 2048 MiB 1024-token runs)
 ```
 
 R4 (separate pinning from page residency) depends on EXP-0000 and on the

@@ -3,7 +3,23 @@
 Unresolved questions, missing evidence, and what it would take to settle each.
 Ordered by value, not by age. Q11 to Q14 are new from EXP-0004, Q15 to Q17 from
 EXP-0005, Q18 and Q19 from EXP-0006, Q20 from the 2026-11-01 merge check, Q21
-from EXP-0007, Q22 from EXP-0008.
+from EXP-0007, Q22 from EXP-0008, Q23 from EXP-0009.
+
+## Q23 - Why do the hybrid's 1024-token runs at 2048 MiB spread so much?
+
+**New, from EXP-0009.** At 2048 MiB, 1024 tokens, ABBA then BAAB, the hybrid
+(ClassLRU in every group there) ran 46.22, 48.71, 57.08 and 52.24 ms per token
+and the SLRU 50.18 to 51.42; the blocks disagree (-3.00 and +3.86 ms). At 1024
+MiB both arms are within 0.8 ms and the hybrid is 3.08 ms faster, and B2 at
+2048 MiB is +5.7% (blocks +5.2% and +6.3%). With the game running the 2048 MiB runs
+spread in both arms. Candidates, level 4: ClassLRU misses the less used
+experts, whose pageable pages (address-order pinning at the default cap covers
+7842 of 18760 MiB of host experts, the lowest addresses) are more often not resident (Q21), so its time depends on the page
+cache more than the SLRU's; or host time in ClassLRU's plan. Not checked.
+
+**To settle:** the same runs with the copy log (`LLAMA_MOE_COPY_LOG`: host time
+per fill) and the hard-fault count per run, 8 runs per arm; or with
+`LLAMA_MOE_PIN_MIB` at the budget, where no fill reads pageable memory.
 
 ## Q22 - Why does the host spend longer in `cudaMemcpyAsync` when the slot maps are pinned?
 
@@ -150,6 +166,13 @@ fills per rep, `-p 0 -n 64,64` (bench_r2.sh's shape without pp512: does a
 tg-only first test remove the second's staircase? its tokens differ, since the
 rand stream runs on), per-process page-fault counts, and each of these with
 `GGML_CUDA_REGISTER_HOST` set explicitly to 0 and to 1.
+
+**A data point (EXP-0009).** The same B2 configuration (2048 MiB, the SLRU,
+`GGML_CUDA_REGISTER_HOST=1`) ran at 14.16 tok/s with rep 1 at 7.6 in EXP-0008,
+after Nsight runs that evicted the model from the page cache before each run,
+and at 27.73 tok/s with rep 1 at 24.4 in EXP-0009, after more than 50 runs of
+the same model (residency not measured). That points at page residency (the first candidate above),
+level 3: the two sessions differ in more than that (builds, time of day).
 
 **Why it matters:** B2 means average over reps that, at 2048 MiB in a fresh
 process, differ up to 2.8x (other sizes untested), in proportions set by the rep

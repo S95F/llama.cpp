@@ -48,19 +48,22 @@ run() {
 # reference: cache disabled, this build
 run cache-off "$BIN" - --moe-cache-mib 0
 
-# cache on, above and below the one-token threshold, eviction auto / forced off
-run cache2048-lru    "$BIN" LLAMA_MOE_CACHE_SAMPLE=0  --moe-cache-mib 2048
+# cache on, above and below the one-token threshold, default eviction (ClassLRU above, the sampled SLRU below) and the SLRU with sampling off or forced on
+# at 610 MiB the 36-layer group is above the threshold and the 3-layer group below, so both policies plan in one run
 run cache2048-auto   "$BIN" -                         --moe-cache-mib 2048
-run cache528-lru     "$BIN" LLAMA_MOE_CACHE_SAMPLE=0  --moe-cache-mib 528
+run cache610-auto    "$BIN" -                         --moe-cache-mib 610
 run cache528-auto    "$BIN" -                         --moe-cache-mib 528
-run cache2048-s16    "$BIN" LLAMA_MOE_CACHE_SAMPLE=16 --moe-cache-mib 2048
+run cache528-lru     "$BIN" LLAMA_MOE_CACHE_SAMPLE=0  --moe-cache-mib 528
+LLAMA_MOE_CACHE_POLICY=slru run cache2048-lru "$BIN" LLAMA_MOE_CACHE_SAMPLE=0  --moe-cache-mib 2048
+LLAMA_MOE_CACHE_POLICY=slru run cache2048-s16 "$BIN" LLAMA_MOE_CACHE_SAMPLE=16 --moe-cache-mib 2048
 
 # victim scored by use count only, and a cache small enough to starve a group of slots
 run cache528-dist0   "$BIN" LLAMA_MOE_CACHE_DIST=0    --moe-cache-mib 528
 run cache256-auto    "$BIN" -                         --moe-cache-mib 256
 
-# pinned host expert pages must not change anything either
+# pinned host expert pages must not change anything either, with the fills of ClassLRU (1024 MiB) and of the sampled SLRU (528 MiB)
 run cache1024-pinned "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 1024
+run cache528-pinned  "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 528
 
 # nor pinning by expert, ordered by a selection trace (PIN_PROFILE, the LLAMA_MOE_CACHE_TRACE format)
 if [ -n "${PIN_PROFILE:-}" ]; then
@@ -80,8 +83,7 @@ if [ -n "${PIN_PROFILE:-}" ]; then
     LLAMA_MOE_PREFETCH=2 LLAMA_MOE_PIN_PROFILE="$PIN_PROFILE" run cache2048-pinprof-prefetch2 "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
 fi
 
-# nor upstream's ClassLRU eviction, above and below the one-token threshold
-run cache2048-classlru "$BIN" LLAMA_MOE_CACHE_POLICY=classlru --moe-cache-mib 2048
+# nor ClassLRU below the threshold (the SLRU above it is cache2048-lru: at 2048 MiB it samples in no group)
 run cache528-classlru  "$BIN" LLAMA_MOE_CACHE_POLICY=classlru --moe-cache-mib 528
 
 # nor reading the uploaded experts with direct I/O, alone and next to experts pinned by profile or online (ranges with a pinned byte skip the reader)
@@ -90,6 +92,10 @@ if [ -n "${PIN_PROFILE:-}" ]; then
     LLAMA_MOE_CACHE_DIRECT_IO=1 LLAMA_MOE_PIN_PROFILE="$PIN_PROFILE" run cache2048-pinprof-dio "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
 fi
 LLAMA_MOE_CACHE_DIRECT_IO=1 LLAMA_MOE_PIN_ONLINE=16 run cache2048-pinonline-dio "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
+
+# the rows above plan with ClassLRU in every group: the same upload paths with the fills of the sampled SLRU
+run cache528-prefetch "$BIN" LLAMA_MOE_PREFETCH=1 --moe-cache-mib 528
+LLAMA_MOE_CACHE_DIRECT_IO=1 LLAMA_MOE_PIN_ONLINE=16 run cache528-pinonline-dio "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 528
 
 if [ -n "$BASE_BIN" ]; then
     run upstream-off  "$BASE_BIN" - --moe-cache-mib 0

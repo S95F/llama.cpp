@@ -23,6 +23,8 @@ SIZES=${SIZES:-384,528,645,1024,2048,3072}
 
 # the uploads read through mmap, as when these results were recorded (direct I/O is opt-in on this branch)
 export LLAMA_MOE_CACHE_DIRECT_IO=0
+# and every group evicts with the SLRU, as before the hybrid default (EXP-0009); above one token's experts the hybrid uses ClassLRU, which LLAMA_MOE_CACHE_SAMPLE does not change
+export LLAMA_MOE_CACHE_POLICY=slru
 
 mkdir -p "$OUT"
 echo "model   : $MODEL"

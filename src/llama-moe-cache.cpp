@@ -49,7 +49,7 @@
 
 namespace {
 
-// fork: upstream's ClassLRU, kept verbatim so that the dead in-graph code compiles and later upstream edits merge; the groups evict with moe_cache_slru below, or with this on the host with LLAMA_MOE_CACHE_POLICY=classlru
+// fork: upstream's ClassLRU, kept verbatim so that the dead in-graph code compiles and later upstream edits merge; on the host it plans the groups with one token's experts or more, moe_cache_slru below plans the others (see LLAMA_MOE_CACHE_POLICY)
 // ClassLRU: one LRU list per frequency class, over the experts of a group of layers
 // slot_map[il][e] is the slot of expert e of layer il, n_slots or later if not cached, the host slot map tensor
 // CRF (combined recency and frequency) = uses of an expert, decayed with a half-life of N tokens, retained across evictions
@@ -1355,8 +1355,9 @@ struct llama_moe_cache::impl {
         size_t host_bytes = 0;
         int32_t n_slots = 0;
         moe_cache_slru slru; // fork: in place of upstream's lru member, the lookup within the graph is off (see in_graph in the constructor)
-        moe_cache_lru classlru; // fork: plans instead of slru with LLAMA_MOE_CACHE_POLICY=classlru, on the host only
+        moe_cache_lru classlru; // fork: plans instead of slru if use_classlru, on the host only
         bool use_classlru = false;
+        int32_t n_expert_token = 0; // fork: experts that one token selects in the layers of the group
         int32_t n_sample = 0;      // fork: the slru parameters, for the log
         int32_t max_protected = 0;
         bool use_dist = false;
@@ -1468,7 +1469,7 @@ struct llama_moe_cache::impl {
     std::vector<int32_t> ids;
     std::vector<moe_cache_slru::fill> fills;
     std::vector<moe_cache_slru::fill> cpu;
-    std::vector<moe_cache_lru::fill>  lru_fills; // fork: the plan of LLAMA_MOE_CACHE_POLICY=classlru, copied into fills and cpu
+    std::vector<moe_cache_lru::fill>  lru_fills; // fork: the plan of the groups with use_classlru, copied into fills and cpu
     std::vector<moe_cache_lru::fill>  lru_cpu;
 
     float    cpu_share = 0.0f;
@@ -1480,7 +1481,7 @@ struct llama_moe_cache::impl {
     std::vector<uint8_t> staging; // see read_upload
 
     // LLAMA_MOE_CACHE_TRACE_BIN: the selected experts of each slot lookup, in the binary format of scripts/moe-cache-tune.py
-    // (LLAMA_MOE_CACHE_TRACE is the CSV trace above); the script simulates ClassLRU eviction, not the policy of this branch
+    // (LLAMA_MOE_CACHE_TRACE is the CSV trace above); the script simulates ClassLRU eviction in every group, this branch evicts with moe_cache_slru in the groups below one token's experts
     FILE * trace_bin = nullptr;
 
     // slot maps in host memory
@@ -1644,21 +1645,25 @@ struct llama_moe_cache::impl {
             }
             write_trace_header(split_sum);
         }
-        // fork: the lookup within the graph (ggml_internal_cache_assign/book, upstream ade310008) runs upstream's ClassLRU on the device,
-        // not this branch's moe_cache_slru, so the host plans every ubatch in copy() and no group gets state on the device
+        // fork: the lookup within the graph (ggml_internal_cache_assign/book, upstream ade310008) is off: the groups below one token's experts plan with moe_cache_slru,
+        // and the fill paths of this branch (pinned ranges, prefetch, copy log) run on the host, so the host plans every ubatch in copy() and no group gets state on the device
         const bool in_graph = false;
         if (const char * env = getenv("LLAMA_MOE_CACHE_IN_GRAPH"); env != nullptr && atoi(env) != 0) {
             LLAMA_LOG_WARN("%s: LLAMA_MOE_CACHE_IN_GRAPH is ignored, this branch looks up the MoE cache on the host\n", __func__);
         }
 
-        // fork: LLAMA_MOE_CACHE_POLICY=classlru evicts with upstream's ClassLRU (#31233) instead of moe_cache_slru, to compare the two in one build
-        bool policy_classlru = false;
+        // fork: a group with one token's experts or more evicts with upstream's ClassLRU (#31233), a smaller group with moe_cache_slru and its sampled victim (EXP-0008)
+        // LLAMA_MOE_CACHE_POLICY=slru or classlru uses one of them for all groups
+        enum { POLICY_HYBRID, POLICY_SLRU, POLICY_CLASSLRU } policy = POLICY_HYBRID;
         if (const char * env = getenv("LLAMA_MOE_CACHE_POLICY"); env != nullptr && *env != '\0') {
-            policy_classlru = strcmp(env, "classlru") == 0;
-            if (!policy_classlru && strcmp(env, "slru") != 0) {
-                LLAMA_LOG_WARN("%s: unknown LLAMA_MOE_CACHE_POLICY=%s, using slru\n", __func__, env);
+            if (strcmp(env, "slru") == 0) {
+                policy = POLICY_SLRU;
+            } else if (strcmp(env, "classlru") == 0) {
+                policy = POLICY_CLASSLRU;
+            } else if (strcmp(env, "hybrid") != 0) {
+                LLAMA_LOG_WARN("%s: unknown LLAMA_MOE_CACHE_POLICY=%s, using hybrid\n", __func__, env);
             }
-            if (policy_classlru && (getenv("LLAMA_MOE_CACHE_SAMPLE") || getenv("LLAMA_MOE_CACHE_DIST") || getenv("LLAMA_MOE_CACHE_SLRU_RAMP"))) {
+            if (policy == POLICY_CLASSLRU && (getenv("LLAMA_MOE_CACHE_SAMPLE") || getenv("LLAMA_MOE_CACHE_DIST") || getenv("LLAMA_MOE_CACHE_SLRU_RAMP"))) {
                 LLAMA_LOG_WARN("%s: LLAMA_MOE_CACHE_SAMPLE, _DIST and _SLRU_RAMP do not apply to LLAMA_MOE_CACHE_POLICY=classlru\n", __func__);
             }
         }
@@ -1715,10 +1720,11 @@ struct llama_moe_cache::impl {
                 }
             }
             g.slru.init(model.layers.size(), n_expert, g.n_slots, max_protected, n_sample, use_dist ? g.layers.size() : 0);
+            g.n_expert_token = (int32_t) n_expert_token;
             g.n_sample      = n_sample;
             g.max_protected = max_protected;
             g.use_dist      = use_dist;
-            if (policy_classlru) {
+            if (policy == POLICY_CLASSLRU || (policy == POLICY_HYBRID && g.n_slots >= n_expert_token)) {
                 // slru keeps its state too: its slot maps and empty slot are the ones the large batches read (see copy_experts)
                 g.classlru.init(model.layers.size(), n_expert, g.n_slots);
                 g.use_classlru = true;
@@ -1732,6 +1738,10 @@ struct llama_moe_cache::impl {
         }
         if (n_tensors_host == 0) {
             throw std::runtime_error("MoE cache is too small to hold the experts of one token");
+        }
+        if (policy == POLICY_HYBRID && (getenv("LLAMA_MOE_CACHE_SAMPLE") || getenv("LLAMA_MOE_CACHE_DIST") || getenv("LLAMA_MOE_CACHE_SLRU_RAMP")) &&
+                std::none_of(groups.begin(), groups.end(), [](const group & g) { return g.n_slots > 0 && !g.use_classlru; })) {
+            LLAMA_LOG_WARN("%s: LLAMA_MOE_CACHE_SAMPLE, _DIST and _SLRU_RAMP apply only to the groups below one token's experts, and there are none (LLAMA_MOE_CACHE_POLICY=slru applies them to all groups)\n", __func__);
         }
 
         auto init_ctx = [](size_t n_tensors) {
@@ -1939,10 +1949,11 @@ struct llama_moe_cache::impl {
                         (double) g.n_slots/(g.layers.size()*n_expert_used));
                     if (g.n_slots > 0) {
                         if (g.use_classlru) {
-                            LLAMA_LOG_INFO("%s: %2zu layers, policy classlru\n", __func__, g.layers.size());
+                            LLAMA_LOG_INFO("%s: %2zu layers, policy classlru (%d slots, %d experts per token)\n", __func__,
+                                g.layers.size(), g.n_slots, g.n_expert_token);
                         } else {
-                            LLAMA_LOG_INFO("%s: %2zu layers, policy slru: %d sampled, %d protected, distance %s\n", __func__,
-                                g.layers.size(), g.n_sample, g.max_protected, g.use_dist ? "on" : "off");
+                            LLAMA_LOG_INFO("%s: %2zu layers, policy slru (%d slots, %d experts per token): %d sampled, %d protected, distance %s\n", __func__,
+                                g.layers.size(), g.n_slots, g.n_expert_token, g.n_sample, g.max_protected, g.use_dist ? "on" : "off");
                         }
                     }
                 }

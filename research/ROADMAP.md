@@ -188,6 +188,19 @@ not run unpinned or at 15000 MiB (R12b). KNOWLEDGE_BASE.md Finding 13.
 | Complexity | Small: the switch exists (`use_classlru` per group), it needs a per-group rule instead of the variable; B1, B3, the simulator's policy list. |
 | Risk | Low for correctness (the arm passes B3); it narrows the fork's policy claim to the sampled victim below one token's experts. Needs the user's decision: the default stayed SLRU at the `10c477876` merge. |
 | Cost | Low: about 21 B1 runs and one B2. |
+| Status | **Done in EXP-0009: Adopt, the default.** B1 ties at 256 to 586 MiB and wins on all four traces at 645 to 2048 MiB; B2 +5.7% at 2048 MiB; -5.0% per token at 1024 MiB. As worded the hypothesis fails at 610 MiB (outside B1's sweep): -0.84 points on `prompt_c`, +0.08 to +2.34 on the others. |
+
+### R23 - Map the switch between ClassLRU and the SLRU near one token's experts
+
+| | |
+|---|---|
+| Motivated by | EXP-0009: the hybrid switches at exactly one token's experts per group. Replayed offline group by group at 586 MiB, ClassLRU gains +0.40 to +0.74 points in the 36-layer group (0.99 tokens' worth, against the sampled SLRU) and loses 0.04 to 0.18 in the 3-layer group (0.92); on hardware it lost on one trace at 1.035 (610 MiB, against the SLRU without sampling) and won on all four at 1.09 (645 MiB). |
+| Hypothesis | A switch at about 0.95 tokens' worth gains +0.40 to +0.74 points at 586 MiB without a loss at the B1 sizes; just above one token neither policy wins on all traces. |
+| Falsifiable by | Any switch point that loses on a trace at a size where the current rule does not, in B1 at about 10 sizes from 0.85 to 1.2 tokens' worth. |
+| Expected gain | Small: up to about +0.7 points in a narrow band of sizes (about 560 to 625 MiB on this model: the 36-layer group from 274 to 287 slots, the 3-layer group at 23). |
+| Complexity | Low with an exact offline SLRU: port the LCG into `moe_sim.py`'s sampled SLRU (it uses Python's RNG now), check it against EXP-0009's hardware traces, then sweep offline; the rule is one comparison. |
+| Risk | Overfitting four prompts of one model: hold one trace out. |
+| Cost | Low: offline after the port, then one B1 check on hardware. |
 
 ### R12b - Probed prefetch where it has not run, then the default
 

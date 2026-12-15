@@ -1,0 +1,300 @@
+== the slru and lru arms against the cddaa915a references (research/results/baseline/rebase-10c477876/b1.csv)
+  slru  2048 MiB same
+  lru   2048 MiB same
+  slru  1024 MiB same
+  lru   1024 MiB same
+  slru   645 MiB same
+  lru    645 MiB same
+  slru   586 MiB same
+  lru    586 MiB same
+  slru   528 MiB same
+  lru    528 MiB same
+  slru   384 MiB same
+  lru    384 MiB same
+  slru   256 MiB same
+  lru    256 MiB same
+  14 of 14 rows identical
+-- prompt 2048 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   classlru trace: 10201 calls, same selections as the hybrid trace: yes
+   2048 MiB, 10201 calls
+     36 layers: 1005 slots for 288 experts per token -> classlru calls   9180 hits  46789 misses  26651, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 9180
+      1 layers:   26 slots for   8 experts per token -> classlru calls    255 hits    629 misses   1411, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 255
+      3 layers:   82 slots for  24 experts per token -> classlru calls    766 hits   3402 misses   2726, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 766
+   RESULT EXACT
+-- prompt 1024 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   classlru trace: 10201 calls, same selections as the hybrid trace: yes
+   1024 MiB, 10201 calls
+     36 layers:  502 slots for 288 experts per token -> classlru calls   9180 hits  34762 misses  38678, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 9180
+      1 layers:   12 slots for   8 experts per token -> classlru calls    255 hits    376 misses   1664, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 255
+      3 layers:   40 slots for  24 experts per token -> classlru calls    766 hits   2435 misses   3693, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 766
+   RESULT EXACT
+-- prompt 645 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   645 MiB, 9946 calls
+     36 layers:  315 slots for 288 experts per token -> classlru calls   9180 hits  25875 misses  47565, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   25 slots for  24 experts per token -> classlru calls    766 hits   1846 misses   4282, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 766
+   RESULT EXACT
+-- prompt 610 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   610 MiB, 9946 calls
+     36 layers:  298 slots for 288 experts per token -> classlru calls   9180 hits  24779 misses  48661, differ from the ClassLRU replay: 0, from the classlru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   23 slots for  24 experts per token -> slru     calls    766 hits   1730 misses   4398, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt 586 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   586 MiB, 9946 calls
+     36 layers:  286 slots for 288 experts per token -> slru     calls   9180 hits  23798 misses  49642, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   22 slots for  24 experts per token -> slru     calls    766 hits   1699 misses   4429, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt 528 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   528 MiB, 9946 calls
+     36 layers:  258 slots for 288 experts per token -> slru     calls   9180 hits  22068 misses  51372, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   20 slots for  24 experts per token -> slru     calls    766 hits   1541 misses   4587, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt 384 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   384 MiB, 9946 calls
+     36 layers:  187 slots for 288 experts per token -> slru     calls   9180 hits  17936 misses  55504, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   14 slots for  24 experts per token -> slru     calls    766 hits    971 misses   5157, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt 256 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   classlru trace: 9946 calls, same selections as the hybrid trace: yes
+   256 MiB, 9946 calls
+     36 layers:  124 slots for 288 experts per token -> slru     calls   9180 hits  13271 misses  60169, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:    9 slots for  24 experts per token -> slru     calls    766 hits    190 misses   5938, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_b 2048 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   2048 MiB, 10201 calls
+     36 layers: 1005 slots for 288 experts per token -> classlru calls   9180 hits  47938 misses  25502, differ from the ClassLRU replay: 0
+      1 layers:   26 slots for   8 experts per token -> classlru calls    255 hits    668 misses   1372, differ from the ClassLRU replay: 0
+      3 layers:   82 slots for  24 experts per token -> classlru calls    766 hits   3284 misses   2844, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_b 1024 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   1024 MiB, 10201 calls
+     36 layers:  502 slots for 288 experts per token -> classlru calls   9180 hits  37556 misses  35884, differ from the ClassLRU replay: 0
+      1 layers:   12 slots for   8 experts per token -> classlru calls    255 hits    463 misses   1577, differ from the ClassLRU replay: 0
+      3 layers:   40 slots for  24 experts per token -> classlru calls    766 hits   2377 misses   3751, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_b 645 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   645 MiB, 9946 calls
+     36 layers:  315 slots for 288 experts per token -> classlru calls   9180 hits  29456 misses  43984, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   25 slots for  24 experts per token -> classlru calls    766 hits   1733 misses   4395, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_b 610 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   610 MiB, 9946 calls
+     36 layers:  298 slots for 288 experts per token -> classlru calls   9180 hits  28464 misses  44976, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   23 slots for  24 experts per token -> slru     calls    766 hits   1734 misses   4394, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_b 586 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   586 MiB, 9946 calls
+     36 layers:  286 slots for 288 experts per token -> slru     calls   9180 hits  26969 misses  46471, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   22 slots for  24 experts per token -> slru     calls    766 hits   1666 misses   4462, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_b 528 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   528 MiB, 9946 calls
+     36 layers:  258 slots for 288 experts per token -> slru     calls   9180 hits  25670 misses  47770, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   20 slots for  24 experts per token -> slru     calls    766 hits   1556 misses   4572, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_b 384 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   384 MiB, 9946 calls
+     36 layers:  187 slots for 288 experts per token -> slru     calls   9180 hits  21433 misses  52007, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   14 slots for  24 experts per token -> slru     calls    766 hits   1036 misses   5092, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_b 256 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   256 MiB, 9946 calls
+     36 layers:  124 slots for 288 experts per token -> slru     calls   9180 hits  16357 misses  57083, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:    9 slots for  24 experts per token -> slru     calls    766 hits    209 misses   5919, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_c 2048 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   2048 MiB, 10201 calls
+     36 layers: 1005 slots for 288 experts per token -> classlru calls   9180 hits  50563 misses  22877, differ from the ClassLRU replay: 0
+      1 layers:   26 slots for   8 experts per token -> classlru calls    255 hits    599 misses   1441, differ from the ClassLRU replay: 0
+      3 layers:   82 slots for  24 experts per token -> classlru calls    766 hits   3545 misses   2583, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_c 1024 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   1024 MiB, 10201 calls
+     36 layers:  502 slots for 288 experts per token -> classlru calls   9180 hits  39215 misses  34225, differ from the ClassLRU replay: 0
+      1 layers:   12 slots for   8 experts per token -> classlru calls    255 hits    416 misses   1624, differ from the ClassLRU replay: 0
+      3 layers:   40 slots for  24 experts per token -> classlru calls    766 hits   2472 misses   3656, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_c 645 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   645 MiB, 9946 calls
+     36 layers:  315 slots for 288 experts per token -> classlru calls   9180 hits  29667 misses  43773, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   25 slots for  24 experts per token -> classlru calls    766 hits   1849 misses   4279, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_c 610 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   610 MiB, 9946 calls
+     36 layers:  298 slots for 288 experts per token -> classlru calls   9180 hits  28570 misses  44870, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   23 slots for  24 experts per token -> slru     calls    766 hits   1811 misses   4317, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_c 586 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   586 MiB, 9946 calls
+     36 layers:  286 slots for 288 experts per token -> slru     calls   9180 hits  27253 misses  46187, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   22 slots for  24 experts per token -> slru     calls    766 hits   1743 misses   4385, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_c 528 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   528 MiB, 9946 calls
+     36 layers:  258 slots for 288 experts per token -> slru     calls   9180 hits  26072 misses  47368, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   20 slots for  24 experts per token -> slru     calls    766 hits   1629 misses   4499, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_c 384 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   384 MiB, 9946 calls
+     36 layers:  187 slots for 288 experts per token -> slru     calls   9180 hits  21705 misses  51735, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   14 slots for  24 experts per token -> slru     calls    766 hits   1110 misses   5018, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_c 256 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   256 MiB, 9946 calls
+     36 layers:  124 slots for 288 experts per token -> slru     calls   9180 hits  16206 misses  57234, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:    9 slots for  24 experts per token -> slru     calls    766 hits    236 misses   5892, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_d 2048 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   2048 MiB, 10201 calls
+     36 layers: 1005 slots for 288 experts per token -> classlru calls   9180 hits  46204 misses  27236, differ from the ClassLRU replay: 0
+      1 layers:   26 slots for   8 experts per token -> classlru calls    255 hits    675 misses   1365, differ from the ClassLRU replay: 0
+      3 layers:   82 slots for  24 experts per token -> classlru calls    766 hits   3571 misses   2557, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_d 1024 MiB
+   slru trace: 10201 calls, same selections as the hybrid trace: yes
+   1024 MiB, 10201 calls
+     36 layers:  502 slots for 288 experts per token -> classlru calls   9180 hits  34891 misses  38549, differ from the ClassLRU replay: 0
+      1 layers:   12 slots for   8 experts per token -> classlru calls    255 hits    423 misses   1617, differ from the ClassLRU replay: 0
+      3 layers:   40 slots for  24 experts per token -> classlru calls    766 hits   2586 misses   3542, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_d 645 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   645 MiB, 9946 calls
+     36 layers:  315 slots for 288 experts per token -> classlru calls   9180 hits  26698 misses  46742, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   25 slots for  24 experts per token -> classlru calls    766 hits   1844 misses   4284, differ from the ClassLRU replay: 0
+   RESULT EXACT
+-- prompt_d 610 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   610 MiB, 9946 calls
+     36 layers:  298 slots for 288 experts per token -> classlru calls   9180 hits  25791 misses  47649, differ from the ClassLRU replay: 0
+      1 layers:   0 slots, not cached
+      3 layers:   23 slots for  24 experts per token -> slru     calls    766 hits   1823 misses   4305, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_d 586 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   586 MiB, 9946 calls
+     36 layers:  286 slots for 288 experts per token -> slru     calls   9180 hits  24514 misses  48926, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   22 slots for  24 experts per token -> slru     calls    766 hits   1767 misses   4361, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_d 528 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   528 MiB, 9946 calls
+     36 layers:  258 slots for 288 experts per token -> slru     calls   9180 hits  23361 misses  50079, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   20 slots for  24 experts per token -> slru     calls    766 hits   1627 misses   4501, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_d 384 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   384 MiB, 9946 calls
+     36 layers:  187 slots for 288 experts per token -> slru     calls   9180 hits  19587 misses  53853, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:   14 slots for  24 experts per token -> slru     calls    766 hits   1068 misses   5060, from the slru trace: 0 of 766
+   RESULT EXACT
+-- prompt_d 256 MiB
+   slru trace: 9946 calls, same selections as the hybrid trace: yes
+   256 MiB, 9946 calls
+     36 layers:  124 slots for 288 experts per token -> slru     calls   9180 hits  15061 misses  58379, from the slru trace: 0 of 9180
+      1 layers:   0 slots, not cached
+      3 layers:    9 slots for  24 experts per token -> slru     calls    766 hits    233 misses   5895, from the slru trace: 0 of 766
+   RESULT EXACT
+== every stdout against the hybrid run of the same prompt and size (must be the same) and of 2048 MiB
+  out_prompt_1024_hybrid: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_1024_lru: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_1024_slru: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_2048_hybrid: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_2048_lru: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_2048_slru: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_256_hybrid: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_256_lru: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_256_slru: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_384_hybrid: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_384_lru: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_384_slru: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_528_hybrid: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_528_lru: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_528_slru: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_586_hybrid: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_586_lru: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_586_slru: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_610_classlru: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_610_hybrid: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_610_slru: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_645_hybrid: same as 645 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_645_lru: same as 645 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_645_slru: same as 645 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_1024_hybrid: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_b_2048_hybrid: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_b_256_hybrid: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_384_hybrid: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_528_hybrid: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_586_hybrid: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_610_hybrid: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_610_slru: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_b_645_hybrid: same as 645 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_1024_hybrid: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_c_2048_hybrid: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_c_256_hybrid: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_384_hybrid: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_528_hybrid: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_586_hybrid: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_610_hybrid: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_610_slru: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_c_645_hybrid: same as 645 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_1024_hybrid: same as 1024 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_d_2048_hybrid: same as 2048 MiB hybrid, same from 2048 MiB hybrid
+  out_prompt_d_256_hybrid: same as 256 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_384_hybrid: same as 384 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_528_hybrid: same as 528 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_586_hybrid: same as 586 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_610_hybrid: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_610_slru: same as 610 MiB hybrid, differs from 2048 MiB hybrid
+  out_prompt_d_645_hybrid: same as 645 MiB hybrid, differs from 2048 MiB hybrid

@@ -43,7 +43,7 @@ enum llama_moe_cache_scale {
 
 // keeps recently and repeatedly used experts of MoE layers in CPU memory (host or other CPU buffers) in a device buffer
 // each layer has a slot map in host memory: when the scheduler copies it to the device, the copy callback uploads the missing experts
-// (this branch: the host plans every ubatch, with moe_cache_slru or with LLAMA_MOE_CACHE_POLICY=classlru upstream's ClassLRU; upstream's lookup within the graph is disabled)
+// (this branch: the host plans every ubatch, with upstream's ClassLRU in the groups with one token's experts or more and with moe_cache_slru in the others; upstream's lookup within the graph is disabled)
 class llama_moe_cache {
 public:
     // backends are all the backends of the context, each GPU gets its own cache of the given size for the layers assigned to it

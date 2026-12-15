@@ -1,0 +1,52 @@
+B2 at 2048 MiB (-p 0 -n 64 -r 4), tok/s
+seq arm      build      mean_ts  reps
+  1 hybrid   4b5f15c6a    12.54   10.39  13.41  12.79  13.58  (warm-up, not counted)
+  2 hybrid   4b5f15c6a    10.90    7.45  11.12  10.96  14.08
+  3 slru     4b5f15c6a    11.62    6.20  12.03  11.95  16.30
+  4 slru     4b5f15c6a    10.13    6.37  10.49  10.30  13.34
+  5 hybrid   4b5f15c6a    11.73    6.39  11.38  11.75  17.39
+  6 slru     4b5f15c6a    11.57    6.36  12.08  11.80  16.06
+  7 hybrid   4b5f15c6a    12.20    6.50  12.42  12.48  17.40
+  8 hybrid   4b5f15c6a    12.31    6.51  12.45  12.63  17.65
+  9 slru     4b5f15c6a    12.14    6.69  11.76  12.44  17.68
+hybrid   runs 4  mean  11.78  run sd  0.64  range 10.90 to 12.31
+slru     runs 4  mean  11.37  run sd  0.87  range 10.13 to 12.14
+block ABBA: hybrid  11.31  slru  10.87  change  +4.0%
+block BAAB: hybrid  12.25  slru  11.86  change  +3.4%
+rep 1: hybrid   6.71  slru   6.41  change  +4.8%
+rep 2: hybrid  11.84  slru  11.59  change  +2.2%
+rep 3: hybrid  11.96  slru  11.62  change  +2.9%
+rep 4: hybrid  16.63  slru  15.85  change  +4.9%
+all: hybrid  11.78  slru  11.37  change  +3.7%  (blocks +3.4% to +4.0%)
+
+1024 tokens (llama-completion), eval ms per token; lower is faster
+-- 2048 MiB
+   w10 hybrid    79.83 ms   1023 tokens  hit  64.85%  uploaded  212214.40 MiB  avail  19272 MiB  (warm-up, not counted)
+    11 hybrid    68.31 ms   1023 tokens  hit  64.85%  uploaded  212214.40 MiB  avail  18347 MiB
+    12 slru      65.78 ms   1023 tokens  hit  61.86%  uploaded  230127.88 MiB  avail  19431 MiB
+    13 slru      62.75 ms   1023 tokens  hit  61.86%  uploaded  230127.88 MiB  avail  19423 MiB
+    14 hybrid    64.95 ms   1023 tokens  hit  64.85%  uploaded  212214.40 MiB  avail  19286 MiB
+    15 slru      72.26 ms   1023 tokens  hit  61.86%  uploaded  230127.88 MiB  avail  19081 MiB
+    16 hybrid    69.63 ms   1023 tokens  hit  64.85%  uploaded  212214.40 MiB  avail  20222 MiB
+    17 hybrid    59.17 ms   1023 tokens  hit  64.85%  uploaded  212214.40 MiB  avail  19777 MiB
+    18 slru      68.43 ms   1023 tokens  hit  61.86%  uploaded  230127.88 MiB  avail  19867 MiB
+  hybrid  runs 4  mean   65.52 ms  run sd  4.67  range 59.17 to 69.63
+  slru    runs 4  mean   67.31 ms  run sd  4.04  range 62.75 to 72.26
+  block ABBA: hybrid   66.63  slru   64.27  change  +2.36 ms ( +3.7%)
+  block BAAB: hybrid   64.40  slru   70.34  change  -5.94 ms ( -8.5%)
+  all: hybrid   65.52  slru   67.31  change  -1.79 ms ( -2.7%)  (blocks -5.94 to +2.36 ms)
+-- 1024 MiB
+   w19 hybrid    70.98 ms   1023 tokens  hit  48.61%  uploaded  309429.86 MiB  avail  20323 MiB  (warm-up, not counted)
+    20 hybrid    69.96 ms   1023 tokens  hit  48.61%  uploaded  309429.86 MiB  avail  20605 MiB
+    21 slru      74.05 ms   1023 tokens  hit  44.08%  uploaded  336450.41 MiB  avail  20610 MiB
+    22 slru      72.73 ms   1023 tokens  hit  44.08%  uploaded  336450.41 MiB  avail  20568 MiB
+    23 hybrid    70.03 ms   1023 tokens  hit  48.61%  uploaded  309429.86 MiB  avail  20901 MiB
+    24 slru      73.26 ms   1023 tokens  hit  44.08%  uploaded  336450.41 MiB  avail  20874 MiB
+    25 hybrid    69.38 ms   1023 tokens  hit  48.61%  uploaded  309429.86 MiB  avail  20788 MiB
+    26 hybrid    69.21 ms   1023 tokens  hit  48.61%  uploaded  309429.86 MiB  avail  21057 MiB
+    27 slru      72.95 ms   1023 tokens  hit  44.08%  uploaded  336450.41 MiB  avail  20809 MiB
+  hybrid  runs 4  mean   69.64 ms  run sd  0.41  range 69.21 to 70.03
+  slru    runs 4  mean   73.25 ms  run sd  0.58  range 72.73 to 74.05
+  block ABBA: hybrid   70.00  slru   73.39  change  -3.39 ms ( -4.6%)
+  block BAAB: hybrid   69.29  slru   73.11  change  -3.81 ms ( -5.2%)
+  all: hybrid   69.64  slru   73.25  change  -3.60 ms ( -4.9%)  (blocks -3.81 to -3.39 ms)

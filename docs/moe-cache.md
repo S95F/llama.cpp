@@ -11,7 +11,7 @@ The experts can also be in a CPU buffer that is not host memory, for example a b
 
 With the CUDA backend and host experts that are loaded into pinned memory (`-lm none`, `-lm mlock`, `-lm dio`), batches of up to 8 tokens look up the cache and copy the missing experts on the device, within the graph, without a round trip to the host per layer. This is used without a CPU share and not with mmap'd experts, also when they are pinned in place; `LLAMA_MOE_CACHE_IN_GRAPH=0` turns it off.
 
-Fork note: this branch does not look up the cache within the graph. That lookup runs upstream's ClassLRU on the device, while this branch evicts with its own SLRU (`moe_cache_slru`), so the host plans every ubatch and `LLAMA_MOE_CACHE_IN_GRAPH` is ignored (with a warning if it is set to a nonzero value).
+Fork note: this branch does not look up the cache within the graph. The host plans every ubatch and `LLAMA_MOE_CACHE_IN_GRAPH` is ignored (with a warning if it is set to a nonzero value). A group of layers with slots for at least the experts of one token evicts with upstream's ClassLRU, planned on the host; a smaller group evicts with this branch's SLRU (`moe_cache_slru`), whose victim is the least used of 32 sampled slots, weighted by the distance to its layer's next use. In EXP-0008 (four prompts, one model) the sampled victim had more hits at 0.4 and 0.6 tokens' worth of slots, ClassLRU from about one token's worth up.
 
 The cache hits run on the device. With `--moe-cache-cpu-share F` the CPU computes a share `F` of the misses while the device computes the hits and uploads the other misses into the cache. This is faster when the CPU reads the host experts faster than the device can upload them, for example with fast RAM, a PCIe 4 link or experts that are not in pinned memory. The host experts are pinned with `-lm none`, `-lm mlock` and `-lm dio`, unless `--no-host`. With the default `-lm auto` they are mmap'd, and with CUDA on Windows the cache pins the experts it caches in place, without a second copy, up to half of the RAM minus 4 GiB (divided among the GPUs in use). `-lm mmap`, `--no-host` or `GGML_CUDA_REGISTER_HOST=0` keeps them pageable. The device uploads pinned experts at the full speed of the link, so the CPU share often does not help then. Until the cache is full every miss is uploaded, so the cache fills as fast as without the CPU share. The best share depends on the machine, the model and the cache size.
 
@@ -50,7 +50,7 @@ It starts the server 6 times, at two cache sizes × shares 0, 0.5 and 0.95, and 
 
 From these runs it fits the upload and CPU speeds of the machine, then replays the routing of all the runs through a copy of the cache logic for other sizes and shares. It prints the measured speeds, the predicted t/s and the recommended arguments: the lowest share within 5% of the fastest.
 
-Fork note: the script simulates upstream's ClassLRU eviction, not this branch's SLRU, and it writes its trace with `LLAMA_MOE_CACHE_TRACE_BIN`.
+Fork note: the script simulates upstream's ClassLRU eviction in every group, also in the groups below one token's experts that this branch evicts with its SLRU, and it writes its trace with `LLAMA_MOE_CACHE_TRACE_BIN`.
 
 - **Server command:** keep your own arguments (`-t`, `-c`, expert placement, load mode); the speeds and the free device memory depend on them.
 - **`--max-mib N`:** tunes a smaller cache than what fits on the device. The runs in `--out` are reused while the command stays the same, so trying another value is instant.
@@ -62,8 +62,8 @@ Environment variables of this branch, for measurement:
 
 | Variable | |
 |---|---|
-| `LLAMA_MOE_CACHE_POLICY=classlru` | evicts with upstream's ClassLRU, planned on the host, instead of this branch's SLRU (`slru`, the default); the three variables below do not apply to it |
-| `LLAMA_MOE_CACHE_SAMPLE=N` | number of slots sampled for the eviction victim, `0` restores plain LRU eviction |
+| `LLAMA_MOE_CACHE_POLICY=slru` or `classlru` | evicts with one policy in every group instead of choosing by the slots of the group (`hybrid`, the default); the three variables below apply only to the groups that evict with the SLRU |
+| `LLAMA_MOE_CACHE_SAMPLE=N` | number of slots sampled for the eviction victim, `0` restores plain LRU eviction (by default 32 below one token's experts, 0 above) |
 | `LLAMA_MOE_CACHE_DIST=0` | scores the victim by use count only, without the distance to its next use |
 | `LLAMA_MOE_CACHE_SLRU_RAMP=0` | restores the fixed 50/50 split of the protected and probation segments |
 | `LLAMA_MOE_CACHE_LOG=N` | logs the cache stats every N slot-map copies |

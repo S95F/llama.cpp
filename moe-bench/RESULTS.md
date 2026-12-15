@@ -10,6 +10,11 @@ This file stays the primary record for everything measured so far. The ongoing
 research record lives in [`research/`](../research/); start at
 [`research/STATE.md`](../research/STATE.md).
 
+Every "branch default" here is the SLRU in every group. Since EXP-0009 the
+default is a hybrid (upstream's ClassLRU in the groups with slots for one
+token's experts or more, the SLRU below), so `run-bench.sh` sets
+`LLAMA_MOE_CACHE_POLICY=slru` to reproduce these numbers.
+
 Sections 1 to 11 are the original measurements, taken with the branch based on
 upstream `78a8ae1`. The branch was later rebased onto `d854d98b`; section 12
 re-runs them there and reports which numbers moved and why.

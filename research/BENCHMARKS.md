@@ -30,21 +30,34 @@ come from B7.
 The primary benchmark. Exact, machine-load independent.
 
 ```sh
-LLAMA_MOE_CACHE_SAMPLE=$sample ./build/bin/llama-completion \
+env ${policy:+LLAMA_MOE_CACHE_POLICY=$policy} ${sample:+LLAMA_MOE_CACHE_SAMPLE=$sample} ./build/bin/llama-completion \
     -m "$MODEL" -ngl 99 -ncmoe 40 --moe-cache-mib "$mib" \
     -c 2048 -n 256 -f moe-bench/prompt.txt --temp 0 --seed 1 \
     -t 8 --no-warmup -no-cnv -v < /dev/null 2>&1 | grep -E "ubatch <= 8" | tail -1
 ```
 
-`LLAMA_MOE_CACHE_SAMPLE=0` is the plain LRU arm (the sampled victim off); unset
-is the shipping branch arm (32 samples). Through base `a91eab67d` the LRU arm was
-byte-for-byte upstream's policy, which is why the older tables call it
-"upstream". Upstream has since moved to ClassLRU (#31233), which the branch does
-not build (merge `10c477876` kept the branch's policy), so from `cddaa915a` on
-the arm is labelled `lru`, not upstream. `16` forces 16 samples at every size,
-so above the crossover, where the shipping policy does not sample, it differs
-from both (EXP-0003's `s16` rows at 1024 and 2048 MiB). Sweep `mib` over
-`256,384,528,586,645,1024,2048`. 255 tokens are generated after the first.
+Leave a variable out rather than set it empty: an empty `LLAMA_MOE_CACHE_SAMPLE`
+counts as 0, which turns the sampled victim off. From EXP-0009 the shipping arm
+is the hybrid (`policy` and `sample` unset):
+ClassLRU in the groups with slots for one token's experts or more, the sampled
+SLRU below. The arms of the tables below that are not marked otherwise ran
+before it, and they are reproduced with `LLAMA_MOE_CACHE_POLICY=slru`: their
+"shipping" column is the `slru` arm, their `lru` column `slru` with
+`LLAMA_MOE_CACHE_SAMPLE=0`.
+
+With `LLAMA_MOE_CACHE_POLICY=slru`, `LLAMA_MOE_CACHE_SAMPLE=0` is the plain
+LRU arm (the sampled victim off) and no `sample` is the shipping arm before
+EXP-0009 (32 samples below the crossover). Through base `a91eab67d` the LRU arm
+was byte-for-byte upstream's policy, which is why the older tables call it
+"upstream". Upstream has since moved to ClassLRU (#31233); merge `10c477876`
+kept the branch's policy, so from `cddaa915a` on the arm is labelled `lru`, not
+upstream, and from EXP-0008 ClassLRU is an arm of its own (`classlru`). `16`
+with `slru` forces 16 samples at every size, so above the crossover, where the
+SLRU does not sample, it differs from both (EXP-0003's `s16` rows at 1024 and
+2048 MiB). Under the hybrid the sample variables reach only the groups below
+one token's experts, and under `classlru` no group. Sweep `mib` over `256,384,528,586,645,1024,2048` (EXP-0009
+adds 610 MiB, where the hybrid runs both policies). 255 tokens are generated
+after the first.
 
 ### Reference, base `cddaa915a` (merge `10c477876`, 2026-11-25; exact on `08cd108a1` and `0da2b846c`)
 
@@ -69,10 +82,36 @@ counts. The shipping policy's gain below the crossover is the same size as on
 the old base (+10.3 points at 586 MiB, +28.6 at 528).
 
 **The router check is now `60.25% / 59733.91 MiB` (hits 49165, misses 32443)**
-at 2048 MiB. The simulator reproduces it exactly from this base's trace
+at 2048 MiB, with `LLAMA_MOE_CACHE_POLICY=slru` from EXP-0009 on. The simulator reproduces it exactly from this base's trace
 (`moe_sim.py slru-ramp`), and reproduces the old `61.38%` from EXP-0001's old
 trace, so the port of the policy through the merge is faithful and the change
 is in the routing.
+
+### Reference, hybrid default, base `0da2b846c` plus EXP-0009
+
+Source: `research/results/experiments/EXP-0009/b1.csv`, the arms unset
+(hybrid) and `LLAMA_MOE_CACHE_POLICY=slru`. Every hybrid row is exact group by
+group: its ClassLRU groups against `moe-cache-tune.py`'s replay and the
+hardware ClassLRU traces, its SLRU groups against the hardware SLRU traces
+(`b1_check.txt`). At 256 to 586 MiB it is the `slru` row, at 645 MiB and up
+the ClassLRU row below. 610 MiB is the size where the groups use different
+policies.
+
+| cache MiB | hybrid (shipping) | hits / misses | `slru` | policy per group (36 / 1 / 3 layers) |
+|---:|---:|---:|---:|---|
+| 256 | 16.92% / 120607.58 MiB | 13461 / 66107 | 16.92% | SLRU / - / SLRU |
+| 384 | 23.76% / 110632.98 MiB | 18907 / 60661 | 23.76% | SLRU / - / SLRU |
+| 528 | 29.67% / 102034.90 MiB | 23609 / 55959 | 29.67% | SLRU / - / SLRU |
+| 586 | 32.04% / 98591.91 MiB | 25497 / 54071 | 32.04% | SLRU / - / SLRU |
+| 610 | 33.32% / 96753.55 MiB | 26509 / 53059 | 30.98% | ClassLRU / - / SLRU |
+| 645 | 34.84% / 94541.39 MiB | 27721 / 51847 | 31.23% | ClassLRU / - / ClassLRU |
+| 1024 | 46.04% / 80940.91 MiB | 37573 / 44035 | 41.06% | ClassLRU / ClassLRU / ClassLRU |
+| 2048 | 62.27% / 56705.45 MiB | 50820 / 30788 | 60.25% | ClassLRU / ClassLRU / ClassLRU |
+
+The other three prompts (`b1_table.md`): the hybrid ties at 256 to 586 MiB by
+construction, wins on all four from 645 MiB up, and at 610 MiB wins on three
+and loses 0.84 points on `prompt_c` (EXPERIMENTS EXP-0009, KNOWLEDGE_BASE.md
+Finding 14).
 
 ### ClassLRU arm, base `0da2b846c` (EXP-0008)
 
@@ -110,7 +149,9 @@ policy is the sampled distance-weighted victim with 32 samples.
 | 1024 | 41.36% | 41.36% / 87882.56 MiB | byte-identical |
 | 2048 | 61.38% | 61.38% / 58033.62 MiB | byte-identical |
 
-**The 2048 MiB row is the standard rebase check.** Nothing samples there, so it
+**The 2048 MiB row is the standard rebase check**, with
+`LLAMA_MOE_CACHE_POLICY=slru` since EXP-0009 (the default there is ClassLRU in
+every group, `62.27% / 56705.45 MiB`, as deterministic). Nothing samples there, so it
 is fully deterministic: if it reproduces the current reference (`60.25% /
 59733.91 MiB` since `10c477876`; `61.38% / 58033.62 MiB` before) the traces are
 still valid for the new base. It has reproduced exactly across `d854d98b`,
@@ -158,10 +199,14 @@ Source: RESULTS.md section 5.
 ## B2 - Generation throughput sweep
 
 ```sh
-LLAMA_MOE_CACHE_SAMPLE=$sample ./build/bin/llama-bench \
+env ${policy:+LLAMA_MOE_CACHE_POLICY=$policy} ${sample:+LLAMA_MOE_CACHE_SAMPLE=$sample} ./build/bin/llama-bench \
     -m "$MODEL" -ngl 99 -ncmoe 40 -mcmoe 384,528,586,645,1024,2048 \
     -n 64 -p 0 -r 4 -t 8 -o md
 ```
+
+The references below ran before the hybrid default (EXP-0009): reproduce them
+with `LLAMA_MOE_CACHE_POLICY=slru`, since above one token's experts the hybrid
+evicts with ClassLRU, which `LLAMA_MOE_CACHE_SAMPLE` does not change.
 
 **Must be order-balanced**: run the LRU arm (`LLAMA_MOE_CACHE_SAMPLE=0`,
 "upstream" in the tables below) first then the branch arm, then the reverse, and take the mean of the two passes. An unbalanced sweep showed the
@@ -203,6 +248,17 @@ Noise floor at 18 GiB free: **+-1.3%**. Absolute throughput is 10 to 15% higher
 than the 16.1 GiB session at every size. **The larger ratios in the 16.1 GiB
 table are not an improvement** - host memory pressure penalises whichever arm
 reads more bytes, which is the upstream arm, inflating the ratio.
+
+### The hybrid default against `LLAMA_MOE_CACHE_POLICY=slru`, 2048 MiB only, 2026-12-15 (EXP-0009)
+
+One binary, ABBA then BAAB after one run that is not counted,
+`GGML_CUDA_REGISTER_HOST=1`, 20149 to 20372 MiB available, GPU idle 2 to 3% at
+every launch, no game. Hybrid 29.32 tok/s (run sd 0.23), `slru` 27.73 (0.09):
+**+5.7%**, blocks +5.2% and +6.3%, every rep faster. More than 50 runs of the
+same model came before (most likely in the page cache; not measured): the `slru` arm is EXP-0008's B2 configuration and ran
+at 27.73 tok/s against 14.16 then (Q20), so compare arms within a session only.
+`research/results/experiments/EXP-0009/bench_summary.txt`, which also has the
+1024-token runs at 2048 and 1024 MiB.
 
 ### Across the merge of upstream `0da2b846c`, 2048 MiB only, 2026-12-14
 
@@ -339,8 +395,12 @@ OPEN_QUESTIONS.md Q20.
 
 Greedily decodes 256 tokens (`NGEN`) of the same prompt under each
 configuration and diffs against `--moe-cache-mib 0`. Configurations:
-`cache2048-lru`, `cache2048-auto`, `cache2048-s16`, `cache528-lru`,
-`cache528-auto`, `cache528-dist0`, `cache256-auto`, `cache1024-pinned`;
+`cache2048-auto`, `cache610-auto` (since EXP-0009: ClassLRU in the 36-layer
+group and the sampled SLRU in the 3-layer group in one run), `cache528-auto`,
+`cache528-lru`, `cache2048-lru` and `cache2048-s16` (both with
+`LLAMA_MOE_CACHE_POLICY=slru` since EXP-0009, so that they still run the SLRU),
+`cache528-dist0`, `cache256-auto`, `cache1024-pinned`, `cache528-pinned`
+(EXP-0009: pinned uploads of the SLRU's fills);
 `cache2048-pinprof` when `PIN_PROFILE=<trace>` is set (profile pinning at the
 default cap); `cache2048-pinonline` (online pinning after 16 passes, default
 cap) and `cache2048-pinonline14000` (after 64 passes, 14000 MiB), so the
@@ -348,9 +408,12 @@ registration lands inside the 256 tokens (15000 MiB until `10c477876`, see
 below); `cache2048-prefetch` (pageable,
 `LLAMA_MOE_PREFETCH=1`), and with `PIN_PROFILE` also
 `cache2048-pinprof-prefetch` and `cache2048-pinprof-prefetch2` (modes 1 and 2
-around pinned experts; EXP-0007); `cache2048-classlru` and `cache528-classlru`
-(upstream's eviction, `LLAMA_MOE_CACHE_POLICY=classlru`; EXP-0008);
-`cache2048-dio` (upstream's direct-I/O reader,
+around pinned experts; EXP-0007); `cache528-classlru` (upstream's eviction
+below one token's experts, `LLAMA_MOE_CACHE_POLICY=classlru`; EXP-0008, whose
+`cache2048-classlru` is now `cache2048-auto`);
+`cache528-prefetch` and `cache528-pinonline-dio` (EXP-0009: the prefetch and
+the online pinning with the direct-I/O reader, with the SLRU's fills, since the
+2048 MiB rows plan with ClassLRU); `cache2048-dio` (upstream's direct-I/O reader,
 `LLAMA_MOE_CACHE_DIRECT_IO=1`), `cache2048-pinonline-dio` and with
 `PIN_PROFILE` `cache2048-pinprof-dio` (the reader next to pinned experts; since
 the merge of upstream `0da2b846c`); and `upstream-off` and `upstream-2048` when a
@@ -376,7 +439,11 @@ short of that.
 **Reference: all configurations byte-identical.** This is a pass/fail gate, not
 a measurement. Any difference is a bug.
 
-Last run in EXP-0008 (2026-12-14, on the merge of upstream `0da2b846c` with
+Last run in EXP-0009 (2026-12-15, the hybrid default): 22 of 22 OK,
+`PIN_PROFILE` set, with the four new rows; the 19 outputs with a counterpart
+are byte-identical to EXP-0008's (`experiments/EXP-0009/b3_correctness_gpu256.txt`).
+
+Before it, in EXP-0008 (2026-12-14, on the merge of upstream `0da2b846c` with
 its changes): 19 of 19 OK, `PIN_PROFILE` set, the two ClassLRU rows included;
 the 18 outputs with a counterpart are byte-identical to the merge check's
 (`experiments/EXP-0008/b3_correctness_gpu256.txt`).
@@ -439,7 +506,8 @@ GGML_CUDA_REGISTER_HOST=1 LLAMA_MOE_PIN_MIB=$mib ./build/bin/llama-bench \
     -m "$MODEL" -ngl 99 -ncmoe 40 -mcmoe 1024 -n 64 -p 0 -r 4 -t 8 -o md
 ```
 
-Run at a 1024 MiB cache, where the eviction change is inert. Reference table in
+Run at a 1024 MiB cache, where the eviction change is inert (the references
+predate EXP-0009: reproduce them with `LLAMA_MOE_CACHE_POLICY=slru`). Reference table in
 KNOWLEDGE_BASE.md Finding 4.
 
 **This is the noisiest benchmark here (+-25 to 45%) and it is confounded with
@@ -480,7 +548,8 @@ Policies implemented: `lru`, `slru50`, `slru-ramp`, `lfu`, `s3fifo`, `belady`,
   53248 / 28360, prompt_d 48715 / 32893, identical in both implementations.
   Uploaded bytes and VRAM match to the printed precision.
 
-2048 MiB is the size used for validation because the branch is inert there, so
+2048 MiB is the size used for validation (with `LLAMA_MOE_CACHE_POLICY=slru`
+since EXP-0009, as `slru-ramp` simulates the SLRU) because the branch is inert there, so
 the policy is fully deterministic and the agreement should be exact. **Below the
 crossover exact agreement is not expected**: the C++ uses a small LCG where the
 simulator uses Python's RNG, so the two draw different slot samples. EXP-0000
@@ -489,7 +558,7 @@ is a second difference: a cache group with no slots runs on the CPU, so hardware
 decodes a different text than the 2048 MiB traces from about token 110
 (EXP-0005, OPEN_QUESTIONS.md Q15).
 
-**After every rebase, run the router check** (B1 at 2048 MiB, KNOWLEDGE_BASE.md
+**After every rebase, run the router check** (B1 at 2048 MiB with `LLAMA_MOE_CACHE_POLICY=slru`, KNOWLEDGE_BASE.md
 "Standing practice") **and re-validate if it fails.** The traces are
 base-specific even though the simulator is not: upstream's own commits can
 change the router's top-8 and therefore the generated text. The check decodes
@@ -732,6 +801,13 @@ Committed so far:
   review before the merge stayed in the session's local workflow log and is
   not committed.
 
+- `research/results/experiments/EXP-0009/` - the hybrid default: the gate
+  (`gate.sh`: B1 on four prompts at eight sizes with traces, `decompose.py`
+  checking each group against its policy, B3, op and model tests; `b1.csv`,
+  `b1_check.txt`, `b1_table.md`) and the decode runs (`bench.sh`,
+  `summarize.py`, `bench.md`, `bench.jsonl`, `long.csv`, `bench_summary.txt`;
+  `invalid_game/` holds the first decode runs, taken with a game running).
+  Captures in `C:\nsys\exp0009` stay outside git.
 - `research/results/experiments/EXP-0008/` - the pinned slot-map B7 runs
   (`runs.sh`, `analyze.py` with `slotmap_gap.py` and `layer_path.py`,
   `analysis_slotmaps.txt`, per-run timelines, summaries and app logs), B2

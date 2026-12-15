@@ -25,7 +25,7 @@ the context's backends and one total `size` in bytes.
 | | |
 |---|---|
 | `device` | one GPU: its backend, buffer type, the host bytes of the layers it caches, and its `split` share of the total budget |
-| `group` | layers **on the same device with the same expert tensor layout**. Owns the device-side banks, the slot count, and one `moe_cache_slru` |
+| `group` | layers **on the same device with the same expert tensor layout**. Owns the device-side banks, the slot count, one `moe_cache_slru` and, if it plans with ClassLRU, one `moe_cache_lru` |
 | `layer` | its group index, a host-memory `slot_map` (`I32 [1, n_expert]`), and the host expert tensors in bank order |
 | `binding` | a view of a bank used in place of the host expert tensors in the graph |
 
@@ -87,6 +87,14 @@ both measured:
   summed over that group's layers.
 
 ### The replacement policy
+
+Since EXP-0009 a group with slots for one token's experts or more (`n_slots`
+at least the experts that one token selects in its layers) plans with
+upstream's ClassLRU (`moe_cache_lru`, kept verbatim from the merges and run on
+the host), and a smaller group with `moe_cache_slru` below.
+`LLAMA_MOE_CACHE_POLICY=slru` or `classlru` uses one of them in every group.
+Every group keeps its `moe_cache_slru`: its slot maps and empty slot are the
+ones the large batches read.
 
 `moe_cache_slru`, one per group. A segmented LRU over slots: two lists
 (probationary and protected), `is_protected` per slot, `n_protected` capped by
@@ -155,7 +163,8 @@ The first research contribution. Inside `moe_cache_slru`:
 
 Above the crossover `n_sample` is 0 and the code is the plain LRU, which was
 byte-for-byte upstream's until ClassLRU; B1 confirmed that on hardware to the
-hundredth of a MiB on every base through `a91eab67d`.
+hundredth of a MiB on every base through `a91eab67d`. Since EXP-0009 those
+groups plan with ClassLRU unless `LLAMA_MOE_CACHE_POLICY=slru`.
 
 ### Host expert page pinning (`c71dee331`)
 
@@ -293,7 +302,7 @@ At every MoE layer:
    line 1844).
 2. The copy callback reads the 8 selected ids back (32 bytes) and **synchronizes
    again** (`llama-moe-cache.cpp`, about line 846). The GPU is idle from here.
-3. The host plans hits and fills in the SLRU.
+3. The host plans hits and fills with the group's policy (ClassLRU or the SLRU).
 4. It issues one `cudaMemcpyAsync` per run of consecutive misses for each expert
    tensor, in the order gate, up, down, then the slot map, **all on the one
    compute stream**. From pageable memory each call is staged by the driver and
