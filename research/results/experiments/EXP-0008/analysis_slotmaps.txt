@@ -1,0 +1,82 @@
+== paged_r1: 1024 tokens in the trace, window 387..1022
+  impl: slot maps in pageable memory
+  register_ranges: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+  common_perf_print: prompt eval time =    3678.30 ms /    46 tokens (   79.96 ms per token,    12.51 tokens per second)
+  common_perf_print:        eval time =   49394.33 ms /  1023 runs   (   48.28 ms per token,    20.71 tokens per second)
+  llama_moe_cache: ubatch <= 8: hits = 202502, misses = 124866 (0 on the CPU), hit rate = 61.86%, uploaded = 230127.88 MiB
+  llama_moe_cache: large batches: 6306 uploads of uncached experts, 5718.87 MiB
+  stdout 4435 chars, sha256 a1559db2908f3b50
+wall 43.359 ms/token (23.06 tok/s)
+slot-map uploads 40.13/token, 80 of 25520 from pinned memory, duration p50 1.0 us mean 1.0 us
+pin->slotmap(pgb) queued n/token 15.77 mean   32.3 p50   28.1 us  0.509 ms/token
+slotmap->graph           n/token 39.82 mean    4.4 p50    2.6 us  0.176 ms/token
+pgb->slotmap(pgb) queued n/token 20.47 mean   28.8 p50   23.1 us  0.589 ms/token
+pgb->slotmap(pgb) host-late n/token  3.59 mean   13.5 p50    9.4 us  0.048 ms/token
+graph end -> ids D2H start   mean  101.9 p50    9.5 p90   22.0 us  (4.077 ms/token)
+ids D2H duration             mean    1.1 p50    1.1 p90    1.3 us  (0.044 ms/token)
+ids D2H end -> first H2D     mean   47.5 p50   55.8 p90   62.7 us  (1.900 ms/token)
+last H2D end -> graph start  mean    4.6 p50    2.6 p90    3.5 us  (0.184 ms/token)
+H2D copies per layer mean 10.59, layers/token 40.00
+
+== pinned_r1: 1024 tokens in the trace, window 387..1022
+  impl: slot maps in pinned memory
+  register_ranges: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+  common_perf_print: prompt eval time =    3503.97 ms /    46 tokens (   76.17 ms per token,    13.13 tokens per second)
+  common_perf_print:        eval time =   52395.52 ms /  1023 runs   (   51.22 ms per token,    19.52 tokens per second)
+  llama_moe_cache: ubatch <= 8: hits = 202502, misses = 124866 (0 on the CPU), hit rate = 61.86%, uploaded = 230127.88 MiB
+  llama_moe_cache: large batches: 6306 uploads of uncached experts, 5718.87 MiB
+  stdout 4435 chars, sha256 a1559db2908f3b50
+wall 45.861 ms/token (21.81 tok/s)
+slot-map uploads 40.13/token, 25520 of 25520 from pinned memory, duration p50 1.7 us mean 1.8 us
+pin->slotmap(pin) queued n/token 15.77 mean    0.9 p50    0.8 us  0.013 ms/token
+slotmap->graph           n/token 39.82 mean   44.5 p50   34.1 us  1.771 ms/token
+pgb->slotmap(pin) queued n/token 20.47 mean    0.9 p50    0.8 us  0.018 ms/token
+pgb->slotmap(pin) host-late n/token  3.58 mean   19.0 p50   15.6 us  0.068 ms/token
+graph end -> ids D2H start   mean  118.2 p50   19.4 p90   48.9 us  (4.729 ms/token)
+ids D2H duration             mean    1.1 p50    1.0 p90    1.2 us  (0.042 ms/token)
+ids D2H end -> first H2D     mean   60.2 p50   63.8 p90   78.0 us  (2.408 ms/token)
+last H2D end -> graph start  mean   44.5 p50   34.1 p90   52.2 us  (1.782 ms/token)
+H2D copies per layer mean 10.59, layers/token 40.00
+
+== pinned_r2: 1024 tokens in the trace, window 387..1022
+  impl: slot maps in pinned memory
+  register_ranges: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+  common_perf_print: prompt eval time =    3429.81 ms /    46 tokens (   74.56 ms per token,    13.41 tokens per second)
+  common_perf_print:        eval time =   50494.25 ms /  1023 runs   (   49.36 ms per token,    20.26 tokens per second)
+  llama_moe_cache: ubatch <= 8: hits = 202502, misses = 124866 (0 on the CPU), hit rate = 61.86%, uploaded = 230127.88 MiB
+  llama_moe_cache: large batches: 6306 uploads of uncached experts, 5718.87 MiB
+  stdout 4435 chars, sha256 a1559db2908f3b50
+wall 44.508 ms/token (22.47 tok/s)
+slot-map uploads 40.13/token, 25520 of 25520 from pinned memory, duration p50 1.6 us mean 1.7 us
+pin->slotmap(pin) queued n/token 15.76 mean    0.8 p50    0.8 us  0.013 ms/token
+slotmap->graph           n/token 39.82 mean   30.7 p50   25.5 us  1.221 ms/token
+pgb->slotmap(pin) queued n/token 20.48 mean    0.9 p50    0.9 us  0.018 ms/token
+pgb->slotmap(pin) host-late n/token  3.57 mean   10.0 p50    8.3 us  0.036 ms/token
+pin->slotmap(pin) host-late n/token  0.00 mean  120.3 p50  120.3 us  0.000 ms/token
+graph end -> ids D2H start   mean  105.6 p50   10.0 p90   31.8 us  (4.225 ms/token)
+ids D2H duration             mean    1.1 p50    1.0 p90    1.2 us  (0.042 ms/token)
+ids D2H end -> first H2D     mean   51.9 p50   56.0 p90   68.1 us  (2.075 ms/token)
+last H2D end -> graph start  mean   30.7 p50   25.5 p90   34.5 us  (1.229 ms/token)
+H2D copies per layer mean 10.59, layers/token 40.00
+
+== paged_r2: 1024 tokens in the trace, window 387..1022
+  impl: slot maps in pageable memory
+  register_ranges: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+  common_perf_print: prompt eval time =    3334.63 ms /    46 tokens (   72.49 ms per token,    13.79 tokens per second)
+  common_perf_print:        eval time =   48857.99 ms /  1023 runs   (   47.76 ms per token,    20.94 tokens per second)
+  llama_moe_cache: ubatch <= 8: hits = 202502, misses = 124866 (0 on the CPU), hit rate = 61.86%, uploaded = 230127.88 MiB
+  llama_moe_cache: large batches: 6306 uploads of uncached experts, 5718.87 MiB
+  stdout 4435 chars, sha256 a1559db2908f3b50
+wall 43.567 ms/token (22.95 tok/s)
+slot-map uploads 40.13/token, 80 of 25520 from pinned memory, duration p50 1.0 us mean 1.0 us
+pin->slotmap(pgb) queued n/token 15.76 mean   32.5 p50   28.1 us  0.513 ms/token
+slotmap->graph           n/token 39.82 mean    4.6 p50    2.7 us  0.182 ms/token
+pgb->slotmap(pgb) queued n/token 20.48 mean   29.4 p50   23.2 us  0.603 ms/token
+pgb->slotmap(pgb) host-late n/token  3.57 mean   14.3 p50    9.4 us  0.051 ms/token
+pin->slotmap(pgb) host-late n/token  0.00 mean   56.4 p50   56.4 us  0.000 ms/token
+graph end -> ids D2H start   mean  101.2 p50    9.7 p90   27.7 us  (4.049 ms/token)
+ids D2H duration             mean    1.1 p50    1.0 p90    1.3 us  (0.044 ms/token)
+ids D2H end -> first H2D     mean   49.2 p50   55.9 p90   66.9 us  (1.968 ms/token)
+last H2D end -> graph start  mean    4.9 p50    2.7 p90    3.7 us  (0.196 ms/token)
+H2D copies per layer mean 10.59, layers/token 40.00
+

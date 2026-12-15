@@ -49,7 +49,7 @@
 
 namespace {
 
-// fork: upstream's ClassLRU, not instantiated: the groups evict with moe_cache_slru below; kept verbatim so that the dead in-graph code compiles and later upstream edits merge
+// fork: upstream's ClassLRU, kept verbatim so that the dead in-graph code compiles and later upstream edits merge; the groups evict with moe_cache_slru below, or with this on the host with LLAMA_MOE_CACHE_POLICY=classlru
 // ClassLRU: one LRU list per frequency class, over the experts of a group of layers
 // slot_map[il][e] is the slot of expert e of layer il, n_slots or later if not cached, the host slot map tensor
 // CRF (combined recency and frequency) = uses of an expert, decayed with a half-life of N tokens, retained across evictions
@@ -1354,7 +1354,12 @@ struct llama_moe_cache::impl {
         size_t n_scalar = 0; // per-tensor scales of all layers
         size_t host_bytes = 0;
         int32_t n_slots = 0;
-        moe_cache_slru slru; // fork: no ClassLRU member, the lookup within the graph is off (see in_graph in the constructor)
+        moe_cache_slru slru; // fork: in place of upstream's lru member, the lookup within the graph is off (see in_graph in the constructor)
+        moe_cache_lru classlru; // fork: plans instead of slru with LLAMA_MOE_CACHE_POLICY=classlru, on the host only
+        bool use_classlru = false;
+        int32_t n_sample = 0;      // fork: the slru parameters, for the log
+        int32_t max_protected = 0;
+        bool use_dist = false;
         bool host = true; // all of its experts are in host memory, else they are read with ggml_backend_tensor_get
 
         // the state of the cache on the device, for the lookups within the graph (see build_lookup and ggml_internal_cache_assign)
@@ -1463,6 +1468,8 @@ struct llama_moe_cache::impl {
     std::vector<int32_t> ids;
     std::vector<moe_cache_slru::fill> fills;
     std::vector<moe_cache_slru::fill> cpu;
+    std::vector<moe_cache_lru::fill>  lru_fills; // fork: the plan of LLAMA_MOE_CACHE_POLICY=classlru, copied into fills and cpu
+    std::vector<moe_cache_lru::fill>  lru_cpu;
 
     float    cpu_share = 0.0f;
     uint32_t cpu_share_q = 0; // cpu_share in 1/65536, integer so that a simulator can reproduce the rounding
@@ -1644,6 +1651,18 @@ struct llama_moe_cache::impl {
             LLAMA_LOG_WARN("%s: LLAMA_MOE_CACHE_IN_GRAPH is ignored, this branch looks up the MoE cache on the host\n", __func__);
         }
 
+        // fork: LLAMA_MOE_CACHE_POLICY=classlru evicts with upstream's ClassLRU (#31233) instead of moe_cache_slru, to compare the two in one build
+        bool policy_classlru = false;
+        if (const char * env = getenv("LLAMA_MOE_CACHE_POLICY"); env != nullptr && *env != '\0') {
+            policy_classlru = strcmp(env, "classlru") == 0;
+            if (!policy_classlru && strcmp(env, "slru") != 0) {
+                LLAMA_LOG_WARN("%s: unknown LLAMA_MOE_CACHE_POLICY=%s, using slru\n", __func__, env);
+            }
+            if (policy_classlru && (getenv("LLAMA_MOE_CACHE_SAMPLE") || getenv("LLAMA_MOE_CACHE_DIST") || getenv("LLAMA_MOE_CACHE_SLRU_RAMP"))) {
+                LLAMA_LOG_WARN("%s: LLAMA_MOE_CACHE_SAMPLE, _DIST and _SLRU_RAMP do not apply to LLAMA_MOE_CACHE_POLICY=classlru\n", __func__);
+            }
+        }
+
         std::vector<size_t> n_tensors(devices.size(), 0);
         size_t n_tensors_host = 0;
         for (group & g : groups) {
@@ -1696,6 +1715,14 @@ struct llama_moe_cache::impl {
                 }
             }
             g.slru.init(model.layers.size(), n_expert, g.n_slots, max_protected, n_sample, use_dist ? g.layers.size() : 0);
+            g.n_sample      = n_sample;
+            g.max_protected = max_protected;
+            g.use_dist      = use_dist;
+            if (policy_classlru) {
+                // slru keeps its state too: its slot maps and empty slot are the ones the large batches read (see copy_experts)
+                g.classlru.init(model.layers.size(), n_expert, g.n_slots);
+                g.use_classlru = true;
+            }
             size_t n_scales = 0;
             for (const auto & rows : g.scale_rows) {
                 n_scales += std::count_if(rows.begin(), rows.end(), [](int64_t r) { return r > 0; });
@@ -1841,6 +1868,10 @@ struct llama_moe_cache::impl {
                         int32_t * slots = (int32_t *) layers[il].slot_map->data;
                         std::fill(slots, slots + layers[il].slot_map->ne[1], g.slru.empty);
                         g.slru.slot_map[il] = slots;
+                        if (g.use_classlru) {
+                            GGML_ASSERT(g.classlru.empty == g.slru.empty);
+                            g.classlru.slot_map[il] = slots;
+                        }
                     }
                 }
             }
@@ -1906,8 +1937,33 @@ struct llama_moe_cache::impl {
                     LLAMA_LOG_INFO("%s: %2zu layers, %s: %5d slots (%.1f%%, %.1f tokens worth)\n", __func__,
                         g.layers.size(), ggml_type_name(g.ref.back()->type), g.n_slots, 100.0*g.n_slots/(g.layers.size()*g.ref[0]->ne[2]),
                         (double) g.n_slots/(g.layers.size()*n_expert_used));
+                    if (g.n_slots > 0) {
+                        if (g.use_classlru) {
+                            LLAMA_LOG_INFO("%s: %2zu layers, policy classlru\n", __func__, g.layers.size());
+                        } else {
+                            LLAMA_LOG_INFO("%s: %2zu layers, policy slru: %d sampled, %d protected, distance %s\n", __func__,
+                                g.layers.size(), g.n_sample, g.max_protected, g.use_dist ? "on" : "off");
+                        }
+                    }
                 }
             }
+        }
+
+        // fork: the variables that change what this cache does, so that every log records the configuration that ran
+        {
+            static const char * names[] = {
+                "LLAMA_MOE_CACHE_POLICY", "LLAMA_MOE_CACHE_SAMPLE", "LLAMA_MOE_CACHE_DIST", "LLAMA_MOE_CACHE_SLRU_RAMP",
+                "LLAMA_MOE_CACHE_DIRECT_IO", "LLAMA_MOE_CACHE_IN_GRAPH", "LLAMA_MOE_PREFETCH",
+                "LLAMA_MOE_PIN_MIB", "LLAMA_MOE_PIN_PROFILE", "LLAMA_MOE_PIN_ONLINE", "LLAMA_MOE_CACHE_LOG", "LLAMA_MOE_CACHE_TRACE",
+                "LLAMA_MOE_CACHE_TRACE_BIN", "LLAMA_MOE_COPY_LOG", "LLAMA_MOE_RANDOM_ROUTING", "LLAMA_MOE_AMAX_SKIP",
+                "GGML_CUDA_REGISTER_HOST", "GGML_CUDA_NO_PINNED", "GGML_OP_OFFLOAD_MIN_BATCH",
+            };
+            std::string line;
+            for (const char * name : names) {
+                const char * value = getenv(name);
+                line += std::string(line.empty() ? "" : " ") + name + "=" + (value != nullptr ? value : "-");
+            }
+            LLAMA_LOG_INFO("%s: env %s\n", __func__, line.c_str());
         }
 
         if (!no_alloc) {
@@ -2593,14 +2649,29 @@ struct llama_moe_cache::impl {
         }
 
         // part of the misses is computed on the CPU once the cache is full, the carry keeps the share right on average
-        const uint32_t share_q = has_cpu && g.slru.n_filled == g.slru.n_slots ? cpu_share_q : 0;
+        const bool full = g.use_classlru ? g.classlru.n_filled == g.classlru.n_slots : g.slru.n_filled == g.slru.n_slots;
+        const uint32_t share_q = has_cpu && full ? cpu_share_q : 0;
         auto n_cpu = [&](size_t n_miss) {
             const uint64_t acc = (uint64_t) n_miss*share_q + l.cpu_acc;
             l.cpu_acc = acc & 0xffff;
             return (size_t) (acc >> 16);
         };
         size_t n_hit = 0;
-        if (!g.slru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit)) {
+        bool planned;
+        if (g.use_classlru) {
+            planned = g.classlru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, lru_fills, lru_cpu, n_hit);
+            fills.clear();
+            cpu.clear();
+            for (const auto & f : lru_fills) {
+                fills.push_back({ f.expert, f.slot });
+            }
+            for (const auto & f : lru_cpu) {
+                cpu.push_back({ f.expert, f.slot });
+            }
+        } else {
+            planned = g.slru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit);
+        }
+        if (!planned) {
             GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
         }
         if (has_cpu) {

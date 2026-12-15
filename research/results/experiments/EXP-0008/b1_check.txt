@@ -1,0 +1,53 @@
+== default and lru rows against research/results/baseline/rebase-0da2b846c/b1.csv
+  IDENTICAL (14 rows)
+== classlru, each trace replayed through scripts/moe-cache-tune.py ClassLRU
+-- 2048 MiB
+   slots [1005, 26, 82]
+   hardware hits 50820 misses 30788, replay hits 50820 misses 30788
+   0 calls differ
+-- 1024 MiB
+   slots [502, 12, 40]
+   hardware hits 37573 misses 44035, replay hits 37573 misses 44035
+   0 calls differ
+-- 645 MiB
+   slots [315, 0, 25]
+   hardware hits 27721 misses 51847, replay hits 27721 misses 51847
+   0 calls differ
+-- 586 MiB
+   slots [286, 0, 22]
+   hardware hits 25785 misses 53783, replay hits 25785 misses 53783
+   0 calls differ
+-- 528 MiB
+   slots [258, 0, 20]
+   hardware hits 24164 misses 55404, replay hits 24164 misses 55404
+   0 calls differ
+-- 384 MiB
+   slots [187, 0, 14]
+   hardware hits 17989 misses 61579, replay hits 17989 misses 61579
+   0 calls differ
+-- 256 MiB
+   slots [124, 0, 9]
+   hardware hits 11838 misses 67730, replay hits 11838 misses 67730
+   0 calls differ
+== every B1 stdout against the 2048 MiB default
+  SAME   b1_1024_classlru.out
+  SAME   b1_1024_default.out
+  SAME   b1_1024_lru.out
+  SAME   b1_2048_classlru.out
+  SAME   b1_2048_default.out
+  SAME   b1_2048_lru.out
+  DIFFER b1_256_classlru.out
+  DIFFER b1_256_default.out
+  DIFFER b1_256_lru.out
+  DIFFER b1_384_classlru.out
+  DIFFER b1_384_default.out
+  DIFFER b1_384_lru.out
+  DIFFER b1_528_classlru.out
+  DIFFER b1_528_default.out
+  DIFFER b1_528_lru.out
+  DIFFER b1_586_classlru.out
+  DIFFER b1_586_default.out
+  DIFFER b1_586_lru.out
+  DIFFER b1_645_classlru.out
+  DIFFER b1_645_default.out
+  DIFFER b1_645_lru.out

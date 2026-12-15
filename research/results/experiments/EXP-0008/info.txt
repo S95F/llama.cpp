@@ -1,0 +1,12 @@
+started 2026-12-15T03:43:30Z, tree 0f2b8b12a + working tree
+build   2026-12-14 20:41:53.069176900 -0700
+nsys    NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0
+== paged_r1: GGML_CUDA_REGISTER_HOST=1 LLAMA_MOE_CACHE_PINNED_MAPS=0, avail evict: touched 18432 MiB in 4.0 s, available fell to 738 MiB; before {'avail': 19107, 'free': 552, 'standby_normal': 18366, 'standby_reserve': 57, 'standby_core': 130} after {'avail': 19152, 'free': 18397, 'standby_normal': 606, 'standby_reserve': 2, 'standby_core': 130}, gpu 0 %, 1755 MiB
+    stdout sha256 2c4f94c41c8d16e4
+== pinned_r1: GGML_CUDA_REGISTER_HOST=1, avail evict: touched 18432 MiB in 4.1 s, available fell to 740 MiB; before {'avail': 19153, 'free': 799, 'standby_normal': 18152, 'standby_reserve': 47, 'standby_core': 128} after {'avail': 19165, 'free': 18392, 'standby_normal': 616, 'standby_reserve': 4, 'standby_core': 128}, gpu 0 %, 1656 MiB
+    stdout sha256 3f051b2954546647
+== pinned_r2: GGML_CUDA_REGISTER_HOST=1, avail evict: touched 18688 MiB in 4.1 s, available fell to 693 MiB; before {'avail': 19352, 'free': 1039, 'standby_normal': 18135, 'standby_reserve': 20, 'standby_core': 128} after {'avail': 19350, 'free': 18599, 'standby_normal': 564, 'standby_reserve': 29, 'standby_core': 128}, gpu 1 %, 1663 MiB
+    stdout sha256 717860285ecd1a49
+== paged_r2: GGML_CUDA_REGISTER_HOST=1 LLAMA_MOE_CACHE_PINNED_MAPS=0, avail evict: touched 18688 MiB in 4.2 s, available fell to 749 MiB; before {'avail': 19419, 'free': 786, 'standby_normal': 18355, 'standby_reserve': 125, 'standby_core': 110} after {'avail': 19459, 'free': 18675, 'standby_normal': 648, 'standby_reserve': 5, 'standby_core': 110}, gpu 1 %, 1693 MiB
+    stdout sha256 0e381044d7035ded
+finished 2026-12-15T03:49:05Z

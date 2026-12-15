@@ -1,0 +1,23 @@
+policy4 started 2026-12-15T04:28:35Z
+prompt_b 2048 0.18.536.252 I llama_moe_cache: ubatch <= 8: hits = 50126, misses = 31482 (0 on the CPU), hit rate = 61.42%, uploaded = 57992.91 MiB
+prompt_b 1024 0.30.301.858 I llama_moe_cache: ubatch <= 8: hits = 38006, misses = 43602 (0 on the CPU), hit rate = 46.57%, uploaded = 80137.28 MiB
+prompt_b 645 0.34.705.781 I llama_moe_cache: ubatch <= 8: hits = 30210, misses = 49358 (0 on the CPU), hit rate = 37.97%, uploaded = 90018.92 MiB
+prompt_b 586 0.35.302.268 I llama_moe_cache: ubatch <= 8: hits = 28635, misses = 50933 (0 on the CPU), hit rate = 35.99%, uploaded = 92908.67 MiB
+prompt_b 528 0.41.273.872 I llama_moe_cache: ubatch <= 8: hits = 27226, misses = 52342 (0 on the CPU), hit rate = 34.22%, uploaded = 95477.09 MiB
+prompt_b 384 0.43.922.590 I llama_moe_cache: ubatch <= 8: hits = 22469, misses = 57099 (0 on the CPU), hit rate = 28.24%, uploaded = 104168.22 MiB
+prompt_b 256 0.55.178.331 I llama_moe_cache: ubatch <= 8: hits = 16566, misses = 63002 (0 on the CPU), hit rate = 20.82%, uploaded = 114977.24 MiB
+prompt_c 2048 0.37.041.818 I llama_moe_cache: ubatch <= 8: hits = 53260, misses = 28348 (0 on the CPU), hit rate = 65.26%, uploaded = 52294.73 MiB
+prompt_c 1024 0.38.529.688 I llama_moe_cache: ubatch <= 8: hits = 39724, misses = 41884 (0 on the CPU), hit rate = 48.68%, uploaded = 77030.41 MiB
+prompt_c 645 0.46.049.725 I llama_moe_cache: ubatch <= 8: hits = 31343, misses = 48225 (0 on the CPU), hit rate = 39.39%, uploaded = 87945.44 MiB
+prompt_c 586 0.57.329.417 I llama_moe_cache: ubatch <= 8: hits = 28996, misses = 50572 (0 on the CPU), hit rate = 36.44%, uploaded = 92244.13 MiB
+prompt_c 528 0.59.020.716 I llama_moe_cache: ubatch <= 8: hits = 27701, misses = 51867 (0 on the CPU), hit rate = 34.81%, uploaded = 94606.46 MiB
+prompt_c 384 1.02.153.672 I llama_moe_cache: ubatch <= 8: hits = 22815, misses = 56753 (0 on the CPU), hit rate = 28.67%, uploaded = 103531.27 MiB
+prompt_c 256 1.01.976.211 I llama_moe_cache: ubatch <= 8: hits = 16442, misses = 63126 (0 on the CPU), hit rate = 20.66%, uploaded = 115198.41 MiB
+prompt_d 2048 0.53.940.876 I llama_moe_cache: ubatch <= 8: hits = 50141, misses = 31467 (0 on the CPU), hit rate = 61.44%, uploaded = 57886.12 MiB
+prompt_d 1024 0.58.025.108 I llama_moe_cache: ubatch <= 8: hits = 36154, misses = 45454 (0 on the CPU), hit rate = 44.30%, uploaded = 83467.75 MiB
+prompt_d 645 0.58.876.847 I llama_moe_cache: ubatch <= 8: hits = 27812, misses = 51756 (0 on the CPU), hit rate = 34.95%, uploaded = 94346.30 MiB
+prompt_d 586 0.58.806.886 I llama_moe_cache: ubatch <= 8: hits = 26281, misses = 53287 (0 on the CPU), hit rate = 33.03%, uploaded = 97161.88 MiB
+prompt_d 528 1.00.007.172 I llama_moe_cache: ubatch <= 8: hits = 24988, misses = 54580 (0 on the CPU), hit rate = 31.40%, uploaded = 99524.04 MiB
+prompt_d 384 0.53.356.609 I llama_moe_cache: ubatch <= 8: hits = 20655, misses = 58913 (0 on the CPU), hit rate = 25.96%, uploaded = 107451.84 MiB
+prompt_d 256 0.44.752.821 I llama_moe_cache: ubatch <= 8: hits = 15294, misses = 64274 (0 on the CPU), hit rate = 19.22%, uploaded = 117279.55 MiB
+policy4 finished 2026-12-15T04:46:39Z

@@ -74,6 +74,28 @@ at 2048 MiB. The simulator reproduces it exactly from this base's trace
 trace, so the port of the policy through the merge is faithful and the change
 is in the routing.
 
+### ClassLRU arm, base `0da2b846c` (EXP-0008)
+
+`LLAMA_MOE_CACHE_POLICY=classlru`: upstream's eviction planned on the host,
+same B1 command. Exact against `scripts/moe-cache-tune.py`'s ClassLRU call for
+call at every size (`research/results/experiments/EXP-0008/b1_check.txt`), so
+for another trace its replay (`replay_classlru.py`) stands in for a run. The
+shipping column is the `cddaa915a` reference above, reproduced in the same gate.
+
+| cache MiB | ClassLRU | hits / misses | shipping |
+|---:|---:|---:|---:|
+| 256 | 14.88% / 123563.21 MiB | 11838 / 67730 | 16.92% |
+| 384 | 22.61% / 112315.05 MiB | 17989 / 61579 | 23.76% |
+| 528 | 30.37% / 101030.69 MiB | 24164 / 55404 | 29.67% |
+| 586 | 32.41% / 98074.16 MiB | 25785 / 53783 | 32.04% |
+| 645 | 34.84% / 94541.39 MiB | 27721 / 51847 | 31.23% |
+| 1024 | 46.04% / 80940.91 MiB | 37573 / 44035 | 41.06% |
+| 2048 | 62.27% / 56705.45 MiB | 50820 / 30788 | 60.25% |
+
+On the other three prompts the sign of the difference agrees with this one at
+256, 384 and 586 MiB and above, not at 528 (KNOWLEDGE_BASE.md Finding 14,
+`policy4_table.md`).
+
 ### Reference, base `a4699400e` (exact on `2ca33f0d7` where re-run)
 
 Source: EXP-0003, `research/results/experiments/EXP-0003/b1.csv`. The shipping
@@ -326,14 +348,18 @@ registration lands inside the 256 tokens (15000 MiB until `10c477876`, see
 below); `cache2048-prefetch` (pageable,
 `LLAMA_MOE_PREFETCH=1`), and with `PIN_PROFILE` also
 `cache2048-pinprof-prefetch` and `cache2048-pinprof-prefetch2` (modes 1 and 2
-around pinned experts; EXP-0007); `cache2048-dio` (upstream's direct-I/O reader,
+around pinned experts; EXP-0007); `cache2048-classlru` and `cache528-classlru`
+(upstream's eviction, `LLAMA_MOE_CACHE_POLICY=classlru`; EXP-0008);
+`cache2048-dio` (upstream's direct-I/O reader,
 `LLAMA_MOE_CACHE_DIRECT_IO=1`), `cache2048-pinonline-dio` and with
 `PIN_PROFILE` `cache2048-pinprof-dio` (the reader next to pinned experts; since
 the merge of upstream `0da2b846c`); and `upstream-off` and `upstream-2048` when a
 baseline build is given.
 
 **The script exports `GGML_CUDA_REGISTER_HOST=0`** (since EXP-0007), so only the
-rows that set it pin. `GGML_CUDA_REGISTER_HOST=1` is set in this host's user
+rows that set it pin. Since EXP-0008 it sources `moe-bench/env.sh`, which does
+that, sets `LLAMA_MOE_CACHE_DIRECT_IO=0` and unsets every other cache variable.
+`GGML_CUDA_REGISTER_HOST=1` is set in this host's user
 environment (ENVIRONMENT.md), and before EXP-0007 every cache-on row that did not set it inherited it and
 pinned the default cap in address order (`cache-off` inherited it too, but
 builds no cache and so never pins).
@@ -350,7 +376,12 @@ short of that.
 **Reference: all configurations byte-identical.** This is a pass/fail gate, not
 a measurement. Any difference is a bug.
 
-Last run on the merge of upstream `0da2b846c` (2026-12-14, before it was
+Last run in EXP-0008 (2026-12-14, on the merge of upstream `0da2b846c` with
+its changes): 19 of 19 OK, `PIN_PROFILE` set, the two ClassLRU rows included;
+the 18 outputs with a counterpart are byte-identical to the merge check's
+(`experiments/EXP-0008/b3_correctness_gpu256.txt`).
+
+Before it, on the merge of upstream `0da2b846c` (2026-12-14, before it was
 committed): 17 of 17 OK, `PIN_PROFILE` set, the three direct-I/O rows
 included; the 15 outputs that have a counterpart are byte-identical to the
 `08cd108a1` check's (`baseline/rebase-0da2b846c/b3_correctness_gpu256.txt`,
@@ -559,6 +590,22 @@ reference harness):
 - In the Nsight sqlite export, `CUPTI_ACTIVITY_KIND_MEMCPY.srcKind` is 1 for
   pinned and 0 for pageable host memory (`ENUM_CUDA_MEM_KIND`).
 
+### Reference, base `0da2b846c` plus EXP-0008, warm (tokens 387 to 1022)
+
+2048 MiB cache, address order at the default cap (`GGML_CUDA_REGISTER_HOST=1`,
+the EXP-0007 `addr` arm), no prefetch, two reps each in mirror order, model
+evicted before each run, no balloon (19.1 to 19.5 GiB available after the
+eviction), no copy log or selection trace. `research/results/experiments/EXP-0008/`.
+
+| arm | ms/token | busy | idle |
+|---|---:|---:|---:|
+| address order, slot maps pageable (shipping) | 43.36, 43.57 | 34.29, 34.09 | 9.07, 9.47 |
+| address order, slot maps pinned (rejected) | 45.86, 44.51 | 34.18, 34.43 | 11.68, 10.07 |
+
+The pageable rows are about 1.7 ms below EXP-0007's `addr` arm (45.16) in a
+different session with no balloon and no copy log or trace; do not read that
+as a gain of the merge.
+
 ### Reference, base `b2586549c` plus EXP-0007, warm (tokens 387 to 1022)
 
 2048 MiB cache, profile pinning at the default cap unless marked, mean of two
@@ -685,6 +732,13 @@ Committed so far:
   review before the merge stayed in the session's local workflow log and is
   not committed.
 
+- `research/results/experiments/EXP-0008/` - the pinned slot-map B7 runs
+  (`runs.sh`, `analyze.py` with `slotmap_gap.py` and `layer_path.py`,
+  `analysis_slotmaps.txt`, per-run timelines, summaries and app logs), B2
+  (`bench.sh`, `bench.md`, `bench.jsonl`, `summarize.py`), the gate (`gate.sh`:
+  B1 with the ClassLRU arm, `replay_classlru.py`, B3, op and model tests) and
+  the four-prompt policy comparison (`policy4.sh`, `policy4.csv`). Captures in
+  `C:\nsys\exp0008` stay outside git; `provenance.txt` has their sha256.
 - `research/results/baseline/rebase-0da2b846c/` - the check of the merge of
   upstream `0da2b846c`, run before the merge was committed: B1 (`b1.csv`,
   identical to `rebase-08cd108a1`'s), the 2048 MiB selection trace on both

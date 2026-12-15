@@ -62,6 +62,7 @@ Environment variables of this branch, for measurement:
 
 | Variable | |
 |---|---|
+| `LLAMA_MOE_CACHE_POLICY=classlru` | evicts with upstream's ClassLRU, planned on the host, instead of this branch's SLRU (`slru`, the default); the three variables below do not apply to it |
 | `LLAMA_MOE_CACHE_SAMPLE=N` | number of slots sampled for the eviction victim, `0` restores plain LRU eviction |
 | `LLAMA_MOE_CACHE_DIST=0` | scores the victim by use count only, without the distance to its next use |
 | `LLAMA_MOE_CACHE_SLRU_RAMP=0` | restores the fixed 50/50 split of the protected and probation segments |
@@ -71,3 +72,5 @@ Environment variables of this branch, for measurement:
 | `LLAMA_MOE_COPY_LOG=<file>` | CSV log of every cache fill and large-batch upload, with its pinned bytes and host time |
 | `LLAMA_MOE_PREFETCH=1` or `2` | prefetches the pages of the misses before their uploads, `2` only the pages that are not resident (Windows) |
 | `LLAMA_MOE_PIN_MIB`, `LLAMA_MOE_PIN_PROFILE`, `LLAMA_MOE_PIN_ONLINE` | pinning, with `GGML_CUDA_REGISTER_HOST=1` (see above) |
+
+At load the cache logs the policy of each group and the value of each of these variables (`env ...`, `-` if not set), so that a log records the configuration that ran. `moe-bench/env.sh` clears them; `check-correctness.sh` sources it.

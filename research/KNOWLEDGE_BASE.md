@@ -687,6 +687,52 @@ measured). Mode 2 was not run unpinned, at 15000 MiB or at the lower headroom.
 
 ---
 
+## Finding 14: above one token's experts upstream's ClassLRU beats the branch's SLRU; below, the sampled victim still wins
+
+**Level 1** (EXP-0008: `LLAMA_MOE_CACHE_POLICY=classlru` on hardware at seven
+sizes on the `prompt` trace, exact call for call against
+`scripts/moe-cache-tune.py`'s ClassLRU; the other three prompts by replaying
+ClassLRU on the shipping run's own trace). Hit-rate points, ClassLRU minus the
+shipping SLRU:
+
+| cache MiB | prompt | prompt_b | prompt_c | prompt_d |
+|---:|---:|---:|---:|---:|
+| 256 | -2.04 | -1.39 | -1.72 | -2.84 |
+| 384 | -1.15 | -0.69 | -1.57 | -1.53 |
+| 528 | +0.70 | -0.16 | -0.24 | -0.69 |
+| 586 | +0.37 | +0.57 | +0.43 | +0.42 |
+| 645 | +3.61 | +1.23 | +0.22 | +0.92 |
+| 1024 | +4.98 | +2.93 | +2.91 | +2.14 |
+| 2048 | +2.02 | +2.16 | +1.78 | +0.38 |
+
+- The sign agrees on all four traces at 256 and 384 MiB (SLRU) and from 586
+  MiB up (ClassLRU). The turn is at the SLRU's own crossover (586 MiB is 0.99
+  slots per token's experts, sampling on; 645 is 1.09, off).
+- So what the branch adds over upstream is the sampled frequency-and-distance
+  victim below one token's experts (Findings 3 and 7). Above it the SLRU's
+  ramped protected segment loses to upstream's frequency classes, by up to 5
+  points (1024 MiB, `prompt`); the shipping SLRU's dip at 645 MiB (31.23%,
+  below 586's 32.04%) is part of that.
+- Host cost was not measured. R22 is the hybrid.
+
+## Finding 15: a GPU-side wait is worth only the host's lead over the GPU
+
+**Level 1** (EXP-0008: four 1024-token traces at 2048 MiB, address order,
+slot maps pageable against pinned, mirror order; B2 ABBA/BAAB).
+
+- With the 1 KiB slot maps in pinned memory their upload stops waiting (28 us
+  to 0.8 us at the median), but the graph after it starts 25 to 34 us later
+  instead of 2.6 us, warm wall time does not improve (pinned 45.86 and 44.51
+  ms per token, pageable 43.36 and 43.57) and B2 is unchanged (+1.1%, inside
+  the spread). Busy time is equal; only idle grows.
+- The host calls each layer's graph launch a median 57 us before the GPU
+  reaches it with pageable maps, 33 to 38 us with pinned ones, and in the
+  slowest tenth of the layers after it. Its time inside `cudaMemcpyAsync`
+  grew by 1 to 2 ms per token (Q22).
+- So EXP-0007's 1.48 ms per token of slot-map wait was not a saving waiting to
+  be taken. Before predicting a gain from removing a gap on the GPU timeline,
+  check the host's lead: the API call's time against the GPU event that needs it.
+
 ## Architectural facts
 
 Level 2 unless marked. Detail in ARCHITECTURE.md.
@@ -919,7 +965,9 @@ Upstream's default pinning on Windows (`moe_cache_pins`, 90a6562cd) is never
 built, because the fork's `pin_host_experts` must be the only code that
 registers host memory: its table decides which uploads split at pinned edges.
 Upstream also made the backend's `GGML_CUDA_REGISTER_HOST` default to 1 on
-Windows, so harnesses now set it explicitly in every arm.
+Windows, so harnesses now set it explicitly in every arm. Since EXP-0008 the
+cache logs every such variable at load (`impl: env ...`), and
+`moe-bench/env.sh` clears them for the harnesses that source it.
 
 ## Resolved: the simulated tables hold on `d854d98b`, and on every base through `a91eab67d` for the `prompt` trace (the router check; the other three traces assumed); `cddaa915a` moved the router again (see above)
 

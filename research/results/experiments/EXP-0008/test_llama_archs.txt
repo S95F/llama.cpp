@@ -1,0 +1,32 @@
+== -a qwen35moe, GGML_CUDA_REGISTER_HOST=0
+|       qwen35moe|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (3.71e-07)|       OK|  OK (6.28e-08)|
+|       qwen35moe|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.32e-14)|
+|       qwen35moe|                                                 Meta|   MoE|  OK (3.71e-07)|     SKIP|  OK (6.27e-08)|
+Summary: all 3 test(s) passed
+exit 0
+== -a qwen35moe, GGML_CUDA_REGISTER_HOST=1
+|       qwen35moe|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (3.61e-07)|       OK|  OK (7.04e-08)|
+|       qwen35moe|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.51e-14)|
+|       qwen35moe|                                                 Meta|   MoE|  OK (3.61e-07)|     SKIP|  OK (7.04e-08)|
+Summary: all 3 test(s) passed
+exit 0
+== -a deepseek2, GGML_CUDA_REGISTER_HOST=0
+|       deepseek2|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (5.40e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.69e-11)|
+|       deepseek2|                                                 Meta|   MoE|SKIP           |     SKIP|SKIP           |
+|       deepseek2|                                         Host experts|   MoE|  OK (5.40e-07)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                            MoE cache|   MoE|  OK (1.45e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                               MoE cache, no eviction|   MoE|  OK (1.45e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                  MoE cache, non-host|   MoE|  OK (1.45e-08)|       OK|  OK (0.00e+00)|
+Summary: all 6 test(s) passed
+exit 0
+== -a deepseek2, GGML_CUDA_REGISTER_HOST=1
+|       deepseek2|                   NVIDIA GeForce RTX 4060 Ti (CUDA0)|   MoE|  OK (1.01e-06)|       OK|  OK (0.00e+00)|
+|       deepseek2|AMD Ryzen 7 9700X 8-Core Processor              (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.06e-10)|
+|       deepseek2|                                                 Meta|   MoE|SKIP           |     SKIP|SKIP           |
+|       deepseek2|                                         Host experts|   MoE|  OK (1.01e-06)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                            MoE cache|   MoE|  OK (2.62e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                               MoE cache, no eviction|   MoE|  OK (2.62e-08)|       OK|  OK (0.00e+00)|
+|       deepseek2|                                  MoE cache, non-host|   MoE|  OK (2.62e-08)|       OK|  OK (0.00e+00)|
+Summary: all 6 test(s) passed
+exit 0

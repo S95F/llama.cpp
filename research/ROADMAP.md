@@ -177,6 +177,18 @@ not run unpinned or at 15000 MiB (R12b). KNOWLEDGE_BASE.md Finding 13.
 
 ## Priority 1
 
+### R22 - ClassLRU above one token's experts, the sampled SLRU victim below
+
+| | |
+|---|---|
+| Motivated by | EXP-0008: on four prompts, upstream's ClassLRU (run on the host, exact against its tuning-script port) beats the shipping SLRU from 586 MiB up by +0.2 to +5.0 points (2048 MiB: +0.38 to +2.16 points, 1.0 to 5.6% fewer misses) and loses at 256 and 384 MiB by 0.7 to 2.8; 528 MiB is mixed. The turn is at the SLRU's own crossover (about 1.0 slots per token's experts). |
+| Hypothesis | Planning with ClassLRU when a group has at least one token's experts in slots, and with the SLRU's sampled victim below, beats the shipping policy at every size on all four traces (ties below the crossover by construction). |
+| Falsifiable by | Any size where the hybrid loses on a trace in B1, or a B2 loss above 1% at 2048 MiB (ClassLRU's victim scans up to 8 class lists). |
+| Expected gain | B1: the ClassLRU column above the crossover. Decode: about 5% fewer uploaded bytes at 2048 MiB is about 1 ms per token of DMA at EXP-0008's 22 ms. |
+| Complexity | Small: the switch exists (`use_classlru` per group), it needs a per-group rule instead of the variable; B1, B3, the simulator's policy list. |
+| Risk | Low for correctness (the arm passes B3); it narrows the fork's policy claim to the sampled victim below one token's experts. Needs the user's decision: the default stayed SLRU at the `10c477876` merge. |
+| Cost | Low: about 21 B1 runs and one B2. |
+
 ### R12b - Probed prefetch where it has not run, then the default
 
 | | |
@@ -224,6 +236,7 @@ not run unpinned or at 15000 MiB (R12b). KNOWLEDGE_BASE.md Finding 13.
 | Complexity | Small for the registration; dropping the scheduler's sync touches `ggml-backend.cpp`, which is shared by every backend. |
 | Risk | Medium: the sync orders the slot-map write against earlier reads. Needs B3. |
 | Cost | Low. |
+| Status | **Half tested in EXP-0008, falsified for that half.** The slot maps in pinned memory removed the map's 28 us wait, but the GPU then waited as long for the host's graph launch: warm +1.0 to +2.5 ms per token (both reps), B2 +1.1% inside its spread. Removed. The host calls each graph launch a median 57 us before the GPU reaches it with pageable maps and 33 to 38 us with pinned ones, and its time inside `cudaMemcpyAsync` grew by 1 to 2 ms per token (not isolated). The other half (one sync less) is bounded by the same traces at 0.4 to 0.8 ms per token. Check the host's lead before predicting a gain from a removed GPU-side wait. |
 
 ## Priority 2
 

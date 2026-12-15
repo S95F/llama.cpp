@@ -1,0 +1,1 @@
+evict: touched 18688 MiB in 4.2 s, available fell to 749 MiB; before {'avail': 19419, 'free': 786, 'standby_normal': 18355, 'standby_reserve': 125, 'standby_core': 110} after {'avail': 19459, 'free': 18675, 'standby_normal': 648, 'standby_reserve': 5, 'standby_core': 110}

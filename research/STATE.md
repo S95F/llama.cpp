@@ -4,17 +4,41 @@ Restart checkpoint. Read this first in every session.
 
 | | |
 |---|---|
-| Status | `COMPLETE` - the merge check of upstream `0da2b846c` complete; iteration 8 not started |
-| Iteration | 7 (EXP-0007) complete |
-| Experiment ID | EXP-0007 (R12 batched prefetch, Q18 fault attribution, R16b one level), **Adopt** |
-| Phase | idle; the next `go` starts iteration 8 |
+| Status | `COMPLETE` - iteration 8 complete; iteration 9 not started |
+| Iteration | 8 (EXP-0008) complete |
+| Experiment ID | EXP-0008 (R14a pinned slot maps, the ClassLRU arm, the configuration log), **Reject** / **Adopt** |
+| Phase | idle; the next `go` starts iteration 9 |
 | Branch | `moe-gpu-optimize` |
-| Last code commit | the merge of upstream `0da2b846c` (its MoE cache conflicts resolved by hand); before it the EXP-0007 commit (iteration 7) |
+| Last code commit | the EXP-0008 commit (iteration 8), on the merge of upstream `0da2b846c` |
 | Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | rebuilt 2026-12-14 from the merged tree before the merge was committed (its build info names the parent `0f2b8b12a`) |
-| Tree | clean after the merge check commit |
+| Build | rebuilt 2026-12-14 from the EXP-0008 tree (comment-only edits after the gate build) |
+| Tree | clean after the EXP-0008 commit |
 
-## Last step: the merge of upstream `0da2b846c` (2026-12-14)
+## Last completed iteration
+
+**Iteration 8, EXP-0008, 2026-12-14**, the improvement step of the
+`0da2b846c` sync. A read-only workflow shortlisted changes to the fork's own
+code; three were built and measured.
+
+- **Reject R14a, the slot maps in pinned memory** (code removed). Their upload
+  stopped waiting (28 to 0.8 us), but the GPU then waited as long for the
+  host: warm +1.0 to +2.5 ms per token in both reps, busy time equal, B2 +1.1%
+  inside the spread. The host's lead over the GPU is only 33 to 57 us per
+  layer (Finding 15, Q22). R14b (one sync less) not run, bounded at 0.4 to 0.8
+  ms per token.
+- **Adopt `LLAMA_MOE_CACHE_POLICY=classlru`** (opt-in): upstream's ClassLRU
+  planned on the host, exact against its tuning-script port at seven sizes.
+  On four prompts it **beats the shipping SLRU from 586 MiB up** (+0.2 to +5.0
+  points; +0.38 to +2.16 at 2048) and loses at 256 and 384 MiB (Finding 14).
+  The default is unchanged; R22 (the hybrid) needs the user's decision.
+- **Adopt the configuration log** (`impl: env ...` and a policy line per
+  group) and `moe-bench/env.sh`, sourced by `check-correctness.sh`.
+- Gate: B1 14 of 14 exact; B3 19 of 19; test-backend-ops MUL_MAT_ID, test-moe-
+  cache-ops and test-llama-archs (`qwen35moe`, `deepseek2`, registration off
+  and on) all pass. A three-lens review with a verifier per lens found no
+  functional defect; its comment and harness findings were fixed.
+
+## Previous step: the merge of upstream `0da2b846c` (2026-12-14)
 
 379 upstream commits merged on top of `0f2b8b12a` (tag
 `pre-upstream-merge-2026-12-14`). 18 conflict hunks, all in the MoE cache,
@@ -41,7 +65,7 @@ byte). Paused once for a game before the runs. Checked in
   copy-log gap fixed before the check; the direct-I/O reader skips ranges that
   touch a page-rounded pinned edge, by design.
 
-## Last completed iteration
+## Earlier: iteration 7
 
 **Iteration 7, EXP-0007, 2026-11-01: Adopt** the opt-in
 `LLAMA_MOE_PREFETCH=2`: after the router read-back, one `QueryWorkingSetEx`
@@ -173,8 +197,14 @@ ENVIRONMENT.md.
 
 ## Exact next action on `go`
 
-Choose iteration 8 from ROADMAP priority 1, re-checked against the results:
+Choose iteration 9 from ROADMAP priority 1, re-checked against the results:
 
+- **R22 (needs the user's decision first):** ClassLRU above one token's
+  experts, the SLRU's sampled victim below. EXP-0008 measured ClassLRU ahead
+  on all four prompts from 586 MiB up and behind at 256-384. Ask the user
+  whether the default may change (they kept SLRU at the `10c477876` merge);
+  then a per-group rule in place of the variable, B1 on four traces (hardware
+  for `prompt`, replay for b, c, d), B3, and B2 at 2048 MiB against SLRU.
 - **R12b (cheap, decides the default):** the probed prefetch where it has not
   run: unpinned cold (128 tokens, `pg-pq` against `pg-pf` and `pg`), unpinned
   warm (1024 tokens), profile pinning at 15000 MiB, and the story prompt
@@ -192,15 +222,19 @@ Choose iteration 8 from ROADMAP priority 1, re-checked against the results:
 - **R20 (code):** read the lost pageable experts off the decode thread. Target:
   mode 2's 0.87 ms per token of blocking reads warm, 3.1 ms over tokens
   3-130. Bounded by the RAM budget; after Q21.
-- R14 (sync idle 2.1 ms per token) stays next after these.
+- R14: its pinned-map half was rejected in EXP-0008; the sync half is bounded
+  at 0.4 to 0.8 ms per token and should first check the host's lead (Q22).
 
 If the user prefers no new code: R12b alone, or R19's microbenchmark, or Q20's
 llama-bench rep checks (now with `GGML_CUDA_REGISTER_HOST` set explicitly).
 
 ## Pending benchmark commands
 
-None queued. `research/results/experiments/EXP-0007/runs.sh` is the current
-timeline harness (clears the cache variables, balloon at two levels, eviction,
+None queued. `research/results/experiments/EXP-0008/runs.sh` is the light
+timeline harness (env.sh, eviction, Nsight, no balloon) with `analyze.py`;
+`gate.sh` runs B1 with the ClassLRU arm, B3 and the tests; `policy4.sh` the
+four-prompt policy comparison. `research/results/experiments/EXP-0007/runs.sh`
+is the full timeline harness (clears the cache variables, balloon at two levels, eviction,
 watchdog, typeperf, Nsight, selection trace and copy log; captures in
 `C:/nsys/exp0007`), `attrib.py` the fault attribution and `analyze.py` the
 pre-registered analysis. Run the correctness gate with

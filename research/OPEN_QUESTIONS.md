@@ -3,7 +3,22 @@
 Unresolved questions, missing evidence, and what it would take to settle each.
 Ordered by value, not by age. Q11 to Q14 are new from EXP-0004, Q15 to Q17 from
 EXP-0005, Q18 and Q19 from EXP-0006, Q20 from the 2026-11-01 merge check, Q21
-from EXP-0007.
+from EXP-0007, Q22 from EXP-0008.
+
+## Q22 - Why does the host spend longer in `cudaMemcpyAsync` when the slot maps are pinned?
+
+**New, from EXP-0008.** With the 1 KiB slot maps in pinned memory their upload
+no longer waits (28 us to 0.8 us at the median), but the GPU's busy time stays
+the same and its idle grows by 0.6 to 2.6 ms per token warm; the timeline puts
+it in the host's `cudaMemcpyAsync` calls, 1 to 2 ms per token longer (address
+order, about half the expert bytes pageable). The likely cause is that the
+pageable map copy paced the layer's pageable expert copies, which the driver
+stages through the host, but this was not isolated. It decides whether any
+GPU-side wait can be removed without moving the time to the host (R14, R13).
+
+**To settle:** the same two arms fully pinned (`LLAMA_MOE_PIN_MIB` at the
+budget, few pageable copies) and fully pageable; if the loss goes with the
+pageable expert copies, it is staging contention (R15).
 
 ## Q21 - Why does the file's tail never stay resident, and what takes the head?
 

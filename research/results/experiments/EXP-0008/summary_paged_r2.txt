@@ -1,0 +1,22 @@
+C:/nsys/exp0008/paged_r2.sqlite: 1020 tokens, 47.86 ms/token (median 44.76)
+  per token: compute 12.21  h2d 22.64  d2h 0.12  idle 12.88  compute/h2d overlap 0.000 ms
+  shares: compute 25.5%  h2d 47.3%  d2h 0.3%  memset 0.0%  idle 26.9%  overlap_compute_h2d 0.0%
+  overlap / min(compute, h2d) = 0.00%
+  h2d 224.4 MiB/token (224.3 expert), 10.39 GB/s while copying, 4.92 GB/s over token time
+  by source kind MiB/token: {'pageable': 115.30728400735295, 'pinned': 109.07748339783912}
+  calls/token: {'n_h2d': 411.11764705882354, 'n_h2d_expert': 365.11764705882354, 'n_h2d_small': 46, 'n_d2h': 41, 'n_graph_launch': 40.851960784313725, 'n_kernel': 4.648039215686275}
+  host API ms/token: cudaGraphLaunch 1.01, cudaMemcpyAsync 23.96, cudaStreamSynchronize 21.86
+  GPU idle ms/token while host in: cudaStreamSynchronize 1.63, cudaMemcpyAsync 10.33, cudaGraphLaunch 0.12, cudaLaunchKernel 0.01, no_api 0.79, expert_copy_slow 6.28, expert_copy_fast 3.62
+  host ms/token in expert copies: slow 6.48, fast 16.72 (4.1 slow copies/token)
+  app registered: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+  app prompt eval time: prompt eval time =    3334.63 ms /    46 tokens (   72.49 ms per token,    13.79 tokens per second)
+  app eval time: eval time =   48857.99 ms /  1023 runs   (   47.76 ms per token,    20.94 tokens per second)
+  app graphs reused: graphs reused =       1018
+  app ubatch <= 8:: ubatch <= 8: hits = 202502, misses = 124866 (0 on the CPU), hit rate = 61.86%, uploaded = 230127.88 MiB
+  app large batches:: large batches: 6306 uploads of uncached experts, 5718.87 MiB
+  expert copies from pageable: n=192392, aggregate GPU 8.84 GB/s, host 5.41 GB/s, per-copy GPU median 8.20
+  expert copies from pageable/fast: n=188185, aggregate GPU 8.81 GB/s, host 7.45 GB/s, per-copy GPU median 8.18
+  expert copies from pageable/slow: n=4207, aggregate GPU 10.30 GB/s, host 0.41 GB/s, per-copy GPU median 9.97
+  expert copies from pinned: n=180028, aggregate GPU 12.82 GB/s, host 134.83 GB/s, per-copy GPU median 12.92
+  expert copies from pinned/fast: n=180027, aggregate GPU 12.82 GB/s, host 134.91 GB/s, per-copy GPU median 12.92
+  expert copies from pinned/slow: n=1, aggregate GPU 12.91 GB/s, host 1.09 GB/s, per-copy GPU median 12.91

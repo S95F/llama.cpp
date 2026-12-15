@@ -1,0 +1,8 @@
+  cache: n_expert=300, n_layer=1, n_slots=70, n_used=8, n_tokens=8, n_banks=3, n_caches=1: OK
+  cache: n_expert=8, n_layer=2, n_slots=8, n_used=4, n_tokens=4, n_banks=1, n_caches=1: OK
+  cache: n_expert=16, n_layer=2, n_slots=12, n_used=4, n_tokens=2, n_banks=1, n_caches=2: OK
+  cache: n_expert=64, n_layer=2, n_slots=24, n_used=8, n_tokens=1, n_banks=3, n_caches=2: OK
+CPU (AMD Ryzen 7 9700X 8-Core Processor             )
+  14 of 14 not supported
+14 passed, 0 failed
+exit 0

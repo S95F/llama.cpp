@@ -18,11 +18,13 @@ with the missing test named).
 | EXP-0005 | 2026-10-31 | Pinning about 15000 MiB, most-selected experts first, cuts the warm 2048 MiB token to 42 ms or less, and beats address order at the same MiB (R11); a fixed page-cache state makes reps agree within 3% (R10); `--load-mode none` (R5) | **Adopt** (opt-in `LLAMA_MOE_PIN_PROFILE`, upload split at pinned-range edges). R10 falsified in part | warm 52.95 -> 36.43 ms (-31%) at 14924 MiB by profile; profile vs address -2.69 ms (-6.8%) at 15000 MiB, -3.55 ms (-8.1%) at the default cap, same sign both rounds; `--load-mode none` about 80% pinned, 38.21 ms (matched window); correctness 10/10 at 256 tokens with every expert on the GPU, and the old gate found to compare CPU with GPU | [EXP-0005.md](experiments/EXP-0005.md) |
 | EXP-0006 | 2026-10-31 | Pinning by the run's own first 64 or 128 decode passes is within 1 ms of the file profile warm and beats address order over the whole run (R17); the file profile transfers worse to an unlike prompt (Q17); a fixed launch headroom makes reps agree (R16, its reproducibility half) | **Adopt** (opt-in `LLAMA_MOE_PIN_ONLINE=<N>`; the fixed-headroom harness). H1-H4 hold, H1 and H2 narrowly | warm vs file profile +0.65, -0.16, +0.83, +0.90 ms; over tokens 3-1022 -0.47 and -0.54 ms vs address order (predicted -2, -1), about 3 s per run behind the file profile at the default cap (6-7 s at 15000 MiB); out of domain 6.2% faster than the file profile warm, 0.64 s ahead end to end; reps within 0.8%, drift slope +0.011; 2.0-12% of the pageable expert copies fault under profile pinning (0.9% address order); correctness 11/11 | [EXP-0006.md](experiments/EXP-0006.md) |
 | EXP-0007 | 2026-11-01 | One `PrefetchVirtualMemory` call per layer over the missed experts' pages beats faulting them in one by one (R12); the pageable copies that fault are the ones not read for long (Q18); less launch headroom slows prefill and raises faults (R16b) | **Adopt** (opt-in `LLAMA_MOE_PREFETCH=2`, probed by working set). H1 falsified; H2-H4 hold | gate G: prefetch then copy 0.27x the faulting copy (cold, 3 experts); warm profile -2.59 ms (-6.2%), address order -1.74 (-3.9%), mode 1 -0.96 and +2.03; cold unpinned mode 1 -12.91 ms (-16.5%); 99.9% of the remaining faults are first reads since the load, re-reads essentially never fault; 1 GiB less headroom +0.5-0.6 s prefill, +0.93 ms warm; correctness 14/14 | [EXP-0007.md](experiments/EXP-0007.md) |
+| EXP-0008 | 2026-12-14 | After the merge of upstream `0da2b846c`: the slot maps in pinned memory save 1.2 to 1.6 ms per token warm (R14a); upstream's ClassLRU as a same-build B1 arm; a configuration log | **Reject** (pinned maps, removed); **Adopt** (opt-in `LLAMA_MOE_CACHE_POLICY=classlru`, the `env` log, `moe-bench/env.sh`) | pinned maps: map wait 28 -> 0.8 us but warm +1.0 to +2.5 ms per token (both reps), B2 +1.1% inside the spread; ClassLRU exact against its port at 7/7 sizes, beats the shipping SLRU 4/4 traces from 586 MiB up (+0.2 to +5.0 points), loses 4/4 at 256-384 (-0.7 to -2.8); B1 14/14 exact, correctness 19/19 | [EXP-0008.md](experiments/EXP-0008.md) |
 
-Next: **EXP-0008**, not chosen until the next `go`. ROADMAP priority 1 is
-R12b (the probed prefetch unpinned, at 15000 MiB and on the story prompt, then
-the default) and R20 (read the never-read pageable experts off the decode
-thread). Not started; awaiting authorization.
+Next: **EXP-0009**, not chosen until the next `go`. ROADMAP priority 1 is now
+R22 (ClassLRU above one token's experts, needs the user's decision on the
+default policy), R12b (the probed prefetch unpinned, at 15000 MiB and on the
+story prompt, then the default) and R20 (read the never-read pageable experts
+off the decode thread). Not started; awaiting authorization.
 
 ## Dependency graph
 
@@ -61,6 +63,11 @@ EXP-0004  (timeline: no overlap; faults, staging, DMA)  DONE
           |      +-- R16b (prefill against launch headroom; one level in EXP-0007)
           +-- R13 (copy stream + next-layer prediction) <-- Q7 supplies the predictor
           +-- R14 (per-layer round trip)
+                 +-- EXP-0008 (R14a pinned slot maps: rejected; Q22)  DONE
+
+EXP-0008  (ClassLRU arm, exact against moe-cache-tune.py's port)  DONE
+   ^-- B1 on hardware; prompts b, c, d re-traced by their shipping runs
+   +-- R22 (ClassLRU above one token's experts, the sampled victim below)
 ```
 
 R4 (separate pinning from page residency) depends on EXP-0000 and on the
