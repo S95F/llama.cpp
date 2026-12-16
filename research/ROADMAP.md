@@ -4,7 +4,35 @@ Prioritized optimization opportunities. Reordered after every experiment, not
 followed blindly. Each item carries an estimate of gain, complexity, risk and
 cost, and names the evidence that motivates it.
 
-Last reprioritized: 2026-11-01, after EXP-0007.
+Last reprioritized: 2026-12-16, after EXP-0010: the Codey track comes first,
+in the order below. Priorities 1 to 4 keep their order of 2026-11-01 behind it.
+
+**What EXP-0010 changed.** B8, an agent session on the server Codey runs, is
+the first measurement in Codey's shape. Reading is 46.5 to 46.8% of the
+session and generation the rest, at 23.3 tok/s and a 61.89% hit rate. The
+reading is not a cache problem: a batch above 32 tokens uploads 7.0 GiB of
+experts at 81 tokens and 14.4 GiB at 2,048, the cache holds 3 GiB, and the
+time follows the bytes (Finding 16). Half of the reading is appends of one
+batch at 1.96 s and 12.0 GiB each, a quarter is prompts read again after a
+cut move or a changed system text (Finding 17), and the server's prompt cache
+grows by a GiB for each of those while the machine runs at half a GiB of RAM
+available. The earlier belief that reads had become 1.8 times faster since
+November came from a benchmark prompt of 20 words (FAILED_APPROACHES.md).
+None of the opt-in wins of EXP-0005 to 0007 has run in this shape.
+
+**What the review of Codey's use changed (2026-12-15, before EXP-0010).** The
+fork has one user, Codey, and every experiment so far measured a shape Codey
+does not run: single-token decode at a 2048 MiB cache in a fresh process, with
+variables set that Codey's server never gets. Codey runs one `llama-server`
+for many requests at a 3072 MiB cache with `-ub 2048`, and in its live runs
+reading the prompt took half the time or more (level 3, Codey's sweeps; none
+on the current build). A read above 32 tokens bypasses the cache and uploads
+the experts each ubatch uses (Finding 5), so none of the policy, pinning-order
+or prefetch results says anything about it yet. `--cache-reuse` is off for
+this model (IMROPE), so a prompt that differs early restarts from a context
+checkpoint or from zero. And the opt-in wins (profile pinning -31% warm, the
+probed prefetch -6%) are off in production, because Codey's server entry
+passes arguments only. EXP-0010.md lists the evidence with its levels.
 
 **What EXP-0007 changed.** R12 works, in its probed form. One
 `PrefetchVirtualMemory` call per layer over the missed experts' pages that are
@@ -174,6 +202,63 @@ prefetch: -2.59 ms (-6.2%) under the profile, -1.74 (-3.9%) under address
 order; mode 1 -0.96 and +2.03. Cold unpinned (tokens 3-126), mode 1 -12.91 ms
 (-16.5%). Same sign in both rounds everywhere; outputs unchanged. Mode 2 was
 not run unpinned or at 15000 MiB (R12b). KNOWLEDGE_BASE.md Finding 13.
+
+## Codey track
+
+Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
+
+### R24 - Measure an agent session on Codey's server configuration (B8)
+
+| | |
+|---|---|
+| Motivated by | The review above: no benchmark here had Codey's shape, and Q8 and Q12 were open for the same reason. |
+| Hypothesis | H1 to H8 in EXP-0010.md. |
+| Status | **Done in EXP-0010: Adopt** (measurement, no code change). H4 failed for one of two cut moves. Not done: one real Codey session with `-lv 4` (needs the user). |
+
+### R25 - What needs no new code, each as an arm of B8
+
+| | |
+|---|---|
+| Motivated by | EXP-0010: the opt-in wins were measured in decode at a 2048 MiB cache (the probed prefetch -6.2% warm, profile order -8.1% against address order at the default cap, EXP-0005 and 0007) and never on a server; variables in the user environment reach Codey's server as `GGML_CUDA_REGISTER_HOST` does; the prompt cache takes 3.8 GiB in one session on a machine with 0.5 GiB available; a long read is one 14.4 GiB upload per 2,048 tokens. |
+| Hypothesis | (a) `LLAMA_MOE_PREFETCH=2`, and `LLAMA_MOE_PIN_ONLINE=64` or a profile from a B8 trace, each cut B8's generation time by 3% or more and slow no read. (b) `--cache-ram 2048` keeps both restores (the parent after the sub-agent and after the topic request) and raises the median available RAM by 1.5 GiB or more. (c) `-b 4096 -ub 4096` fits the card and cuts the read time of pages, cut moves and system changes by 15% or more. (d) With (b), a larger `LLAMA_MOE_PIN_MIB` cuts the read time (a pinned byte moves at 12.8 GB/s, a pageable one at 8.2 to 8.9). |
+| Falsifiable by | Each arm against `rep1` and `rep2`, whose totals repeat within 1.6% (reads) and 0.4% (generation): a gain under the stated size, a slower read, a lost restore, or a launch that does not fit. Tokens read and reused must stay equal except in (b). |
+| Expected gain | Generation 5 to 10% (level 4: decode results at another cache size and pinning). Long reads up to 40 s of B8's 212 s of reading at half the batches (level 4, an upper bound: the upload share of a batch is from two points). |
+| Complexity | None for the arms. Adopted ones become Codey's arguments or user environment, then arguments in place of variables. |
+| Risk | RAM for (d), VRAM for (c): the card peaked at 7.5 to 7.6 of 8.19 GiB. B3 has no row at `-ub 4096`. |
+| Cost | Low: 8.5 minutes an arm. |
+
+### R26 - Stop reading the same tokens again
+
+| | |
+|---|---|
+| Motivated by | EXP-0010, Finding 17: a changed end of the system text reads 14,038 tokens again (20 to 21 s, once per user turn that follows edits in Codey); a cut move reads the kept half again (13 to 19 s); the thinning of checkpoints costs about 2,000 tokens (2.4 s) more at each cut move and sub-agent start. |
+| Hypothesis | (a) In Codey, the tool history placed after the conversation instead of at the end of the system text makes `system_changed` an append (under 2.5 s). (b) In the server, never thinning the checkpoint at the start of the first user message saves about 2,000 tokens at each cut move and sub-agent start. (c) In Codey, a cut that keeps a quarter of the budget instead of half reads a third as many tokens again per appended token (level 4: arithmetic), at the price of history. |
+| Falsifiable by | B8 with the session changed for (a) and (c) (`agent_session.py` has both shapes in one place), and the server patched for (b): tokens reused, which are exact. |
+| Expected gain | (a) 18 s of B8's 212 s of reading, and in use a 20 s wait at the start of a turn. (b) about 7 s. (c) up to 20 s. |
+| Complexity | (a) and (c) are Codey changes. (b) is a few lines in `tools/server/server-context.cpp`, an upstream file: a merge cost. |
+| Risk | (a) and (c) change what the model sees: Codey's own evals decide. |
+| Cost | Low for the measurement. |
+
+### R27 - The bytes of a read batch
+
+| | |
+|---|---|
+| Motivated by | EXP-0010, Finding 16: an append of one batch is 1.96 s and 12.0 GiB, and such appends are half of the reading. The cache cannot help (16% of the experts held, 58 to 92% needed). |
+| Hypothesis | Not fixed yet: Q24 first. A timeline of a 300-token and a 2,048-token read says how much of a batch is DMA, staging, faults and compute, and whether they overlap. |
+| Candidates | A larger pinned share (with R25's RAM); the next layer's experts uploaded while the current layer computes; the CPU for an expert that one or two tokens of the batch use. Each needs its bound from the timeline before any code. |
+| Cost | Low for the timeline (B7's method on two requests). |
+
+### Behind these
+
+- **R28 - The cold start.** The first read after a load took 17.5 to 35.5 s
+  for 12,336 tokens (EXP-0010). R19, R21 and a warm-up request after the load.
+- **R29 - Generation in Codey's shape.** 61.89% hits at 3072 MiB and 227 MiB
+  uploaded per generated token (Q27 first: a trace of B8 traffic). Then R20
+  and R13, measured on B8.
+- **Codey's speed check** should read source text and report uploaded bytes
+  (the server would need them in `timings`: a small part of R25's flags).
+- R23, R2b and R3 move behind all of these: a few tenths of a point of hit
+  rate in a band of cache sizes Codey does not use.
 
 ## Priority 1
 

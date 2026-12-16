@@ -1,0 +1,10 @@
+== rep1 2026-12-16T07:30:03Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 26.31 W, 1988 MiB
+   rep1 done 2026-12-16T07:38:33Z exit 0 gpu idle: 1 %, 30.07 W, 1155 MiB
+== rep2 2026-12-16T07:38:33Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 28.07 W, 1155 MiB
+   rep2 done 2026-12-16T07:46:38Z exit 0 gpu idle: 1 %, 31.66 W, 1076 MiB
+== lv4 2026-12-16T07:46:38Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 28.91 W, 1076 MiB
+   lv4 done 2026-12-16T07:54:39Z exit 0 gpu idle: 1 %, 32.00 W, 1073 MiB
+== words 2026-12-16T07:59:02Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 26.67 W, 1091 MiB
+   words done 2026-12-16T08:01:33Z exit 0 gpu idle: 1 %, 31.03 W, 1085 MiB
+== lv4b 2026-12-16T08:01:33Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 28.06 W, 1085 MiB
+   lv4b done 2026-12-16T08:09:34Z exit 0 gpu idle: 1 %, 32.78 W, 1079 MiB

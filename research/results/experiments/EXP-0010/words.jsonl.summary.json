@@ -1,0 +1,142 @@
+{
+ "by_label": {
+  "warmup": {
+   "n": 1,
+   "read_tokens": 12336,
+   "reused_tokens": 0,
+   "read_s": 29.909,
+   "gen_tokens": 64,
+   "gen_s": 3.078,
+   "other_s": 0.034
+  },
+  "words": {
+   "n": 3,
+   "read_tokens": 45087,
+   "reused_tokens": 0,
+   "read_s": 31.559,
+   "gen_tokens": 192,
+   "gen_s": 7.266,
+   "other_s": 0.234
+  },
+  "code": {
+   "n": 3,
+   "read_tokens": 46668,
+   "reused_tokens": 0,
+   "read_s": 58.728,
+   "gen_tokens": 192,
+   "gen_s": 8.395,
+   "other_s": 0.28
+  }
+ },
+ "session": {
+  "n": 6,
+  "read_tokens": 91755,
+  "reused_tokens": 0,
+  "read_s": 90.287,
+  "gen_tokens": 384,
+  "gen_s": 15.661,
+  "other_s": 0.514,
+  "read_share": 0.848,
+  "read_tok_s": 1016.3,
+  "gen_tok_s": 24.52
+ },
+ "one_ubatch_fit": null,
+ "reread": [
+  {
+   "i": 2,
+   "label": "words",
+   "prev_prompt_tokens": 15029,
+   "reused": 0,
+   "read": 15029,
+   "read_s": 10.58
+  },
+  {
+   "i": 4,
+   "label": "code",
+   "prev_prompt_tokens": 15200,
+   "reused": 0,
+   "read": 16268,
+   "read_s": 19.71
+  },
+  {
+   "i": 5,
+   "label": "words",
+   "prev_prompt_tokens": 15029,
+   "reused": 0,
+   "read": 15029,
+   "read_s": 10.56
+  },
+  {
+   "i": 6,
+   "label": "code",
+   "prev_prompt_tokens": 16268,
+   "reused": 0,
+   "read": 15200,
+   "read_s": 19.27
+  }
+ ],
+ "info": {
+  "requests": "C:/nsys/exp0010/words.jsonl",
+  "url": "http://127.0.0.1:18436",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 1,
+  "server": "C:/code/llama.cpp-moe-bin/llama-server.exe",
+  "server_args": [
+   "-m",
+   "C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+   "--n-cpu-moe",
+   "44",
+   "--moe-cache-mib",
+   "3072",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "-c",
+   "49152",
+   "-ctk",
+   "q4_0",
+   "-ctv",
+   "q4_0",
+   "-np",
+   "1",
+   "--cache-reuse",
+   "256",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ub",
+   "2048",
+   "--port",
+   "18436",
+   "--host",
+   "127.0.0.1",
+   "-lv",
+   "4"
+  ],
+  "start": {
+   "avail_mib": 22755,
+   "gpu_used_mib": 1091,
+   "gpu_util": 1
+  },
+  "load_s": 6.8,
+  "build_info": "b1494-dd13a9889",
+  "n_ctx": 49152,
+  "loaded": {
+   "avail_mib": 10744,
+   "ws_mib": 11851,
+   "private_mib": 7752,
+   "gpu_used_mib": 7440,
+   "gpu_util": 34
+  },
+  "end": {
+   "avail_mib": 491,
+   "ws_mib": 19975,
+   "private_mib": 9187,
+   "gpu_used_mib": 7510,
+   "gpu_util": 90
+  },
+  "server_stop": "clean"
+ }
+}

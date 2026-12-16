@@ -1,0 +1,1262 @@
+0.08.717.326 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.17, t =   4.01 s / 510.96 tokens per second
+0.11.201.437 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.33, t =   6.49 s / 630.91 tokens per second
+0.13.695.452 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.50, t =   8.99 s / 683.71 tokens per second
+0.16.222.430 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.66, t =  11.51 s / 711.53 tokens per second
+0.18.723.156 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.83, t =  14.01 s / 730.70 tokens per second
+0.19.403.793 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10288, progress = 0.83, t =  14.69 s / 700.12 tokens per second
+0.21.994.166 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  12332, progress = 1.00, t =  17.28 s / 713.45 tokens per second
+0.23.255.629 I llama_moe_cache: stats after 1000 slot-map copies:
+0.23.255.639 I llama_moe_cache: ubatch <= 8: hits = 4597, misses = 4518 (0 on the CPU), hit rate = 50.43%, uploaded = 8306.70 MiB
+0.23.255.640 I llama_moe_cache: large batches: 20259 experts copied from the cache, 12350.98 MiB
+0.23.255.642 I llama_moe_cache: large batches: 28197 uploads of uncached experts, 99817.76 MiB
+0.24.433.047 I llama_moe_cache: stats after 2000 slot-map copies:
+0.24.433.058 I llama_moe_cache: ubatch <= 8: hits = 9217, misses = 7898 (0 on the CPU), hit rate = 53.85%, uploaded = 14511.40 MiB
+0.24.433.059 I llama_moe_cache: large batches: 20259 experts copied from the cache, 12350.98 MiB
+0.24.433.060 I llama_moe_cache: large batches: 28197 uploads of uncached experts, 99817.76 MiB
+0.25.038.878 I slot print_timing: id  0 | task 0 | prompt eval time =   17482.37 ms / 12336 tokens (    1.42 ms per token,   705.63 tokens per second)
+0.25.038.883 I slot print_timing: id  0 | task 0 |        eval time =    2847.33 ms /    64 tokens (   45.20 ms per token,    22.13 tokens per second)
+0.29.687.757 I slot print_timing: id  0 | task 72 | prompt processing, n_tokens =   3660, progress = 0.64, t =   4.56 s / 801.78 tokens per second
+0.32.099.529 I slot print_timing: id  0 | task 72 | prompt processing, n_tokens =   5658, progress = 0.99, t =   6.98 s / 810.99 tokens per second
+0.32.809.412 I slot print_timing: id  0 | task 72 | prompt processing, n_tokens =   5704, progress = 1.00, t =   7.69 s / 742.08 tokens per second
+0.33.491.767 I llama_moe_cache: stats after 3000 slot-map copies:
+0.33.491.778 I llama_moe_cache: ubatch <= 8: hits = 14569, misses = 10809 (0 on the CPU), hit rate = 57.41%, uploaded = 19870.95 MiB
+0.33.491.778 I llama_moe_cache: large batches: 36435 experts copied from the cache, 22214.40 MiB
+0.33.491.779 I llama_moe_cache: large batches: 51114 uploads of uncached experts, 147641.69 MiB
+0.34.571.075 I llama_moe_cache: stats after 4000 slot-map copies:
+0.34.571.105 I llama_moe_cache: ubatch <= 8: hits = 20173, misses = 13205 (0 on the CPU), hit rate = 60.44%, uploaded = 24290.06 MiB
+0.34.571.115 I llama_moe_cache: large batches: 36435 experts copied from the cache, 22214.40 MiB
+0.34.571.116 I llama_moe_cache: large batches: 51114 uploads of uncached experts, 147641.69 MiB
+0.35.258.297 I slot print_timing: id  0 | task 72 | prompt eval time =    7860.23 ms /  5708 tokens (    1.38 ms per token,   726.19 tokens per second)
+0.35.258.303 I slot print_timing: id  0 | task 72 |        eval time =    2275.20 ms /    49 tokens (   47.40 ms per token,    21.10 tokens per second)
+0.37.415.061 I llama_moe_cache: stats after 5000 slot-map copies:
+0.37.415.073 I llama_moe_cache: ubatch <= 8: hits = 25609, misses = 16100 (0 on the CPU), hit rate = 61.40%, uploaded = 29603.03 MiB
+0.37.415.075 I llama_moe_cache: large batches: 41163 experts copied from the cache, 25096.57 MiB
+0.37.415.076 I llama_moe_cache: large batches: 59826 uploads of uncached experts, 157721.73 MiB
+0.38.184.309 I slot print_timing: id  0 | task 126 | prompt eval time =    1756.17 ms /   301 tokens (    5.83 ms per token,   171.40 tokens per second)
+0.38.184.313 I slot print_timing: id  0 | task 126 |        eval time =    1137.08 ms /    28 tokens (   42.11 ms per token,    23.75 tokens per second)
+0.40.713.309 I llama_moe_cache: stats after 6000 slot-map copies:
+0.40.713.319 I llama_moe_cache: ubatch <= 8: hits = 31042, misses = 19095 (0 on the CPU), hit rate = 61.91%, uploaded = 35109.23 MiB
+0.40.713.356 I llama_moe_cache: large batches: 46020 experts copied from the cache, 28056.68 MiB
+0.40.713.363 I llama_moe_cache: large batches: 66642 uploads of uncached experts, 170618.51 MiB
+0.41.656.784 I llama_moe_cache: stats after 7000 slot-map copies:
+0.41.656.793 I llama_moe_cache: ubatch <= 8: hits = 36645, misses = 21492 (0 on the CPU), hit rate = 63.03%, uploaded = 39516.50 MiB
+0.41.656.794 I llama_moe_cache: large batches: 46020 experts copied from the cache, 28056.68 MiB
+0.41.656.795 I llama_moe_cache: large batches: 66642 uploads of uncached experts, 170618.51 MiB
+0.42.129.471 I slot print_timing: id  0 | task 156 | prompt eval time =    2222.80 ms /   731 tokens (    3.04 ms per token,   328.86 tokens per second)
+0.42.129.478 I slot print_timing: id  0 | task 156 |        eval time =    1689.05 ms /    42 tokens (   41.20 ms per token,    24.27 tokens per second)
+0.44.803.880 I llama_moe_cache: stats after 8000 slot-map copies:
+0.44.803.891 I llama_moe_cache: ubatch <= 8: hits = 42233, misses = 24338 (0 on the CPU), hit rate = 63.44%, uploaded = 44755.73 MiB
+0.44.803.892 I llama_moe_cache: large batches: 50856 experts copied from the cache, 31003.97 MiB
+0.44.803.893 I llama_moe_cache: large batches: 74313 uploads of uncached experts, 182472.32 MiB
+0.45.745.680 I llama_moe_cache: stats after 9000 slot-map copies:
+0.45.745.690 I llama_moe_cache: ubatch <= 8: hits = 47967, misses = 26604 (0 on the CPU), hit rate = 64.32%, uploaded = 48926.10 MiB
+0.45.745.692 I llama_moe_cache: large batches: 50856 experts copied from the cache, 31003.97 MiB
+0.45.745.693 I llama_moe_cache: large batches: 74313 uploads of uncached experts, 182472.32 MiB
+0.46.694.584 I llama_moe_cache: stats after 10000 slot-map copies:
+0.46.694.595 I llama_moe_cache: ubatch <= 8: hits = 53738, misses = 28833 (0 on the CPU), hit rate = 65.08%, uploaded = 53023.52 MiB
+0.46.694.596 I llama_moe_cache: large batches: 50856 experts copied from the cache, 31003.97 MiB
+0.46.694.597 I llama_moe_cache: large batches: 74313 uploads of uncached experts, 182472.32 MiB
+0.47.534.215 I slot print_timing: id  0 | task 200 | prompt eval time =    2083.27 ms /   389 tokens (    5.36 ms per token,   186.73 tokens per second)
+0.47.534.220 I slot print_timing: id  0 | task 200 |        eval time =    3286.42 ms /    84 tokens (   39.60 ms per token,    25.26 tokens per second)
+0.50.046.987 I llama_moe_cache: stats after 11000 slot-map copies:
+0.50.046.995 I llama_moe_cache: ubatch <= 8: hits = 59161, misses = 31806 (0 on the CPU), hit rate = 65.04%, uploaded = 58492.98 MiB
+0.50.046.996 I llama_moe_cache: large batches: 55728 experts copied from the cache, 33973.54 MiB
+0.50.046.997 I llama_moe_cache: large batches: 80187 uploads of uncached experts, 196360.06 MiB
+0.51.065.625 I llama_moe_cache: stats after 12000 slot-map copies:
+0.51.065.635 I llama_moe_cache: ubatch <= 8: hits = 64563, misses = 34404 (0 on the CPU), hit rate = 65.24%, uploaded = 63272.46 MiB
+0.51.065.636 I llama_moe_cache: large batches: 55728 experts copied from the cache, 33973.54 MiB
+0.51.065.637 I llama_moe_cache: large batches: 80187 uploads of uncached experts, 196360.06 MiB
+0.51.520.256 I slot print_timing: id  0 | task 286 | prompt eval time =    2275.28 ms /   875 tokens (    2.60 ms per token,   384.57 tokens per second)
+0.51.520.295 I slot print_timing: id  0 | task 286 |        eval time =    1672.03 ms /    41 tokens (   41.80 ms per token,    23.92 tokens per second)
+0.54.205.494 I llama_moe_cache: stats after 13000 slot-map copies:
+0.54.205.507 I llama_moe_cache: ubatch <= 8: hits = 70054, misses = 37301 (0 on the CPU), hit rate = 65.25%, uploaded = 68605.20 MiB
+0.54.205.511 I llama_moe_cache: large batches: 60594 experts copied from the cache, 36939.22 MiB
+0.54.205.512 I llama_moe_cache: large batches: 86652 uploads of uncached experts, 209663.70 MiB
+0.55.153.533 I llama_moe_cache: stats after 14000 slot-map copies:
+0.55.153.544 I llama_moe_cache: ubatch <= 8: hits = 75478, misses = 39877 (0 on the CPU), hit rate = 65.43%, uploaded = 73346.45 MiB
+0.55.153.545 I llama_moe_cache: large batches: 60594 experts copied from the cache, 36939.22 MiB
+0.55.153.580 I llama_moe_cache: large batches: 86652 uploads of uncached experts, 209663.70 MiB
+0.55.450.381 I slot print_timing: id  0 | task 329 | prompt eval time =    2116.63 ms /   582 tokens (    3.64 ms per token,   274.97 tokens per second)
+0.55.450.387 I slot print_timing: id  0 | task 329 |        eval time =    1779.35 ms /    47 tokens (   38.68 ms per token,    25.85 tokens per second)
+0.57.822.343 I llama_moe_cache: stats after 15000 slot-map copies:
+0.57.822.353 I llama_moe_cache: ubatch <= 8: hits = 80874, misses = 42911 (0 on the CPU), hit rate = 65.33%, uploaded = 78923.25 MiB
+0.57.822.385 I llama_moe_cache: large batches: 65433 experts copied from the cache, 39888.59 MiB
+0.57.822.393 I llama_moe_cache: large batches: 95019 uploads of uncached experts, 220602.90 MiB
+0.58.779.907 I llama_moe_cache: stats after 16000 slot-map copies:
+0.58.779.915 I llama_moe_cache: ubatch <= 8: hits = 86185, misses = 45600 (0 on the CPU), hit rate = 65.40%, uploaded = 83864.09 MiB
+0.58.779.921 I llama_moe_cache: large batches: 65433 experts copied from the cache, 39888.59 MiB
+0.58.779.922 I llama_moe_cache: large batches: 95019 uploads of uncached experts, 220602.90 MiB
+0.59.367.476 I slot print_timing: id  0 | task 378 | prompt eval time =    1682.05 ms /   212 tokens (    7.93 ms per token,   126.04 tokens per second)
+0.59.367.481 I slot print_timing: id  0 | task 378 |        eval time =    2222.19 ms /    57 tokens (   39.68 ms per token,    25.20 tokens per second)
+1.01.978.700 I llama_moe_cache: stats after 17000 slot-map copies:
+1.01.978.736 I llama_moe_cache: ubatch <= 8: hits = 91556, misses = 48657 (0 on the CPU), hit rate = 65.30%, uploaded = 89484.46 MiB
+1.01.978.738 I llama_moe_cache: large batches: 70287 experts copied from the cache, 42846.48 MiB
+1.01.978.739 I llama_moe_cache: large batches: 100695 uploads of uncached experts, 234663.71 MiB
+1.02.960.684 I llama_moe_cache: stats after 18000 slot-map copies:
+1.02.960.693 I llama_moe_cache: ubatch <= 8: hits = 96913, misses = 51300 (0 on the CPU), hit rate = 65.39%, uploaded = 94347.06 MiB
+1.02.960.694 I llama_moe_cache: large batches: 70287 experts copied from the cache, 42846.48 MiB
+1.02.960.695 I llama_moe_cache: large batches: 100695 uploads of uncached experts, 234663.71 MiB
+1.03.763.824 I slot print_timing: id  0 | task 437 | prompt eval time =    2194.82 ms /   863 tokens (    2.54 ms per token,   393.20 tokens per second)
+1.03.763.828 I slot print_timing: id  0 | task 437 |        eval time =    2165.06 ms /    57 tokens (   38.66 ms per token,    25.87 tokens per second)
+1.06.030.216 I llama_moe_cache: stats after 19000 slot-map copies:
+1.06.030.226 I llama_moe_cache: ubatch <= 8: hits = 102528, misses = 54109 (0 on the CPU), hit rate = 65.46%, uploaded = 99510.56 MiB
+1.06.030.229 I llama_moe_cache: large batches: 75138 experts copied from the cache, 45802.57 MiB
+1.06.030.230 I llama_moe_cache: large batches: 106668 uploads of uncached experts, 248521.43 MiB
+1.07.056.531 I llama_moe_cache: stats after 20000 slot-map copies:
+1.07.056.541 I llama_moe_cache: ubatch <= 8: hits = 107625, misses = 57012 (0 on the CPU), hit rate = 65.37%, uploaded = 104856.23 MiB
+1.07.056.542 I llama_moe_cache: large batches: 75138 experts copied from the cache, 45802.57 MiB
+1.07.056.542 I llama_moe_cache: large batches: 106668 uploads of uncached experts, 248521.43 MiB
+1.07.928.599 I slot print_timing: id  0 | task 496 | prompt eval time =    2118.85 ms /   662 tokens (    3.20 ms per token,   312.43 tokens per second)
+1.07.928.604 I slot print_timing: id  0 | task 496 |        eval time =    2007.78 ms /    51 tokens (   40.16 ms per token,    24.90 tokens per second)
+1.10.327.973 I llama_moe_cache: stats after 21000 slot-map copies:
+1.10.327.986 I llama_moe_cache: ubatch <= 8: hits = 113061, misses = 59988 (0 on the CPU), hit rate = 65.33%, uploaded = 110319.47 MiB
+1.10.327.987 I llama_moe_cache: large batches: 80016 experts copied from the cache, 48775.63 MiB
+1.10.327.988 I llama_moe_cache: large batches: 112089 uploads of uncached experts, 262821.76 MiB
+1.11.269.163 I llama_moe_cache: stats after 22000 slot-map copies:
+1.11.269.174 I llama_moe_cache: ubatch <= 8: hits = 118493, misses = 62556 (0 on the CPU), hit rate = 65.45%, uploaded = 115043.23 MiB
+1.11.269.177 I llama_moe_cache: large batches: 80016 experts copied from the cache, 48775.63 MiB
+1.11.269.178 I llama_moe_cache: large batches: 112089 uploads of uncached experts, 262821.76 MiB
+1.11.933.792 I slot print_timing: id  0 | task 549 | prompt eval time =    2299.51 ms /  1148 tokens (    2.00 ms per token,   499.24 tokens per second)
+1.11.933.797 I slot print_timing: id  0 | task 549 |        eval time =    1680.28 ms /    44 tokens (   39.08 ms per token,    25.59 tokens per second)
+1.14.196.049 I llama_moe_cache: stats after 23000 slot-map copies:
+1.14.196.059 I llama_moe_cache: ubatch <= 8: hits = 123859, misses = 65629 (0 on the CPU), hit rate = 65.37%, uploaded = 120692.01 MiB
+1.14.196.061 I llama_moe_cache: large batches: 84861 experts copied from the cache, 51728.09 MiB
+1.14.196.062 I llama_moe_cache: large batches: 119109 uploads of uncached experts, 275563.90 MiB
+1.15.123.289 I llama_moe_cache: stats after 24000 slot-map copies:
+1.15.123.297 I llama_moe_cache: ubatch <= 8: hits = 129377, misses = 68111 (0 on the CPU), hit rate = 65.51%, uploaded = 125254.74 MiB
+1.15.123.299 I llama_moe_cache: large batches: 84861 experts copied from the cache, 51728.09 MiB
+1.15.123.300 I llama_moe_cache: large batches: 119109 uploads of uncached experts, 275563.90 MiB
+1.15.541.385 I slot print_timing: id  0 | task 595 | prompt eval time =    1914.29 ms /   324 tokens (    5.91 ms per token,   169.25 tokens per second)
+1.15.541.393 I slot print_timing: id  0 | task 595 |        eval time =    1661.05 ms /    44 tokens (   38.63 ms per token,    25.89 tokens per second)
+1.20.473.608 I slot print_timing: id  0 | task 641 | prompt processing, n_tokens =   4096, progress = 0.87, t =   4.91 s / 834.25 tokens per second
+1.22.277.780 I slot print_timing: id  0 | task 641 | prompt processing, n_tokens =   4400, progress = 0.89, t =   6.71 s / 655.35 tokens per second
+1.24.840.235 I slot print_timing: id  0 | task 641 | prompt processing, n_tokens =   6444, progress = 1.00, t =   9.28 s / 694.66 tokens per second
+1.25.490.447 I llama_moe_cache: stats after 25000 slot-map copies:
+1.25.490.457 I llama_moe_cache: ubatch <= 8: hits = 134910, misses = 70950 (0 on the CPU), hit rate = 65.53%, uploaded = 130482.55 MiB
+1.25.490.458 I llama_moe_cache: large batches: 103965 experts copied from the cache, 63368.24 MiB
+1.25.490.459 I llama_moe_cache: large batches: 141177 uploads of uncached experts, 332251.74 MiB
+1.26.378.096 I llama_moe_cache: stats after 26000 slot-map copies:
+1.26.378.106 I llama_moe_cache: ubatch <= 8: hits = 140655, misses = 73205 (0 on the CPU), hit rate = 65.77%, uploaded = 134633.56 MiB
+1.26.378.107 I llama_moe_cache: large batches: 103965 experts copied from the cache, 63368.24 MiB
+1.26.378.108 I llama_moe_cache: large batches: 141177 uploads of uncached experts, 332251.74 MiB
+1.26.666.270 I slot print_timing: id  0 | task 641 | prompt eval time =    9396.57 ms /  6448 tokens (    1.46 ms per token,   686.21 tokens per second)
+1.26.666.275 I slot print_timing: id  0 | task 641 |        eval time =    1705.91 ms /    47 tokens (   37.09 ms per token,    26.97 tokens per second)
+1.29.408.222 I llama_moe_cache: stats after 27000 slot-map copies:
+1.29.408.231 I llama_moe_cache: ubatch <= 8: hits = 146094, misses = 76215 (0 on the CPU), hit rate = 65.72%, uploaded = 140167.05 MiB
+1.29.408.232 I llama_moe_cache: large batches: 108825 experts copied from the cache, 66329.50 MiB
+1.29.408.233 I llama_moe_cache: large batches: 147657 uploads of uncached experts, 345519.55 MiB
+1.30.327.812 I llama_moe_cache: stats after 28000 slot-map copies:
+1.30.327.824 I llama_moe_cache: ubatch <= 8: hits = 151680, misses = 78629 (0 on the CPU), hit rate = 65.86%, uploaded = 144605.98 MiB
+1.30.327.825 I llama_moe_cache: large batches: 108825 experts copied from the cache, 66329.50 MiB
+1.30.327.826 I llama_moe_cache: large batches: 147657 uploads of uncached experts, 345519.55 MiB
+1.30.701.441 I slot print_timing: id  0 | task 693 | prompt eval time =    2010.01 ms /   446 tokens (    4.51 ms per token,   221.89 tokens per second)
+1.30.701.449 I slot print_timing: id  0 | task 693 |        eval time =    1990.07 ms /    51 tokens (   39.80 ms per token,    25.12 tokens per second)
+1.33.258.575 I llama_moe_cache: stats after 29000 slot-map copies:
+1.33.258.586 I llama_moe_cache: ubatch <= 8: hits = 157145, misses = 81631 (0 on the CPU), hit rate = 65.81%, uploaded = 150122.80 MiB
+1.33.258.589 I llama_moe_cache: large batches: 113601 experts copied from the cache, 69239.61 MiB
+1.33.258.590 I llama_moe_cache: large batches: 155097 uploads of uncached experts, 357852.04 MiB
+1.34.247.334 I llama_moe_cache: stats after 30000 slot-map copies:
+1.34.247.345 I llama_moe_cache: ubatch <= 8: hits = 162446, misses = 84330 (0 on the CPU), hit rate = 65.83%, uploaded = 155083.45 MiB
+1.34.247.346 I llama_moe_cache: large batches: 113601 experts copied from the cache, 69239.61 MiB
+1.34.247.347 I llama_moe_cache: large batches: 155097 uploads of uncached experts, 357852.04 MiB
+1.34.462.563 I slot print_timing: id  0 | task 746 | prompt eval time =    1890.34 ms /   279 tokens (    6.78 ms per token,   147.59 tokens per second)
+1.34.462.568 I slot print_timing: id  0 | task 746 |        eval time =    1825.26 ms /    47 tokens (   39.68 ms per token,    25.20 tokens per second)
+1.37.147.419 I llama_moe_cache: stats after 31000 slot-map copies:
+1.37.147.435 I llama_moe_cache: ubatch <= 8: hits = 168057, misses = 87196 (0 on the CPU), hit rate = 65.84%, uploaded = 160350.69 MiB
+1.37.147.437 I llama_moe_cache: large batches: 118383 experts copied from the cache, 72153.61 MiB
+1.37.147.438 I llama_moe_cache: large batches: 162321 uploads of uncached experts, 370357.21 MiB
+1.38.140.181 I llama_moe_cache: stats after 32000 slot-map copies:
+1.38.140.191 I llama_moe_cache: ubatch <= 8: hits = 173390, misses = 89863 (0 on the CPU), hit rate = 65.86%, uploaded = 165251.98 MiB
+1.38.140.192 I llama_moe_cache: large batches: 118383 experts copied from the cache, 72153.61 MiB
+1.38.140.193 I llama_moe_cache: large batches: 162321 uploads of uncached experts, 370357.21 MiB
+1.38.239.794 I slot print_timing: id  0 | task 795 | prompt eval time =    1894.48 ms /   316 tokens (    6.00 ms per token,   166.80 tokens per second)
+1.38.239.800 I slot print_timing: id  0 | task 795 |        eval time =    1837.60 ms /    47 tokens (   39.95 ms per token,    25.03 tokens per second)
+1.40.641.279 I llama_moe_cache: stats after 33000 slot-map copies:
+1.40.641.289 I llama_moe_cache: ubatch <= 8: hits = 179070, misses = 92666 (0 on the CPU), hit rate = 65.90%, uploaded = 170406.75 MiB
+1.40.641.291 I llama_moe_cache: large batches: 122985 experts copied from the cache, 74959.66 MiB
+1.40.641.292 I llama_moe_cache: large batches: 171156 uploads of uncached experts, 379988.38 MiB
+1.41.595.357 I slot print_timing: id  0 | task 844 | prompt eval time =    1519.75 ms /   129 tokens (   11.78 ms per token,    84.88 tokens per second)
+1.41.595.363 I slot print_timing: id  0 | task 844 |        eval time =    1791.06 ms /    47 tokens (   38.94 ms per token,    25.68 tokens per second)
+1.43.948.961 I llama_moe_cache: stats after 34000 slot-map copies:
+1.43.948.970 I llama_moe_cache: ubatch <= 8: hits = 184584, misses = 95537 (0 on the CPU), hit rate = 65.89%, uploaded = 175681.12 MiB
+1.43.948.973 I llama_moe_cache: large batches: 127854 experts copied from the cache, 77927.02 MiB
+1.43.948.974 I llama_moe_cache: large batches: 176391 uploads of uncached experts, 394418.70 MiB
+1.44.923.948 I llama_moe_cache: stats after 35000 slot-map copies:
+1.44.923.959 I llama_moe_cache: ubatch <= 8: hits = 190106, misses = 98015 (0 on the CPU), hit rate = 65.98%, uploaded = 180240.01 MiB
+1.44.923.960 I llama_moe_cache: large batches: 127854 experts copied from the cache, 77927.02 MiB
+1.44.923.961 I llama_moe_cache: large batches: 176391 uploads of uncached experts, 394418.70 MiB
+1.45.782.827 I slot print_timing: id  0 | task 893 | prompt eval time =    2335.07 ms /  1089 tokens (    2.14 ms per token,   466.37 tokens per second)
+1.45.782.832 I slot print_timing: id  0 | task 893 |        eval time =    1830.62 ms /    47 tokens (   39.80 ms per token,    25.13 tokens per second)
+1.47.134.801 I llama_moe_cache: stats after 36000 slot-map copies:
+1.47.134.816 I llama_moe_cache: ubatch <= 8: hits = 195706, misses = 100862 (0 on the CPU), hit rate = 65.99%, uploaded = 185468.82 MiB
+1.47.134.817 I llama_moe_cache: large batches: 132606 experts copied from the cache, 80822.76 MiB
+1.47.134.818 I llama_moe_cache: large batches: 185586 uploads of uncached experts, 401595.74 MiB
+1.48.040.613 I llama_moe_cache: stats after 37000 slot-map copies:
+1.48.040.622 I llama_moe_cache: ubatch <= 8: hits = 201379, misses = 103189 (0 on the CPU), hit rate = 66.12%, uploaded = 189752.52 MiB
+1.48.040.623 I llama_moe_cache: large batches: 132606 experts copied from the cache, 80822.76 MiB
+1.48.040.624 I llama_moe_cache: large batches: 185586 uploads of uncached experts, 401595.74 MiB
+1.49.021.915 I llama_moe_cache: stats after 38000 slot-map copies:
+1.49.021.925 I llama_moe_cache: ubatch <= 8: hits = 206752, misses = 105816 (0 on the CPU), hit rate = 66.15%, uploaded = 194580.02 MiB
+1.49.021.926 I llama_moe_cache: large batches: 132606 experts copied from the cache, 80822.76 MiB
+1.49.021.929 I llama_moe_cache: large batches: 185586 uploads of uncached experts, 401595.74 MiB
+1.49.144.009 I slot print_timing: id  0 | task 942 | prompt eval time =    1201.56 ms /    81 tokens (   14.83 ms per token,    67.41 tokens per second)
+1.49.144.014 I slot print_timing: id  0 | task 942 |        eval time =    2126.16 ms /    57 tokens (   37.97 ms per token,    26.34 tokens per second)
+1.51.949.846 I llama_moe_cache: stats after 39000 slot-map copies:
+1.51.949.857 I llama_moe_cache: ubatch <= 8: hits = 212266, misses = 108765 (0 on the CPU), hit rate = 66.12%, uploaded = 200000.67 MiB
+1.51.949.858 I llama_moe_cache: large batches: 137424 experts copied from the cache, 83758.77 MiB
+1.51.949.859 I llama_moe_cache: large batches: 192681 uploads of uncached experts, 414245.45 MiB
+1.52.908.461 I slot print_timing: id  0 | task 1001 | prompt eval time =    1916.74 ms /   411 tokens (    4.66 ms per token,   214.43 tokens per second)
+1.52.908.466 I slot print_timing: id  0 | task 1001 |        eval time =    1815.51 ms /    45 tokens (   41.26 ms per token,    24.24 tokens per second)
+1.54.957.041 I llama_moe_cache: stats after 40000 slot-map copies:
+1.54.957.053 I llama_moe_cache: ubatch <= 8: hits = 217581, misses = 111938 (0 on the CPU), hit rate = 66.03%, uploaded = 205825.78 MiB
+1.54.957.054 I llama_moe_cache: large batches: 142224 experts copied from the cache, 86682.72 MiB
+1.54.957.055 I llama_moe_cache: large batches: 199737 uploads of uncached experts, 426829.20 MiB
+1.55.992.510 I llama_moe_cache: stats after 41000 slot-map copies:
+1.55.992.521 I llama_moe_cache: ubatch <= 8: hits = 222739, misses = 114780 (0 on the CPU), hit rate = 65.99%, uploaded = 211055.62 MiB
+1.55.992.522 I llama_moe_cache: large batches: 142224 experts copied from the cache, 86682.72 MiB
+1.55.992.523 I llama_moe_cache: large batches: 199737 uploads of uncached experts, 426829.20 MiB
+1.57.008.913 I slot print_timing: id  0 | task 1048 | prompt eval time =    1963.85 ms /   342 tokens (    5.74 ms per token,   174.15 tokens per second)
+1.57.008.917 I slot print_timing: id  0 | task 1048 |        eval time =    2099.75 ms /    51 tokens (   41.99 ms per token,    23.81 tokens per second)
+2.00.119.409 I slot print_timing: id  0 | task 1101 | prompt processing, n_tokens =   2029, progress = 1.00, t =   3.03 s / 669.86 tokens per second
+2.00.159.046 I llama_moe_cache: stats after 42000 slot-map copies:
+2.00.159.057 I llama_moe_cache: ubatch <= 8: hits = 227571, misses = 117708 (0 on the CPU), hit rate = 65.91%, uploaded = 216430.17 MiB
+2.00.159.059 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.00.159.060 I llama_moe_cache: large batches: 147042 experts copied from the cache, 89619.00 MiB
+2.00.159.060 I llama_moe_cache: large batches: 204777 uploads of uncached experts, 441491.33 MiB
+2.01.164.435 I llama_moe_cache: stats after 43000 slot-map copies:
+2.01.164.445 I llama_moe_cache: ubatch <= 8: hits = 233151, misses = 120369 (0 on the CPU), hit rate = 65.95%, uploaded = 221322.80 MiB
+2.01.164.449 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.01.164.450 I llama_moe_cache: large batches: 147042 experts copied from the cache, 89619.00 MiB
+2.01.164.451 I llama_moe_cache: large batches: 204777 uploads of uncached experts, 441491.33 MiB
+2.01.796.187 I slot print_timing: id  0 | task 1101 | prompt eval time =    3133.50 ms /  2033 tokens (    1.54 ms per token,   648.80 tokens per second)
+2.01.796.192 I slot print_timing: id  0 | task 1101 |        eval time =    1572.28 ms /    41 tokens (   39.31 ms per token,    25.44 tokens per second)
+2.06.682.150 I slot print_timing: id  0 | task 1145 | prompt processing, n_tokens =   4096, progress = 0.75, t =   4.86 s / 843.09 tokens per second
+2.08.941.913 I slot print_timing: id  0 | task 1145 | prompt processing, n_tokens =   5337, progress = 0.84, t =   7.12 s / 749.78 tokens per second
+2.11.427.122 I slot print_timing: id  0 | task 1145 | prompt processing, n_tokens =   7381, progress = 1.00, t =   9.60 s / 768.59 tokens per second
+2.11.880.075 I llama_moe_cache: stats after 44000 slot-map copies:
+2.11.880.086 I llama_moe_cache: ubatch <= 8: hits = 238463, misses = 123350 (0 on the CPU), hit rate = 65.91%, uploaded = 226809.80 MiB
+2.11.880.087 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.11.880.088 I llama_moe_cache: large batches: 166278 experts copied from the cache, 101340.13 MiB
+2.11.880.089 I llama_moe_cache: large batches: 224961 uploads of uncached experts, 499808.80 MiB
+2.12.787.862 I llama_moe_cache: stats after 45000 slot-map copies:
+2.12.787.870 I llama_moe_cache: ubatch <= 8: hits = 244135, misses = 125678 (0 on the CPU), hit rate = 66.02%, uploaded = 231095.23 MiB
+2.12.787.872 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.12.787.873 I llama_moe_cache: large batches: 166278 experts copied from the cache, 101340.13 MiB
+2.12.787.874 I llama_moe_cache: large batches: 224961 uploads of uncached experts, 499808.80 MiB
+2.13.637.578 I slot print_timing: id  0 | task 1145 | prompt eval time =    9702.09 ms /  7385 tokens (    1.31 ms per token,   761.18 tokens per second)
+2.13.637.583 I slot print_timing: id  0 | task 1145 |        eval time =    2111.70 ms /    55 tokens (   39.11 ms per token,    25.57 tokens per second)
+2.15.487.875 I llama_moe_cache: stats after 46000 slot-map copies:
+2.15.487.885 I llama_moe_cache: ubatch <= 8: hits = 249561, misses = 128651 (0 on the CPU), hit rate = 65.98%, uploaded = 236562.48 MiB
+2.15.487.888 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.15.487.889 I llama_moe_cache: large batches: 171003 experts copied from the cache, 104220.09 MiB
+2.15.487.890 I llama_moe_cache: large batches: 233163 uploads of uncached experts, 510717.33 MiB
+2.16.469.522 I llama_moe_cache: stats after 47000 slot-map copies:
+2.16.469.532 I llama_moe_cache: ubatch <= 8: hits = 254894, misses = 131318 (0 on the CPU), hit rate = 66.00%, uploaded = 241475.95 MiB
+2.16.469.534 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.16.469.535 I llama_moe_cache: large batches: 171003 experts copied from the cache, 104220.09 MiB
+2.16.469.536 I llama_moe_cache: large batches: 233163 uploads of uncached experts, 510717.33 MiB
+2.17.401.071 I llama_moe_cache: stats after 48000 slot-map copies:
+2.17.401.081 I llama_moe_cache: ubatch <= 8: hits = 260400, misses = 133812 (0 on the CPU), hit rate = 66.06%, uploaded = 246065.93 MiB
+2.17.401.085 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.17.401.087 I llama_moe_cache: large batches: 171003 experts copied from the cache, 104220.09 MiB
+2.17.401.088 I llama_moe_cache: large batches: 233163 uploads of uncached experts, 510717.33 MiB
+2.18.042.385 I slot print_timing: id  0 | task 1205 | prompt eval time =    1702.11 ms /   239 tokens (    7.12 ms per token,   140.41 tokens per second)
+2.18.042.393 I slot print_timing: id  0 | task 1205 |        eval time =    2672.97 ms /    70 tokens (   38.74 ms per token,    25.81 tokens per second)
+2.20.387.378 I llama_moe_cache: stats after 49000 slot-map copies:
+2.20.387.386 I llama_moe_cache: ubatch <= 8: hits = 265865, misses = 136801 (0 on the CPU), hit rate = 66.03%, uploaded = 251566.22 MiB
+2.20.387.390 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.20.387.391 I llama_moe_cache: large batches: 175815 experts copied from the cache, 107152.62 MiB
+2.20.387.392 I llama_moe_cache: large batches: 239985 uploads of uncached experts, 523609.34 MiB
+2.21.400.482 I llama_moe_cache: stats after 50000 slot-map copies:
+2.21.400.493 I llama_moe_cache: ubatch <= 8: hits = 271224, misses = 139442 (0 on the CPU), hit rate = 66.04%, uploaded = 256434.64 MiB
+2.21.400.495 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.21.400.496 I llama_moe_cache: large batches: 175815 experts copied from the cache, 107152.62 MiB
+2.21.400.497 I llama_moe_cache: large batches: 239985 uploads of uncached experts, 523609.34 MiB
+2.22.388.041 I llama_moe_cache: stats after 51000 slot-map copies:
+2.22.388.051 I llama_moe_cache: ubatch <= 8: hits = 276542, misses = 142124 (0 on the CPU), hit rate = 66.05%, uploaded = 261377.04 MiB
+2.22.388.053 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.22.388.053 I llama_moe_cache: large batches: 175815 experts copied from the cache, 107152.62 MiB
+2.22.388.054 I llama_moe_cache: large batches: 239985 uploads of uncached experts, 523609.34 MiB
+2.23.213.547 I slot print_timing: id  0 | task 1277 | prompt eval time =    1989.38 ms /   546 tokens (    3.64 ms per token,   274.46 tokens per second)
+2.23.213.552 I slot print_timing: id  0 | task 1277 |        eval time =    3150.96 ms /    80 tokens (   39.89 ms per token,    25.07 tokens per second)
+2.25.491.169 I llama_moe_cache: stats after 52000 slot-map copies:
+2.25.491.181 I llama_moe_cache: ubatch <= 8: hits = 282178, misses = 144911 (0 on the CPU), hit rate = 66.07%, uploaded = 266507.47 MiB
+2.25.491.183 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.25.491.184 I llama_moe_cache: large batches: 180660 experts copied from the cache, 110105.34 MiB
+2.25.491.185 I llama_moe_cache: large batches: 246540 uploads of uncached experts, 536837.21 MiB
+2.26.507.273 I llama_moe_cache: stats after 53000 slot-map copies:
+2.26.507.283 I llama_moe_cache: ubatch <= 8: hits = 287421, misses = 147668 (0 on the CPU), hit rate = 66.06%, uploaded = 271587.69 MiB
+2.26.507.284 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.26.507.285 I llama_moe_cache: large batches: 180660 experts copied from the cache, 110105.34 MiB
+2.26.507.286 I llama_moe_cache: large batches: 246540 uploads of uncached experts, 536837.21 MiB
+2.27.465.109 I llama_moe_cache: stats after 54000 slot-map copies:
+2.27.465.119 I llama_moe_cache: ubatch <= 8: hits = 292876, misses = 150213 (0 on the CPU), hit rate = 66.10%, uploaded = 276276.64 MiB
+2.27.465.120 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.27.465.121 I llama_moe_cache: large batches: 180660 experts copied from the cache, 110105.34 MiB
+2.27.465.121 I llama_moe_cache: large batches: 246540 uploads of uncached experts, 536837.21 MiB
+2.27.786.881 I slot print_timing: id  0 | task 1359 | prompt eval time =    2120.78 ms /   636 tokens (    3.33 ms per token,   299.89 tokens per second)
+2.27.786.886 I slot print_timing: id  0 | task 1359 |        eval time =    2413.74 ms /    61 tokens (   40.23 ms per token,    24.86 tokens per second)
+2.30.860.299 I llama_moe_cache: stats after 55000 slot-map copies:
+2.30.860.309 I llama_moe_cache: ubatch <= 8: hits = 298038, misses = 153467 (0 on the CPU), hit rate = 66.01%, uploaded = 282261.95 MiB
+2.30.860.311 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.30.860.312 I llama_moe_cache: large batches: 185532 experts copied from the cache, 113074.78 MiB
+2.30.860.312 I llama_moe_cache: large batches: 252087 uploads of uncached experts, 551052.67 MiB
+2.31.923.229 I llama_moe_cache: stats after 56000 slot-map copies:
+2.31.923.241 I llama_moe_cache: ubatch <= 8: hits = 303078, misses = 156427 (0 on the CPU), hit rate = 65.96%, uploaded = 287696.70 MiB
+2.31.923.242 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.31.923.243 I llama_moe_cache: large batches: 185532 experts copied from the cache, 113074.78 MiB
+2.31.923.244 I llama_moe_cache: large batches: 252087 uploads of uncached experts, 551052.67 MiB
+2.32.003.926 I slot print_timing: id  0 | task 1422 | prompt eval time =    2327.78 ms /  1147 tokens (    2.03 ms per token,   492.74 tokens per second)
+2.32.003.930 I slot print_timing: id  0 | task 1422 |        eval time =    1859.33 ms /    45 tokens (   42.26 ms per token,    23.66 tokens per second)
+2.35.344.056 I llama_moe_cache: stats after 57000 slot-map copies:
+2.35.344.067 I llama_moe_cache: ubatch <= 8: hits = 308252, misses = 159681 (0 on the CPU), hit rate = 65.88%, uploaded = 293677.69 MiB
+2.35.344.069 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.35.344.070 I llama_moe_cache: large batches: 190383 experts copied from the cache, 116031.27 MiB
+2.35.344.070 I llama_moe_cache: large batches: 258621 uploads of uncached experts, 564319.34 MiB
+2.36.481.729 I slot print_timing: id  0 | task 1469 | prompt eval time =    2156.49 ms /   437 tokens (    4.93 ms per token,   202.64 tokens per second)
+2.36.481.734 I slot print_timing: id  0 | task 1469 |        eval time =    2176.03 ms /    48 tokens (   46.30 ms per token,    21.60 tokens per second)
+2.41.880.034 I slot print_timing: id  0 | task 1519 | prompt processing, n_tokens =   4096, progress = 0.92, t =   5.36 s / 764.72 tokens per second
+2.43.660.085 I slot print_timing: id  0 | task 1519 | prompt processing, n_tokens =   4440, progress = 0.93, t =   7.14 s / 622.17 tokens per second
+2.46.297.847 I slot print_timing: id  0 | task 1519 | prompt processing, n_tokens =   6484, progress = 1.00, t =   9.77 s / 663.39 tokens per second
+2.46.338.956 I llama_moe_cache: stats after 58000 slot-map copies:
+2.46.338.965 I llama_moe_cache: ubatch <= 8: hits = 313203, misses = 162770 (0 on the CPU), hit rate = 65.80%, uploaded = 299346.68 MiB
+2.46.338.967 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.46.338.968 I llama_moe_cache: large batches: 209502 experts copied from the cache, 127681.24 MiB
+2.46.338.968 I llama_moe_cache: large batches: 280395 uploads of uncached experts, 621422.43 MiB
+2.47.404.715 I llama_moe_cache: stats after 59000 slot-map copies:
+2.47.404.728 I llama_moe_cache: ubatch <= 8: hits = 318862, misses = 165455 (0 on the CPU), hit rate = 65.84%, uploaded = 304284.73 MiB
+2.47.404.731 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.47.404.732 I llama_moe_cache: large batches: 209502 experts copied from the cache, 127681.24 MiB
+2.47.404.732 I llama_moe_cache: large batches: 280395 uploads of uncached experts, 621422.43 MiB
+2.48.302.942 I slot print_timing: id  0 | task 1519 | prompt eval time =    9895.85 ms /  6488 tokens (    1.53 ms per token,   655.63 tokens per second)
+2.48.302.947 I slot print_timing: id  0 | task 1519 |        eval time =    1883.30 ms /    47 tokens (   40.94 ms per token,    24.43 tokens per second)
+2.49.751.340 I llama_moe_cache: stats after 60000 slot-map copies:
+2.49.751.349 I llama_moe_cache: ubatch <= 8: hits = 324500, misses = 168251 (0 on the CPU), hit rate = 65.85%, uploaded = 309420.27 MiB
+2.49.751.351 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.49.751.352 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.49.751.352 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.50.727.521 I llama_moe_cache: stats after 61000 slot-map copies:
+2.50.727.550 I llama_moe_cache: ubatch <= 8: hits = 330023, misses = 170728 (0 on the CPU), hit rate = 65.91%, uploaded = 313975.71 MiB
+2.50.727.552 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.50.727.553 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.50.727.554 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.51.784.562 I llama_moe_cache: stats after 62000 slot-map copies:
+2.51.784.571 I llama_moe_cache: ubatch <= 8: hits = 335187, misses = 173564 (0 on the CPU), hit rate = 65.88%, uploaded = 319193.12 MiB
+2.51.784.573 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.51.784.574 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.51.784.575 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.52.972.781 I llama_moe_cache: stats after 63000 slot-map copies:
+2.52.972.790 I llama_moe_cache: ubatch <= 8: hits = 339600, misses = 177151 (0 on the CPU), hit rate = 65.72%, uploaded = 325783.14 MiB
+2.52.972.793 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.52.972.794 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.52.972.794 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.54.170.338 I llama_moe_cache: stats after 64000 slot-map copies:
+2.54.170.351 I llama_moe_cache: ubatch <= 8: hits = 344103, misses = 180648 (0 on the CPU), hit rate = 65.57%, uploaded = 332201.52 MiB
+2.54.170.353 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.54.170.355 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.54.170.356 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.55.400.876 I llama_moe_cache: stats after 65000 slot-map copies:
+2.55.400.886 I llama_moe_cache: ubatch <= 8: hits = 348393, misses = 184358 (0 on the CPU), hit rate = 65.40%, uploaded = 339004.05 MiB
+2.55.400.887 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.55.400.888 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.55.400.889 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.56.523.567 I llama_moe_cache: stats after 66000 slot-map copies:
+2.56.523.578 I llama_moe_cache: ubatch <= 8: hits = 353189, misses = 187562 (0 on the CPU), hit rate = 65.31%, uploaded = 344892.36 MiB
+2.56.523.580 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.56.523.581 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.56.523.581 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.57.749.010 I llama_moe_cache: stats after 67000 slot-map copies:
+2.57.749.020 I llama_moe_cache: ubatch <= 8: hits = 357626, misses = 191125 (0 on the CPU), hit rate = 65.17%, uploaded = 351426.42 MiB
+2.57.749.022 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.57.749.024 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.57.749.024 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+2.58.960.565 I llama_moe_cache: stats after 68000 slot-map copies:
+2.58.960.576 I llama_moe_cache: ubatch <= 8: hits = 361980, misses = 194771 (0 on the CPU), hit rate = 65.02%, uploaded = 358118.69 MiB
+2.58.960.578 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+2.58.960.579 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+2.58.960.580 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.00.124.932 I llama_moe_cache: stats after 69000 slot-map copies:
+3.00.124.947 I llama_moe_cache: ubatch <= 8: hits = 366751, misses = 198000 (0 on the CPU), hit rate = 64.94%, uploaded = 364048.60 MiB
+3.00.124.949 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.00.124.951 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.00.124.953 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.01.372.300 I llama_moe_cache: stats after 70000 slot-map copies:
+3.01.372.310 I llama_moe_cache: ubatch <= 8: hits = 371022, misses = 201729 (0 on the CPU), hit rate = 64.78%, uploaded = 370887.98 MiB
+3.01.372.312 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.01.372.313 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.01.372.314 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.02.579.605 I llama_moe_cache: stats after 71000 slot-map copies:
+3.02.579.615 I llama_moe_cache: ubatch <= 8: hits = 375420, misses = 205331 (0 on the CPU), hit rate = 64.64%, uploaded = 377486.18 MiB
+3.02.579.619 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.02.579.620 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.02.579.620 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.03.730.184 I llama_moe_cache: stats after 72000 slot-map copies:
+3.03.730.195 I llama_moe_cache: ubatch <= 8: hits = 380010, misses = 208741 (0 on the CPU), hit rate = 64.55%, uploaded = 383733.99 MiB
+3.03.730.197 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.03.730.198 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.03.730.200 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.04.970.394 I llama_moe_cache: stats after 73000 slot-map copies:
+3.04.970.401 I llama_moe_cache: ubatch <= 8: hits = 384192, misses = 212559 (0 on the CPU), hit rate = 64.38%, uploaded = 390728.95 MiB
+3.04.970.404 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.04.970.405 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.04.970.406 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.06.176.039 I llama_moe_cache: stats after 74000 slot-map copies:
+3.06.176.048 I llama_moe_cache: ubatch <= 8: hits = 388530, misses = 216221 (0 on the CPU), hit rate = 64.25%, uploaded = 397443.46 MiB
+3.06.176.051 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.06.176.051 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.06.176.052 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.07.402.639 I llama_moe_cache: stats after 75000 slot-map copies:
+3.07.402.649 I llama_moe_cache: ubatch <= 8: hits = 392829, misses = 219922 (0 on the CPU), hit rate = 64.11%, uploaded = 404233.26 MiB
+3.07.402.651 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.07.402.652 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.07.402.653 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.08.579.971 I llama_moe_cache: stats after 76000 slot-map copies:
+3.08.579.982 I llama_moe_cache: ubatch <= 8: hits = 397340, misses = 223411 (0 on the CPU), hit rate = 64.01%, uploaded = 410635.73 MiB
+3.08.579.984 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.08.579.985 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.08.579.987 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.09.808.198 I llama_moe_cache: stats after 77000 slot-map copies:
+3.09.808.208 I llama_moe_cache: ubatch <= 8: hits = 401646, misses = 227105 (0 on the CPU), hit rate = 63.88%, uploaded = 417398.66 MiB
+3.09.808.210 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.09.808.211 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.09.808.212 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.11.029.247 I llama_moe_cache: stats after 78000 slot-map copies:
+3.11.029.257 I llama_moe_cache: ubatch <= 8: hits = 405893, misses = 230858 (0 on the CPU), hit rate = 63.74%, uploaded = 424283.52 MiB
+3.11.029.260 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.11.029.261 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.11.029.261 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.12.150.343 I llama_moe_cache: stats after 79000 slot-map copies:
+3.12.150.355 I llama_moe_cache: ubatch <= 8: hits = 410581, misses = 234170 (0 on the CPU), hit rate = 63.68%, uploaded = 430366.42 MiB
+3.12.150.357 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.12.150.358 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.12.150.359 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.13.365.746 I llama_moe_cache: stats after 80000 slot-map copies:
+3.13.365.763 I llama_moe_cache: ubatch <= 8: hits = 414846, misses = 237905 (0 on the CPU), hit rate = 63.55%, uploaded = 437214.04 MiB
+3.13.365.767 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.13.365.768 I llama_moe_cache: large batches: 214305 experts copied from the cache, 130608.20 MiB
+3.13.365.770 I llama_moe_cache: large batches: 289587 uploads of uncached experts, 629472.65 MiB
+3.13.817.667 I slot print_timing: id  0 | task 1571 | prompt eval time =    1326.42 ms /    97 tokens (   13.67 ms per token,    73.13 tokens per second)
+3.13.817.672 I slot print_timing: id  0 | task 1571 |        eval time =   24149.63 ms /   512 tokens (   47.26 ms per token,    21.16 tokens per second)
+3.16.302.146 I llama_moe_cache: stats after 81000 slot-map copies:
+3.16.302.158 I llama_moe_cache: ubatch <= 8: hits = 419131, misses = 242058 (0 on the CPU), hit rate = 63.39%, uploaded = 444830.23 MiB
+3.16.302.162 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.16.302.163 I llama_moe_cache: large batches: 218853 experts copied from the cache, 133380.29 MiB
+3.16.302.163 I llama_moe_cache: large batches: 298017 uploads of uncached experts, 640160.25 MiB
+3.17.324.816 I slot print_timing: id  0 | task 2085 | prompt eval time =    1693.35 ms /   157 tokens (   10.79 ms per token,    92.72 tokens per second)
+3.17.324.821 I slot print_timing: id  0 | task 2085 |        eval time =    1766.49 ms /    39 tokens (   46.49 ms per token,    21.51 tokens per second)
+3.19.493.725 I llama_moe_cache: stats after 82000 slot-map copies:
+3.19.493.737 I llama_moe_cache: ubatch <= 8: hits = 424092, misses = 245497 (0 on the CPU), hit rate = 63.34%, uploaded = 451141.46 MiB
+3.19.493.739 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.19.493.740 I llama_moe_cache: large batches: 223731 experts copied from the cache, 136353.22 MiB
+3.19.493.741 I llama_moe_cache: large batches: 304128 uploads of uncached experts, 653847.87 MiB
+3.20.586.814 I llama_moe_cache: stats after 83000 slot-map copies:
+3.20.586.824 I llama_moe_cache: ubatch <= 8: hits = 429061, misses = 248528 (0 on the CPU), hit rate = 63.32%, uploaded = 456712.85 MiB
+3.20.586.825 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.20.586.826 I llama_moe_cache: large batches: 223731 experts copied from the cache, 136353.22 MiB
+3.20.586.828 I llama_moe_cache: large batches: 304128 uploads of uncached experts, 653847.87 MiB
+3.21.529.329 I slot print_timing: id  0 | task 2126 | prompt eval time =    2056.86 ms /   425 tokens (    4.84 ms per token,   206.63 tokens per second)
+3.21.529.334 I slot print_timing: id  0 | task 2126 |        eval time =    2092.97 ms /    48 tokens (   44.53 ms per token,    22.46 tokens per second)
+3.23.281.734 I llama_moe_cache: stats after 84000 slot-map copies:
+3.23.281.749 I llama_moe_cache: ubatch <= 8: hits = 434056, misses = 251975 (0 on the CPU), hit rate = 63.27%, uploaded = 463038.52 MiB
+3.23.281.751 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.23.281.752 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.23.281.754 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.24.327.540 I llama_moe_cache: stats after 85000 slot-map copies:
+3.24.327.550 I llama_moe_cache: ubatch <= 8: hits = 439152, misses = 254879 (0 on the CPU), hit rate = 63.28%, uploaded = 468374.95 MiB
+3.24.327.551 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.24.327.552 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.24.327.553 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.25.332.094 I llama_moe_cache: stats after 86000 slot-map copies:
+3.25.332.107 I llama_moe_cache: ubatch <= 8: hits = 444414, misses = 257617 (0 on the CPU), hit rate = 63.30%, uploaded = 473412.22 MiB
+3.25.332.109 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.25.332.110 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.25.332.111 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.26.443.588 I llama_moe_cache: stats after 87000 slot-map copies:
+3.26.443.599 I llama_moe_cache: ubatch <= 8: hits = 449252, misses = 260779 (0 on the CPU), hit rate = 63.27%, uploaded = 479228.61 MiB
+3.26.443.601 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.26.443.602 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.26.443.603 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.27.567.095 I llama_moe_cache: stats after 88000 slot-map copies:
+3.27.567.110 I llama_moe_cache: ubatch <= 8: hits = 454016, misses = 264015 (0 on the CPU), hit rate = 63.23%, uploaded = 485168.25 MiB
+3.27.567.111 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.27.567.112 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.27.567.113 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.28.808.699 I llama_moe_cache: stats after 89000 slot-map copies:
+3.28.808.727 I llama_moe_cache: ubatch <= 8: hits = 458373, misses = 267658 (0 on the CPU), hit rate = 63.13%, uploaded = 491848.34 MiB
+3.28.808.729 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.28.808.730 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.28.808.731 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.29.868.733 I llama_moe_cache: stats after 90000 slot-map copies:
+3.29.868.743 I llama_moe_cache: ubatch <= 8: hits = 463351, misses = 270680 (0 on the CPU), hit rate = 63.12%, uploaded = 497401.11 MiB
+3.29.868.745 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.29.868.747 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.29.868.747 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.31.036.879 I llama_moe_cache: stats after 91000 slot-map copies:
+3.31.036.888 I llama_moe_cache: ubatch <= 8: hits = 467933, misses = 274098 (0 on the CPU), hit rate = 63.06%, uploaded = 503682.72 MiB
+3.31.036.890 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.31.036.891 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.31.036.892 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.32.249.881 I llama_moe_cache: stats after 92000 slot-map copies:
+3.32.249.891 I llama_moe_cache: ubatch <= 8: hits = 472267, misses = 277764 (0 on the CPU), hit rate = 62.97%, uploaded = 510412.02 MiB
+3.32.249.892 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.32.249.893 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.32.249.894 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.33.459.326 I llama_moe_cache: stats after 93000 slot-map copies:
+3.33.459.337 I llama_moe_cache: ubatch <= 8: hits = 476655, misses = 281376 (0 on the CPU), hit rate = 62.88%, uploaded = 517040.72 MiB
+3.33.459.339 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.33.459.340 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.33.459.341 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.34.631.514 I llama_moe_cache: stats after 94000 slot-map copies:
+3.34.631.525 I llama_moe_cache: ubatch <= 8: hits = 481166, misses = 284865 (0 on the CPU), hit rate = 62.81%, uploaded = 523444.80 MiB
+3.34.631.527 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.34.631.528 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.34.631.529 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.35.673.870 I llama_moe_cache: stats after 95000 slot-map copies:
+3.35.673.880 I llama_moe_cache: ubatch <= 8: hits = 486231, misses = 287800 (0 on the CPU), hit rate = 62.82%, uploaded = 528833.85 MiB
+3.35.673.883 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.35.673.884 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.35.673.885 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.36.675.544 I llama_moe_cache: stats after 96000 slot-map copies:
+3.36.675.554 I llama_moe_cache: ubatch <= 8: hits = 491494, misses = 290537 (0 on the CPU), hit rate = 62.85%, uploaded = 533869.76 MiB
+3.36.675.557 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.36.675.558 I llama_moe_cache: large batches: 228537 experts copied from the cache, 139282.65 MiB
+3.36.675.559 I llama_moe_cache: large batches: 312867 uploads of uncached experts, 663967.14 MiB
+3.37.656.372 I slot print_timing: id  0 | task 2176 | prompt eval time =    1560.81 ms /   128 tokens (   12.19 ms per token,    82.01 tokens per second)
+3.37.656.381 I slot print_timing: id  0 | task 2176 |        eval time =   14519.22 ms /   328 tokens (   44.40 ms per token,    22.52 tokens per second)
+3.39.639.402 I llama_moe_cache: stats after 97000 slot-map copies:
+3.39.639.412 I llama_moe_cache: ubatch <= 8: hits = 496892, misses = 293608 (0 on the CPU), hit rate = 62.86%, uploaded = 539511.43 MiB
+3.39.639.414 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.39.639.416 I llama_moe_cache: large batches: 233346 experts copied from the cache, 142213.89 MiB
+3.39.639.417 I llama_moe_cache: large batches: 320211 uploads of uncached experts, 676259.26 MiB
+3.40.739.560 I llama_moe_cache: stats after 98000 slot-map copies:
+3.40.739.569 I llama_moe_cache: ubatch <= 8: hits = 501807, misses = 296693 (0 on the CPU), hit rate = 62.84%, uploaded = 545173.78 MiB
+3.40.739.571 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.40.739.571 I llama_moe_cache: large batches: 233346 experts copied from the cache, 142213.89 MiB
+3.40.739.572 I llama_moe_cache: large batches: 320211 uploads of uncached experts, 676259.26 MiB
+3.41.715.367 I slot print_timing: id  0 | task 2506 | prompt eval time =    1922.69 ms /   274 tokens (    7.02 ms per token,   142.51 tokens per second)
+3.41.715.377 I slot print_timing: id  0 | task 2506 |        eval time =    2081.45 ms /    47 tokens (   45.25 ms per token,    22.10 tokens per second)
+3.43.719.155 I llama_moe_cache: stats after 99000 slot-map copies:
+3.43.719.165 I llama_moe_cache: ubatch <= 8: hits = 506603, misses = 300344 (0 on the CPU), hit rate = 62.78%, uploaded = 551869.94 MiB
+3.43.719.167 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.43.719.168 I llama_moe_cache: large batches: 238155 experts copied from the cache, 145144.73 MiB
+3.43.719.169 I llama_moe_cache: large batches: 327858 uploads of uncached experts, 688149.50 MiB
+3.44.762.849 I llama_moe_cache: stats after 100000 slot-map copies:
+3.44.762.858 I llama_moe_cache: ubatch <= 8: hits = 511756, misses = 303191 (0 on the CPU), hit rate = 62.80%, uploaded = 557103.33 MiB
+3.44.762.860 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.44.762.861 I llama_moe_cache: large batches: 238155 experts copied from the cache, 145144.73 MiB
+3.44.762.862 I llama_moe_cache: large batches: 327858 uploads of uncached experts, 688149.50 MiB
+3.45.720.089 I slot print_timing: id  0 | task 2555 | prompt eval time =    1809.66 ms /   258 tokens (    7.01 ms per token,   142.57 tokens per second)
+3.45.720.094 I slot print_timing: id  0 | task 2555 |        eval time =    2151.35 ms /    51 tokens (   43.03 ms per token,    23.24 tokens per second)
+3.48.048.742 I llama_moe_cache: stats after 101000 slot-map copies:
+3.48.048.751 I llama_moe_cache: ubatch <= 8: hits = 516902, misses = 306487 (0 on the CPU), hit rate = 62.78%, uploaded = 563154.09 MiB
+3.48.048.753 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.48.048.753 I llama_moe_cache: large batches: 242988 experts copied from the cache, 148089.68 MiB
+3.48.048.754 I llama_moe_cache: large batches: 333813 uploads of uncached experts, 701925.98 MiB
+3.49.131.358 I llama_moe_cache: stats after 102000 slot-map copies:
+3.49.131.370 I llama_moe_cache: ubatch <= 8: hits = 522040, misses = 309349 (0 on the CPU), hit rate = 62.79%, uploaded = 568414.71 MiB
+3.49.131.372 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.49.131.373 I llama_moe_cache: large batches: 242988 experts copied from the cache, 148089.68 MiB
+3.49.131.374 I llama_moe_cache: large batches: 333813 uploads of uncached experts, 701925.98 MiB
+3.50.051.110 I slot print_timing: id  0 | task 2608 | prompt eval time =    2186.49 ms /   679 tokens (    3.22 ms per token,   310.54 tokens per second)
+3.50.051.115 I slot print_timing: id  0 | task 2608 |        eval time =    2104.21 ms /    48 tokens (   44.77 ms per token,    22.34 tokens per second)
+3.52.405.756 I llama_moe_cache: stats after 103000 slot-map copies:
+3.52.405.765 I llama_moe_cache: ubatch <= 8: hits = 527122, misses = 312743 (0 on the CPU), hit rate = 62.76%, uploaded = 574644.44 MiB
+3.52.405.767 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.52.405.768 I llama_moe_cache: large batches: 247791 experts copied from the cache, 151016.77 MiB
+3.52.405.769 I llama_moe_cache: large batches: 340317 uploads of uncached experts, 715175.47 MiB
+3.53.488.714 I llama_moe_cache: stats after 104000 slot-map copies:
+3.53.488.725 I llama_moe_cache: ubatch <= 8: hits = 532306, misses = 315559 (0 on the CPU), hit rate = 62.78%, uploaded = 579816.42 MiB
+3.53.488.727 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.53.488.728 I llama_moe_cache: large batches: 247791 experts copied from the cache, 151016.77 MiB
+3.53.488.728 I llama_moe_cache: large batches: 340317 uploads of uncached experts, 715175.47 MiB
+3.54.400.058 I slot print_timing: id  0 | task 2658 | prompt eval time =    2099.08 ms /   529 tokens (    3.97 ms per token,   252.02 tokens per second)
+3.54.400.063 I slot print_timing: id  0 | task 2658 |        eval time =    2195.45 ms /    51 tokens (   43.91 ms per token,    22.77 tokens per second)
+3.56.954.220 I llama_moe_cache: stats after 105000 slot-map copies:
+3.56.954.230 I llama_moe_cache: ubatch <= 8: hits = 537528, misses = 318778 (0 on the CPU), hit rate = 62.77%, uploaded = 585722.40 MiB
+3.56.954.232 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.56.954.233 I llama_moe_cache: large batches: 252642 experts copied from the cache, 153972.45 MiB
+3.56.954.234 I llama_moe_cache: large batches: 345879 uploads of uncached experts, 729338.84 MiB
+3.58.003.144 I llama_moe_cache: stats after 106000 slot-map copies:
+3.58.003.153 I llama_moe_cache: ubatch <= 8: hits = 542778, misses = 321528 (0 on the CPU), hit rate = 62.80%, uploaded = 590776.00 MiB
+3.58.003.155 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+3.58.003.156 I llama_moe_cache: large batches: 252642 experts copied from the cache, 153972.45 MiB
+3.58.003.157 I llama_moe_cache: large batches: 345879 uploads of uncached experts, 729338.84 MiB
+3.58.830.639 I slot print_timing: id  0 | task 2711 | prompt eval time =    2369.43 ms /  1006 tokens (    2.36 ms per token,   424.58 tokens per second)
+3.58.830.644 I slot print_timing: id  0 | task 2711 |        eval time =    2027.26 ms /    48 tokens (   43.13 ms per token,    23.18 tokens per second)
+4.01.141.248 I llama_moe_cache: stats after 107000 slot-map copies:
+4.01.141.260 I llama_moe_cache: ubatch <= 8: hits = 547856, misses = 324937 (0 on the CPU), hit rate = 62.77%, uploaded = 597031.09 MiB
+4.01.141.261 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.01.141.262 I llama_moe_cache: large batches: 257412 experts copied from the cache, 156879.47 MiB
+4.01.141.263 I llama_moe_cache: large batches: 353481 uploads of uncached experts, 741121.62 MiB
+4.02.187.733 I llama_moe_cache: stats after 108000 slot-map copies:
+4.02.187.743 I llama_moe_cache: ubatch <= 8: hits = 553100, misses = 327693 (0 on the CPU), hit rate = 62.80%, uploaded = 602103.00 MiB
+4.02.187.745 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.02.187.746 I llama_moe_cache: large batches: 257412 experts copied from the cache, 156879.47 MiB
+4.02.187.747 I llama_moe_cache: large batches: 353481 uploads of uncached experts, 741121.62 MiB
+4.03.022.836 I slot print_timing: id  0 | task 2761 | prompt eval time =    1999.26 ms /   320 tokens (    6.25 ms per token,   160.06 tokens per second)
+4.03.022.841 I slot print_timing: id  0 | task 2761 |        eval time =    2160.15 ms /    51 tokens (   43.20 ms per token,    23.15 tokens per second)
+4.08.068.861 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =   4046, progress = 0.47, t =   4.92 s / 822.60 tokens per second
+4.10.522.083 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =   6094, progress = 0.59, t =   7.37 s / 826.67 tokens per second
+4.12.997.251 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =   8142, progress = 0.72, t =   9.85 s / 826.86 tokens per second
+4.15.467.144 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =  10190, progress = 0.84, t =  12.32 s / 827.32 tokens per second
+4.17.345.660 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =  10789, progress = 0.88, t =  14.20 s / 760.04 tokens per second
+4.19.833.794 I slot print_timing: id  0 | task 2814 | prompt processing, n_tokens =  12833, progress = 1.00, t =  16.68 s / 769.20 tokens per second
+4.20.142.884 I llama_moe_cache: stats after 109000 slot-map copies:
+4.20.142.895 I llama_moe_cache: ubatch <= 8: hits = 558490, misses = 330679 (0 on the CPU), hit rate = 62.81%, uploaded = 607588.55 MiB
+4.20.142.896 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.20.142.897 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.20.142.898 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.21.061.774 I llama_moe_cache: stats after 110000 slot-map copies:
+4.21.061.783 I llama_moe_cache: ubatch <= 8: hits = 564189, misses = 332980 (0 on the CPU), hit rate = 62.89%, uploaded = 611821.81 MiB
+4.21.061.784 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.21.061.786 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.21.061.787 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.22.122.631 I llama_moe_cache: stats after 111000 slot-map copies:
+4.22.122.643 I llama_moe_cache: ubatch <= 8: hits = 569236, misses = 335933 (0 on the CPU), hit rate = 62.89%, uploaded = 617248.48 MiB
+4.22.122.645 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.22.122.646 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.22.122.647 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.23.246.033 I llama_moe_cache: stats after 112000 slot-map copies:
+4.23.246.045 I llama_moe_cache: ubatch <= 8: hits = 573921, misses = 339248 (0 on the CPU), hit rate = 62.85%, uploaded = 623329.69 MiB
+4.23.246.047 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.23.246.048 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.23.246.049 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.24.367.771 I llama_moe_cache: stats after 113000 slot-map copies:
+4.24.367.782 I llama_moe_cache: ubatch <= 8: hits = 578563, misses = 342606 (0 on the CPU), hit rate = 62.81%, uploaded = 629501.58 MiB
+4.24.367.784 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.24.367.786 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.24.367.787 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.25.506.052 I llama_moe_cache: stats after 114000 slot-map copies:
+4.25.506.062 I llama_moe_cache: ubatch <= 8: hits = 583145, misses = 346024 (0 on the CPU), hit rate = 62.76%, uploaded = 635773.04 MiB
+4.25.506.063 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.25.506.065 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.25.506.065 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.26.602.191 I llama_moe_cache: stats after 115000 slot-map copies:
+4.26.602.211 I llama_moe_cache: ubatch <= 8: hits = 587955, misses = 349214 (0 on the CPU), hit rate = 62.74%, uploaded = 641623.62 MiB
+4.26.602.214 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.26.602.215 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.26.602.216 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.27.672.430 I llama_moe_cache: stats after 116000 slot-map copies:
+4.27.672.440 I llama_moe_cache: ubatch <= 8: hits = 592831, misses = 352338 (0 on the CPU), hit rate = 62.72%, uploaded = 647353.38 MiB
+4.27.672.442 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.27.672.443 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.27.672.444 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.28.831.077 I llama_moe_cache: stats after 117000 slot-map copies:
+4.28.831.086 I llama_moe_cache: ubatch <= 8: hits = 597364, misses = 355805 (0 on the CPU), hit rate = 62.67%, uploaded = 653722.68 MiB
+4.28.831.088 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.28.831.090 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.28.831.091 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.29.860.419 I llama_moe_cache: stats after 118000 slot-map copies:
+4.29.860.429 I llama_moe_cache: ubatch <= 8: hits = 602373, misses = 358796 (0 on the CPU), hit rate = 62.67%, uploaded = 659219.91 MiB
+4.29.860.431 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.29.860.432 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.29.860.432 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.30.929.488 I llama_moe_cache: stats after 119000 slot-map copies:
+4.30.929.500 I llama_moe_cache: ubatch <= 8: hits = 607437, misses = 361732 (0 on the CPU), hit rate = 62.68%, uploaded = 664611.87 MiB
+4.30.929.502 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.30.929.503 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.30.929.504 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.32.025.117 I llama_moe_cache: stats after 120000 slot-map copies:
+4.32.025.130 I llama_moe_cache: ubatch <= 8: hits = 612330, misses = 364839 (0 on the CPU), hit rate = 62.66%, uploaded = 670320.43 MiB
+4.32.025.132 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.32.025.133 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.32.025.134 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.33.170.677 I llama_moe_cache: stats after 121000 slot-map copies:
+4.33.170.681 I llama_moe_cache: ubatch <= 8: hits = 616907, misses = 368262 (0 on the CPU), hit rate = 62.62%, uploaded = 676589.82 MiB
+4.33.170.682 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.33.170.683 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.33.170.685 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.34.321.239 I llama_moe_cache: stats after 122000 slot-map copies:
+4.34.321.251 I llama_moe_cache: ubatch <= 8: hits = 621411, misses = 371758 (0 on the CPU), hit rate = 62.57%, uploaded = 683015.66 MiB
+4.34.321.253 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.34.321.254 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.34.321.254 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.35.511.392 I llama_moe_cache: stats after 123000 slot-map copies:
+4.35.511.402 I llama_moe_cache: ubatch <= 8: hits = 625707, misses = 375462 (0 on the CPU), hit rate = 62.50%, uploaded = 689808.46 MiB
+4.35.511.403 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.35.511.404 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.35.511.405 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.36.681.610 I llama_moe_cache: stats after 124000 slot-map copies:
+4.36.681.622 I llama_moe_cache: ubatch <= 8: hits = 630184, misses = 378985 (0 on the CPU), hit rate = 62.45%, uploaded = 696266.68 MiB
+4.36.681.624 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.36.681.626 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.36.681.626 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.37.838.944 I llama_moe_cache: stats after 125000 slot-map copies:
+4.37.838.958 I llama_moe_cache: ubatch <= 8: hits = 634685, misses = 382484 (0 on the CPU), hit rate = 62.40%, uploaded = 702675.73 MiB
+4.37.838.961 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.37.838.962 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.37.838.963 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.39.014.082 I llama_moe_cache: stats after 126000 slot-map copies:
+4.39.014.091 I llama_moe_cache: ubatch <= 8: hits = 639117, misses = 386052 (0 on the CPU), hit rate = 62.34%, uploaded = 709227.53 MiB
+4.39.014.093 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.39.014.094 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.39.014.096 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.40.064.747 I llama_moe_cache: stats after 127000 slot-map copies:
+4.40.064.756 I llama_moe_cache: ubatch <= 8: hits = 644039, misses = 389130 (0 on the CPU), hit rate = 62.34%, uploaded = 714884.51 MiB
+4.40.064.758 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.40.064.759 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.40.064.760 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.41.197.896 I llama_moe_cache: stats after 128000 slot-map copies:
+4.41.197.938 I llama_moe_cache: ubatch <= 8: hits = 648696, misses = 392473 (0 on the CPU), hit rate = 62.30%, uploaded = 721010.41 MiB
+4.41.197.941 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.41.197.944 I llama_moe_cache: large batches: 291102 experts copied from the cache, 177412.16 MiB
+4.41.197.945 I llama_moe_cache: large batches: 390756 uploads of uncached experts, 841605.29 MiB
+4.42.138.176 I slot print_timing: id  0 | task 2814 | prompt eval time =   16810.35 ms / 12837 tokens (    1.31 ms per token,   763.64 tokens per second)
+4.42.138.184 I slot print_timing: id  0 | task 2814 |        eval time =   22177.53 ms /   500 tokens (   44.44 ms per token,    22.50 tokens per second)
+4.44.834.845 I llama_moe_cache: stats after 129000 slot-map copies:
+4.44.834.854 I llama_moe_cache: ubatch <= 8: hits = 653427, misses = 396136 (0 on the CPU), hit rate = 62.26%, uploaded = 727737.31 MiB
+4.44.834.855 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.44.834.856 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.44.834.857 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.46.005.591 I llama_moe_cache: stats after 130000 slot-map copies:
+4.46.005.620 I llama_moe_cache: ubatch <= 8: hits = 658351, misses = 399212 (0 on the CPU), hit rate = 62.25%, uploaded = 733397.75 MiB
+4.46.005.622 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.46.005.623 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.46.005.624 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.47.128.933 I llama_moe_cache: stats after 131000 slot-map copies:
+4.47.128.941 I llama_moe_cache: ubatch <= 8: hits = 663499, misses = 402064 (0 on the CPU), hit rate = 62.27%, uploaded = 738640.16 MiB
+4.47.128.944 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.47.128.945 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.47.128.948 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.48.207.624 I llama_moe_cache: stats after 132000 slot-map copies:
+4.48.207.633 I llama_moe_cache: ubatch <= 8: hits = 668732, misses = 404831 (0 on the CPU), hit rate = 62.29%, uploaded = 743725.69 MiB
+4.48.207.638 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.48.207.639 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.48.207.640 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.49.317.092 I llama_moe_cache: stats after 133000 slot-map copies:
+4.49.317.101 I llama_moe_cache: ubatch <= 8: hits = 673544, misses = 408019 (0 on the CPU), hit rate = 62.28%, uploaded = 749583.58 MiB
+4.49.317.103 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.49.317.104 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.49.317.106 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.50.482.584 I llama_moe_cache: stats after 134000 slot-map copies:
+4.50.482.597 I llama_moe_cache: ubatch <= 8: hits = 678122, misses = 411441 (0 on the CPU), hit rate = 62.24%, uploaded = 755862.02 MiB
+4.50.482.599 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.50.482.600 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.50.482.602 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.51.497.821 I llama_moe_cache: stats after 135000 slot-map copies:
+4.51.497.832 I llama_moe_cache: ubatch <= 8: hits = 683441, misses = 414122 (0 on the CPU), hit rate = 62.27%, uploaded = 760783.34 MiB
+4.51.497.834 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.51.497.835 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.51.497.836 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.52.459.916 I llama_moe_cache: stats after 136000 slot-map copies:
+4.52.459.925 I llama_moe_cache: ubatch <= 8: hits = 688807, misses = 416756 (0 on the CPU), hit rate = 62.30%, uploaded = 765631.56 MiB
+4.52.459.927 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.52.459.928 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.52.459.928 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.53.422.215 I llama_moe_cache: stats after 137000 slot-map copies:
+4.53.422.224 I llama_moe_cache: ubatch <= 8: hits = 694231, misses = 419332 (0 on the CPU), hit rate = 62.34%, uploaded = 770364.41 MiB
+4.53.422.226 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.53.422.227 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.53.422.227 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.54.495.668 I llama_moe_cache: stats after 138000 slot-map copies:
+4.54.495.679 I llama_moe_cache: ubatch <= 8: hits = 699149, misses = 422414 (0 on the CPU), hit rate = 62.34%, uploaded = 776024.84 MiB
+4.54.495.681 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.54.495.682 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.54.495.682 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.55.640.424 I llama_moe_cache: stats after 139000 slot-map copies:
+4.55.640.431 I llama_moe_cache: ubatch <= 8: hits = 703718, misses = 425845 (0 on the CPU), hit rate = 62.30%, uploaded = 782313.50 MiB
+4.55.640.435 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.55.640.436 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.55.640.437 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.56.814.189 I llama_moe_cache: stats after 140000 slot-map copies:
+4.56.814.200 I llama_moe_cache: ubatch <= 8: hits = 708250, misses = 429313 (0 on the CPU), hit rate = 62.26%, uploaded = 788673.47 MiB
+4.56.814.202 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.56.814.203 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.56.814.204 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.58.019.576 I llama_moe_cache: stats after 141000 slot-map copies:
+4.58.019.590 I llama_moe_cache: ubatch <= 8: hits = 712504, misses = 433059 (0 on the CPU), hit rate = 62.20%, uploaded = 795544.56 MiB
+4.58.019.592 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.58.019.593 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.58.019.595 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+4.59.184.119 I llama_moe_cache: stats after 142000 slot-map copies:
+4.59.184.131 I llama_moe_cache: ubatch <= 8: hits = 717022, misses = 436541 (0 on the CPU), hit rate = 62.16%, uploaded = 801924.50 MiB
+4.59.184.133 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+4.59.184.134 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+4.59.184.136 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.00.431.944 I llama_moe_cache: stats after 143000 slot-map copies:
+5.00.431.956 I llama_moe_cache: ubatch <= 8: hits = 721176, misses = 440387 (0 on the CPU), hit rate = 62.09%, uploaded = 808990.58 MiB
+5.00.431.958 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.00.431.959 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.00.431.960 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.01.661.348 I llama_moe_cache: stats after 144000 slot-map copies:
+5.01.661.359 I llama_moe_cache: ubatch <= 8: hits = 725432, misses = 444131 (0 on the CPU), hit rate = 62.03%, uploaded = 815864.85 MiB
+5.01.661.361 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.01.661.362 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.01.661.363 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.02.925.133 I llama_moe_cache: stats after 145000 slot-map copies:
+5.02.925.145 I llama_moe_cache: ubatch <= 8: hits = 729555, misses = 448008 (0 on the CPU), hit rate = 61.95%, uploaded = 822978.10 MiB
+5.02.925.147 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.02.925.148 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.02.925.149 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.04.229.941 I llama_moe_cache: stats after 146000 slot-map copies:
+5.04.229.945 I llama_moe_cache: ubatch <= 8: hits = 733621, misses = 451942 (0 on the CPU), hit rate = 61.88%, uploaded = 830187.58 MiB
+5.04.229.948 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.04.229.949 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.04.229.950 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.05.451.489 I llama_moe_cache: stats after 147000 slot-map copies:
+5.05.451.499 I llama_moe_cache: ubatch <= 8: hits = 737864, misses = 455699 (0 on the CPU), hit rate = 61.82%, uploaded = 837072.41 MiB
+5.05.451.501 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.05.451.502 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.05.451.503 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.06.674.145 I llama_moe_cache: stats after 148000 slot-map copies:
+5.06.674.158 I llama_moe_cache: ubatch <= 8: hits = 742168, misses = 459395 (0 on the CPU), hit rate = 61.77%, uploaded = 843845.53 MiB
+5.06.674.160 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.06.674.161 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.06.674.161 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.07.831.684 I llama_moe_cache: stats after 149000 slot-map copies:
+5.07.831.697 I llama_moe_cache: ubatch <= 8: hits = 746665, misses = 462898 (0 on the CPU), hit rate = 61.73%, uploaded = 850272.00 MiB
+5.07.831.699 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.07.831.700 I llama_moe_cache: large batches: 295965 experts copied from the cache, 180375.50 MiB
+5.07.831.701 I llama_moe_cache: large batches: 396918 uploads of uncached experts, 855266.81 MiB
+5.08.174.999 I slot print_timing: id  0 | task 3322 | prompt eval time =    2433.03 ms /   699 tokens (    3.48 ms per token,   287.30 tokens per second)
+5.08.175.008 I slot print_timing: id  0 | task 3322 |        eval time =   23583.42 ms /   512 tokens (   46.15 ms per token,    21.67 tokens per second)
+5.11.086.834 I llama_moe_cache: stats after 150000 slot-map copies:
+5.11.086.864 I llama_moe_cache: ubatch <= 8: hits = 750697, misses = 467333 (0 on the CPU), hit rate = 61.63%, uploaded = 858415.62 MiB
+5.11.086.866 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.11.086.867 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.11.086.868 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.12.138.703 I llama_moe_cache: stats after 151000 slot-map copies:
+5.12.138.711 I llama_moe_cache: ubatch <= 8: hits = 755816, misses = 470214 (0 on the CPU), hit rate = 61.65%, uploaded = 863711.59 MiB
+5.12.138.713 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.12.138.714 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.12.138.715 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.13.159.753 I llama_moe_cache: stats after 152000 slot-map copies:
+5.13.159.762 I llama_moe_cache: ubatch <= 8: hits = 760965, misses = 473065 (0 on the CPU), hit rate = 61.67%, uploaded = 868955.11 MiB
+5.13.159.764 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.13.159.765 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.13.159.765 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.14.233.954 I llama_moe_cache: stats after 153000 slot-map copies:
+5.14.233.963 I llama_moe_cache: ubatch <= 8: hits = 765846, misses = 476184 (0 on the CPU), hit rate = 61.66%, uploaded = 874677.66 MiB
+5.14.233.965 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.14.233.966 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.14.233.967 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.15.352.540 I llama_moe_cache: stats after 154000 slot-map copies:
+5.15.352.550 I llama_moe_cache: ubatch <= 8: hits = 770456, misses = 479574 (0 on the CPU), hit rate = 61.64%, uploaded = 880905.50 MiB
+5.15.352.552 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.15.352.553 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.15.352.554 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.16.422.041 I llama_moe_cache: stats after 155000 slot-map copies:
+5.16.422.051 I llama_moe_cache: ubatch <= 8: hits = 775373, misses = 482657 (0 on the CPU), hit rate = 61.63%, uploaded = 886571.02 MiB
+5.16.422.052 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.16.422.053 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.16.422.054 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.17.543.263 I llama_moe_cache: stats after 156000 slot-map copies:
+5.17.543.270 I llama_moe_cache: ubatch <= 8: hits = 780076, misses = 485954 (0 on the CPU), hit rate = 61.62%, uploaded = 892614.99 MiB
+5.17.543.271 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.17.543.273 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.17.543.274 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.18.700.041 I llama_moe_cache: stats after 157000 slot-map copies:
+5.18.700.051 I llama_moe_cache: ubatch <= 8: hits = 784711, misses = 489319 (0 on the CPU), hit rate = 61.59%, uploaded = 898796.26 MiB
+5.18.700.052 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.18.700.053 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.18.700.054 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.19.905.277 I llama_moe_cache: stats after 158000 slot-map copies:
+5.19.905.289 I llama_moe_cache: ubatch <= 8: hits = 789302, misses = 492728 (0 on the CPU), hit rate = 61.57%, uploaded = 905057.02 MiB
+5.19.905.291 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.19.905.293 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.19.905.294 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.20.970.808 I llama_moe_cache: stats after 159000 slot-map copies:
+5.20.970.821 I llama_moe_cache: ubatch <= 8: hits = 794330, misses = 495700 (0 on the CPU), hit rate = 61.57%, uploaded = 910516.64 MiB
+5.20.970.825 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.20.970.826 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.20.970.827 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.22.037.198 I llama_moe_cache: stats after 160000 slot-map copies:
+5.22.037.209 I llama_moe_cache: ubatch <= 8: hits = 799600, misses = 498430 (0 on the CPU), hit rate = 61.60%, uploaded = 915530.02 MiB
+5.22.037.210 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.22.037.211 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.22.037.212 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.23.211.779 I llama_moe_cache: stats after 161000 slot-map copies:
+5.23.211.789 I llama_moe_cache: ubatch <= 8: hits = 804283, misses = 501747 (0 on the CPU), hit rate = 61.58%, uploaded = 921622.13 MiB
+5.23.211.790 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.23.211.791 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.23.211.793 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.24.320.471 I llama_moe_cache: stats after 162000 slot-map copies:
+5.24.320.484 I llama_moe_cache: ubatch <= 8: hits = 809146, misses = 504884 (0 on the CPU), hit rate = 61.58%, uploaded = 927388.72 MiB
+5.24.320.487 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.24.320.488 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.24.320.489 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.25.328.316 I llama_moe_cache: stats after 163000 slot-map copies:
+5.25.328.330 I llama_moe_cache: ubatch <= 8: hits = 814429, misses = 507601 (0 on the CPU), hit rate = 61.60%, uploaded = 932378.97 MiB
+5.25.328.332 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.25.328.333 I llama_moe_cache: large batches: 300537 experts copied from the cache, 183161.46 MiB
+5.25.328.334 I llama_moe_cache: large batches: 404364 uploads of uncached experts, 867397.83 MiB
+5.26.348.785 I slot print_timing: id  0 | task 3836 | prompt eval time =    1996.52 ms /   322 tokens (    6.20 ms per token,   161.28 tokens per second)
+5.26.348.790 I slot print_timing: id  0 | task 3836 |        eval time =   16157.94 ms /   366 tokens (   44.27 ms per token,    22.59 tokens per second)
+5.28.485.423 I llama_moe_cache: stats after 164000 slot-map copies:
+5.28.485.432 I llama_moe_cache: ubatch <= 8: hits = 819237, misses = 511211 (0 on the CPU), hit rate = 61.58%, uploaded = 939008.00 MiB
+5.28.485.434 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.28.485.435 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.28.485.436 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.29.576.785 I llama_moe_cache: stats after 165000 slot-map copies:
+5.29.576.794 I llama_moe_cache: ubatch <= 8: hits = 824007, misses = 514441 (0 on the CPU), hit rate = 61.56%, uploaded = 944947.38 MiB
+5.29.576.797 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.29.576.797 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.29.576.799 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.30.612.955 I llama_moe_cache: stats after 166000 slot-map copies:
+5.30.612.967 I llama_moe_cache: ubatch <= 8: hits = 829138, misses = 517310 (0 on the CPU), hit rate = 61.58%, uploaded = 950221.69 MiB
+5.30.612.970 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.30.612.971 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.30.612.972 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.31.752.556 I llama_moe_cache: stats after 167000 slot-map copies:
+5.31.752.569 I llama_moe_cache: ubatch <= 8: hits = 834204, misses = 520244 (0 on the CPU), hit rate = 61.59%, uploaded = 955607.97 MiB
+5.31.752.570 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.31.752.572 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.31.752.573 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.32.922.558 I llama_moe_cache: stats after 168000 slot-map copies:
+5.32.922.567 I llama_moe_cache: ubatch <= 8: hits = 838866, misses = 523582 (0 on the CPU), hit rate = 61.57%, uploaded = 961734.80 MiB
+5.32.922.569 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.32.922.570 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.32.922.570 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.34.131.073 I llama_moe_cache: stats after 169000 slot-map copies:
+5.34.131.083 I llama_moe_cache: ubatch <= 8: hits = 843328, misses = 527120 (0 on the CPU), hit rate = 61.54%, uploaded = 968224.71 MiB
+5.34.131.085 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.34.131.086 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.34.131.089 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.35.239.212 I llama_moe_cache: stats after 170000 slot-map copies:
+5.35.239.237 I llama_moe_cache: ubatch <= 8: hits = 848297, misses = 530151 (0 on the CPU), hit rate = 61.54%, uploaded = 973794.57 MiB
+5.35.239.240 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.35.239.241 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.35.239.241 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.36.295.584 I llama_moe_cache: stats after 171000 slot-map copies:
+5.36.295.592 I llama_moe_cache: ubatch <= 8: hits = 853424, misses = 533024 (0 on the CPU), hit rate = 61.55%, uploaded = 979064.69 MiB
+5.36.295.594 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.36.295.597 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.36.295.598 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.37.437.690 I llama_moe_cache: stats after 172000 slot-map copies:
+5.37.437.702 I llama_moe_cache: ubatch <= 8: hits = 858012, misses = 536436 (0 on the CPU), hit rate = 61.53%, uploaded = 985326.72 MiB
+5.37.437.704 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.37.437.705 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.37.437.706 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.38.539.190 I llama_moe_cache: stats after 173000 slot-map copies:
+5.38.539.205 I llama_moe_cache: ubatch <= 8: hits = 862801, misses = 539647 (0 on the CPU), hit rate = 61.52%, uploaded = 991225.52 MiB
+5.38.539.206 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.38.539.209 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.38.539.209 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.39.576.287 I llama_moe_cache: stats after 174000 slot-map copies:
+5.39.576.298 I llama_moe_cache: ubatch <= 8: hits = 867876, misses = 542572 (0 on the CPU), hit rate = 61.53%, uploaded = 996594.54 MiB
+5.39.576.300 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.39.576.300 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.39.576.301 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.40.652.334 I llama_moe_cache: stats after 175000 slot-map copies:
+5.40.652.341 I llama_moe_cache: ubatch <= 8: hits = 872701, misses = 545747 (0 on the CPU), hit rate = 61.53%, uploaded = 1002427.74 MiB
+5.40.652.343 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.40.652.343 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.40.652.344 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.41.775.417 I llama_moe_cache: stats after 176000 slot-map copies:
+5.41.775.428 I llama_moe_cache: ubatch <= 8: hits = 877475, misses = 548973 (0 on the CPU), hit rate = 61.51%, uploaded = 1008343.20 MiB
+5.41.775.429 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.41.775.431 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.41.775.433 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.42.959.172 I llama_moe_cache: stats after 177000 slot-map copies:
+5.42.959.186 I llama_moe_cache: ubatch <= 8: hits = 881888, misses = 552560 (0 on the CPU), hit rate = 61.48%, uploaded = 1014924.33 MiB
+5.42.959.187 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.42.959.188 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.42.959.189 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.44.162.094 I llama_moe_cache: stats after 178000 slot-map copies:
+5.44.162.105 I llama_moe_cache: ubatch <= 8: hits = 886158, misses = 556290 (0 on the CPU), hit rate = 61.43%, uploaded = 1021769.42 MiB
+5.44.162.107 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.44.162.108 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.44.162.109 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.45.317.330 I llama_moe_cache: stats after 179000 slot-map copies:
+5.45.317.340 I llama_moe_cache: ubatch <= 8: hits = 890697, misses = 559751 (0 on the CPU), hit rate = 61.41%, uploaded = 1028119.66 MiB
+5.45.317.342 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.45.317.343 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.45.317.344 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.46.431.012 I llama_moe_cache: stats after 180000 slot-map copies:
+5.46.431.023 I llama_moe_cache: ubatch <= 8: hits = 895428, misses = 563020 (0 on the CPU), hit rate = 61.40%, uploaded = 1034108.11 MiB
+5.46.431.025 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.46.431.026 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.46.431.026 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.47.644.808 I llama_moe_cache: stats after 181000 slot-map copies:
+5.47.644.816 I llama_moe_cache: ubatch <= 8: hits = 899666, misses = 566782 (0 on the CPU), hit rate = 61.35%, uploaded = 1041009.62 MiB
+5.47.644.818 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.47.644.820 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.47.644.821 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.48.796.063 I llama_moe_cache: stats after 182000 slot-map copies:
+5.48.796.072 I llama_moe_cache: ubatch <= 8: hits = 904374, misses = 570074 (0 on the CPU), hit rate = 61.34%, uploaded = 1047057.91 MiB
+5.48.796.074 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.48.796.076 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.48.796.077 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.49.901.355 I llama_moe_cache: stats after 183000 slot-map copies:
+5.49.901.366 I llama_moe_cache: ubatch <= 8: hits = 909103, misses = 573345 (0 on the CPU), hit rate = 61.32%, uploaded = 1053051.94 MiB
+5.49.901.367 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.49.901.369 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.49.901.371 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.51.011.336 I llama_moe_cache: stats after 184000 slot-map copies:
+5.51.011.345 I llama_moe_cache: ubatch <= 8: hits = 913775, misses = 576673 (0 on the CPU), hit rate = 61.31%, uploaded = 1059160.86 MiB
+5.51.011.347 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.51.011.349 I llama_moe_cache: large batches: 305379 experts copied from the cache, 186112.64 MiB
+5.51.011.349 I llama_moe_cache: large batches: 411108 uploads of uncached experts, 880449.00 MiB
+5.51.090.772 I slot print_timing: id  0 | task 4204 | prompt eval time =    2035.69 ms /   434 tokens (    4.69 ms per token,   213.20 tokens per second)
+5.51.090.776 I slot print_timing: id  0 | task 4204 |        eval time =   22673.23 ms /   504 tokens (   45.08 ms per token,    22.18 tokens per second)
+5.53.961.431 I llama_moe_cache: stats after 185000 slot-map copies:
+5.53.961.443 I llama_moe_cache: ubatch <= 8: hits = 918413, misses = 580441 (0 on the CPU), hit rate = 61.27%, uploaded = 1066088.76 MiB
+5.53.961.444 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.53.961.445 I llama_moe_cache: large batches: 310119 experts copied from the cache, 189001.53 MiB
+5.53.961.446 I llama_moe_cache: large batches: 418986 uploads of uncached experts, 891861.28 MiB
+5.55.081.617 I slot print_timing: id  0 | task 4710 | prompt eval time =    1781.11 ms /   220 tokens (    8.10 ms per token,   123.52 tokens per second)
+5.55.081.622 I slot print_timing: id  0 | task 4710 |        eval time =    2173.99 ms /    48 tokens (   46.26 ms per token,    21.62 tokens per second)
+5.57.144.192 I llama_moe_cache: stats after 186000 slot-map copies:
+5.57.144.201 I llama_moe_cache: ubatch <= 8: hits = 923113, misses = 583789 (0 on the CPU), hit rate = 61.26%, uploaded = 1072236.31 MiB
+5.57.144.202 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.57.144.203 I llama_moe_cache: large batches: 314973 experts copied from the cache, 191959.43 MiB
+5.57.144.204 I llama_moe_cache: large batches: 425184 uploads of uncached experts, 905501.61 MiB
+5.58.263.202 I llama_moe_cache: stats after 187000 slot-map copies:
+5.58.263.213 I llama_moe_cache: ubatch <= 8: hits = 928291, misses = 586974 (0 on the CPU), hit rate = 61.26%, uploaded = 1078096.18 MiB
+5.58.263.216 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+5.58.263.217 I llama_moe_cache: large batches: 314973 experts copied from the cache, 191959.43 MiB
+5.58.263.218 I llama_moe_cache: large batches: 425184 uploads of uncached experts, 905501.61 MiB
+5.59.281.887 I slot print_timing: id  0 | task 4760 | prompt eval time =    2106.11 ms /   553 tokens (    3.81 ms per token,   262.57 tokens per second)
+5.59.281.892 I slot print_timing: id  0 | task 4760 |        eval time =    2048.72 ms /    48 tokens (   43.59 ms per token,    22.94 tokens per second)
+6.01.509.590 I llama_moe_cache: stats after 188000 slot-map copies:
+6.01.509.599 I llama_moe_cache: ubatch <= 8: hits = 933241, misses = 590459 (0 on the CPU), hit rate = 61.25%, uploaded = 1084491.24 MiB
+6.01.509.600 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.01.509.601 I llama_moe_cache: large batches: 319806 experts copied from the cache, 194905.17 MiB
+6.01.509.602 I llama_moe_cache: large batches: 431214 uploads of uncached experts, 919288.92 MiB
+6.02.535.569 I llama_moe_cache: stats after 189000 slot-map copies:
+6.02.535.579 I llama_moe_cache: ubatch <= 8: hits = 938427, misses = 593273 (0 on the CPU), hit rate = 61.27%, uploaded = 1089672.33 MiB
+6.02.535.581 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.02.535.583 I llama_moe_cache: large batches: 319806 experts copied from the cache, 194905.17 MiB
+6.02.535.584 I llama_moe_cache: large batches: 431214 uploads of uncached experts, 919288.92 MiB
+6.03.425.594 I slot print_timing: id  0 | task 4810 | prompt eval time =    2152.71 ms /   702 tokens (    3.07 ms per token,   326.10 tokens per second)
+6.03.425.599 I slot print_timing: id  0 | task 4810 |        eval time =    1970.16 ms /    48 tokens (   41.92 ms per token,    23.86 tokens per second)
+6.04.938.215 I llama_moe_cache: stats after 190000 slot-map copies:
+6.04.938.225 I llama_moe_cache: ubatch <= 8: hits = 943584, misses = 596523 (0 on the CPU), hit rate = 61.27%, uploaded = 1095640.38 MiB
+6.04.938.227 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.04.938.228 I llama_moe_cache: large batches: 324288 experts copied from the cache, 197638.32 MiB
+6.04.938.229 I llama_moe_cache: large batches: 440514 uploads of uncached experts, 927305.73 MiB
+6.05.971.385 I llama_moe_cache: stats after 191000 slot-map copies:
+6.05.971.411 I llama_moe_cache: ubatch <= 8: hits = 948863, misses = 599244 (0 on the CPU), hit rate = 61.29%, uploaded = 1100645.19 MiB
+6.05.971.415 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.05.971.417 I llama_moe_cache: large batches: 324288 experts copied from the cache, 197638.32 MiB
+6.05.971.420 I llama_moe_cache: large batches: 440514 uploads of uncached experts, 927305.73 MiB
+6.06.798.309 I slot print_timing: id  0 | task 4860 | prompt eval time =    1324.73 ms /    94 tokens (   14.09 ms per token,    70.96 tokens per second)
+6.06.798.314 I slot print_timing: id  0 | task 4860 |        eval time =    2005.24 ms /    48 tokens (   42.66 ms per token,    23.44 tokens per second)
+6.09.206.315 I llama_moe_cache: stats after 192000 slot-map copies:
+6.09.206.325 I llama_moe_cache: ubatch <= 8: hits = 954049, misses = 602434 (0 on the CPU), hit rate = 61.30%, uploaded = 1106507.62 MiB
+6.09.206.327 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.09.206.328 I llama_moe_cache: large batches: 329148 experts copied from the cache, 200600.24 MiB
+6.09.206.329 I llama_moe_cache: large batches: 446715 uploads of uncached experts, 940927.70 MiB
+6.10.203.185 I llama_moe_cache: stats after 193000 slot-map copies:
+6.10.203.195 I llama_moe_cache: ubatch <= 8: hits = 959373, misses = 605110 (0 on the CPU), hit rate = 61.32%, uploaded = 1111431.29 MiB
+6.10.203.197 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.10.203.198 I llama_moe_cache: large batches: 329148 experts copied from the cache, 200600.24 MiB
+6.10.203.199 I llama_moe_cache: large batches: 446715 uploads of uncached experts, 940927.70 MiB
+6.10.929.257 I slot print_timing: id  0 | task 4910 | prompt eval time =    2157.77 ms /   601 tokens (    3.59 ms per token,   278.53 tokens per second)
+6.10.929.262 I slot print_timing: id  0 | task 4910 |        eval time =    1950.14 ms /    48 tokens (   41.49 ms per token,    24.10 tokens per second)
+6.16.102.158 I slot print_timing: id  0 | task 4960 | prompt processing, n_tokens =   4096, progress = 0.90, t =   5.12 s / 799.88 tokens per second
+6.17.956.370 I slot print_timing: id  0 | task 4960 | prompt processing, n_tokens =   4635, progress = 0.92, t =   6.97 s / 664.52 tokens per second
+6.20.582.778 I slot print_timing: id  0 | task 4960 | prompt processing, n_tokens =   6679, progress = 1.00, t =   9.60 s / 695.64 tokens per second
+6.21.010.213 I llama_moe_cache: stats after 194000 slot-map copies:
+6.21.010.226 I llama_moe_cache: ubatch <= 8: hits = 964576, misses = 608255 (0 on the CPU), hit rate = 61.33%, uploaded = 1117210.05 MiB
+6.21.010.228 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.21.010.229 I llama_moe_cache: large batches: 348357 experts copied from the cache, 212306.47 MiB
+6.21.010.230 I llama_moe_cache: large batches: 468585 uploads of uncached experts, 997942.48 MiB
+6.21.982.756 I llama_moe_cache: stats after 195000 slot-map copies:
+6.21.982.765 I llama_moe_cache: ubatch <= 8: hits = 970087, misses = 610744 (0 on the CPU), hit rate = 61.37%, uploaded = 1121791.77 MiB
+6.21.982.767 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.21.982.768 I llama_moe_cache: large batches: 348357 experts copied from the cache, 212306.47 MiB
+6.21.982.770 I llama_moe_cache: large batches: 468585 uploads of uncached experts, 997942.48 MiB
+6.22.944.280 I slot print_timing: id  0 | task 4960 | prompt eval time =    9717.14 ms /  6683 tokens (    1.45 ms per token,   687.75 tokens per second)
+6.22.944.287 I slot print_timing: id  0 | task 4960 |        eval time =    2245.76 ms /    57 tokens (   40.10 ms per token,    24.94 tokens per second)
+6.24.649.601 I llama_moe_cache: stats after 196000 slot-map copies:
+6.24.649.613 I llama_moe_cache: ubatch <= 8: hits = 975640, misses = 613604 (0 on the CPU), hit rate = 61.39%, uploaded = 1127045.75 MiB
+6.24.649.615 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.24.649.616 I llama_moe_cache: large batches: 353034 experts copied from the cache, 215157.03 MiB
+6.24.649.616 I llama_moe_cache: large batches: 476961 uploads of uncached experts, 1008513.87 MiB
+6.25.685.016 I llama_moe_cache: stats after 197000 slot-map copies:
+6.25.685.027 I llama_moe_cache: ubatch <= 8: hits = 980863, misses = 616381 (0 on the CPU), hit rate = 61.41%, uploaded = 1132159.01 MiB
+6.25.685.029 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.25.685.030 I llama_moe_cache: large batches: 353034 experts copied from the cache, 215157.03 MiB
+6.25.685.030 I llama_moe_cache: large batches: 476961 uploads of uncached experts, 1008513.87 MiB
+6.26.573.681 I slot print_timing: id  0 | task 5022 | prompt eval time =    1671.90 ms /   214 tokens (    7.81 ms per token,   128.00 tokens per second)
+6.26.573.686 I slot print_timing: id  0 | task 5022 |        eval time =    1929.37 ms /    48 tokens (   41.05 ms per token,    24.36 tokens per second)
+6.28.751.099 I llama_moe_cache: stats after 198000 slot-map copies:
+6.28.751.111 I llama_moe_cache: ubatch <= 8: hits = 986378, misses = 619327 (0 on the CPU), hit rate = 61.43%, uploaded = 1137571.19 MiB
+6.28.751.113 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.28.751.114 I llama_moe_cache: large batches: 357885 experts copied from the cache, 218113.78 MiB
+6.28.751.114 I llama_moe_cache: large batches: 483522 uploads of uncached experts, 1021736.72 MiB
+6.29.744.282 I llama_moe_cache: stats after 199000 slot-map copies:
+6.29.744.293 I llama_moe_cache: ubatch <= 8: hits = 991759, misses = 621946 (0 on the CPU), hit rate = 61.46%, uploaded = 1142390.73 MiB
+6.29.744.295 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.29.744.297 I llama_moe_cache: large batches: 357885 experts copied from the cache, 218113.78 MiB
+6.29.744.297 I llama_moe_cache: large batches: 483522 uploads of uncached experts, 1021736.72 MiB
+6.30.550.658 I slot print_timing: id  0 | task 5072 | prompt eval time =    2043.58 ms /   480 tokens (    4.26 ms per token,   234.88 tokens per second)
+6.30.550.663 I slot print_timing: id  0 | task 5072 |        eval time =    1893.50 ms /    48 tokens (   40.29 ms per token,    24.82 tokens per second)
+6.32.451.579 I llama_moe_cache: stats after 200000 slot-map copies:
+6.32.451.590 I llama_moe_cache: ubatch <= 8: hits = 997170, misses = 624987 (0 on the CPU), hit rate = 61.47%, uploaded = 1147978.63 MiB
+6.32.451.592 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.32.451.594 I llama_moe_cache: large batches: 362703 experts copied from the cache, 221049.93 MiB
+6.32.451.595 I llama_moe_cache: large batches: 492030 uploads of uncached experts, 1032342.98 MiB
+6.33.452.631 I llama_moe_cache: stats after 201000 slot-map copies:
+6.33.452.641 I llama_moe_cache: ubatch <= 8: hits = 1002546, misses = 627611 (0 on the CPU), hit rate = 61.50%, uploaded = 1152804.64 MiB
+6.33.452.643 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.33.452.644 I llama_moe_cache: large batches: 362703 experts copied from the cache, 221049.93 MiB
+6.33.452.645 I llama_moe_cache: large batches: 492030 uploads of uncached experts, 1032342.98 MiB
+6.34.243.912 I slot print_timing: id  0 | task 5122 | prompt eval time =    1670.01 ms /   167 tokens (   10.00 ms per token,   100.00 tokens per second)
+6.34.243.916 I slot print_timing: id  0 | task 5122 |        eval time =    1976.31 ms /    48 tokens (   42.05 ms per token,    23.78 tokens per second)
+6.36.588.441 I llama_moe_cache: stats after 202000 slot-map copies:
+6.36.588.451 I llama_moe_cache: ubatch <= 8: hits = 1007790, misses = 630840 (0 on the CPU), hit rate = 61.50%, uploaded = 1158734.36 MiB
+6.36.588.453 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.36.588.454 I llama_moe_cache: large batches: 367512 experts copied from the cache, 223980.77 MiB
+6.36.588.454 I llama_moe_cache: large batches: 498849 uploads of uncached experts, 1045246.05 MiB
+6.37.615.657 I llama_moe_cache: stats after 203000 slot-map copies:
+6.37.615.674 I llama_moe_cache: ubatch <= 8: hits = 1013231, misses = 633399 (0 on the CPU), hit rate = 61.53%, uploaded = 1163443.19 MiB
+6.37.615.678 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.37.615.679 I llama_moe_cache: large batches: 367512 experts copied from the cache, 223980.77 MiB
+6.37.615.680 I llama_moe_cache: large batches: 498849 uploads of uncached experts, 1045246.05 MiB
+6.38.314.914 I slot print_timing: id  0 | task 5172 | prompt eval time =    2014.52 ms /   337 tokens (    5.98 ms per token,   167.29 tokens per second)
+6.38.314.919 I slot print_timing: id  0 | task 5172 |        eval time =    2011.47 ms /    48 tokens (   42.80 ms per token,    23.37 tokens per second)
+6.41.056.571 I llama_moe_cache: stats after 204000 slot-map copies:
+6.41.056.583 I llama_moe_cache: ubatch <= 8: hits = 1018488, misses = 636558 (0 on the CPU), hit rate = 61.54%, uploaded = 1169249.60 MiB
+6.41.056.585 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.41.056.586 I llama_moe_cache: large batches: 372381 experts copied from the cache, 226948.00 MiB
+6.41.056.587 I llama_moe_cache: large batches: 504153 uploads of uncached experts, 1059633.46 MiB
+6.42.014.901 I llama_moe_cache: stats after 205000 slot-map copies:
+6.42.014.913 I llama_moe_cache: ubatch <= 8: hits = 1024014, misses = 639032 (0 on the CPU), hit rate = 61.57%, uploaded = 1173802.11 MiB
+6.42.014.914 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.42.014.916 I llama_moe_cache: large batches: 372381 experts copied from the cache, 226948.00 MiB
+6.42.014.917 I llama_moe_cache: large batches: 504153 uploads of uncached experts, 1059633.46 MiB
+6.42.591.790 I slot print_timing: id  0 | task 5222 | prompt eval time =    2343.01 ms /  1063 tokens (    2.20 ms per token,   453.69 tokens per second)
+6.42.591.795 I slot print_timing: id  0 | task 5222 |        eval time =    1883.62 ms /    48 tokens (   40.08 ms per token,    24.95 tokens per second)
+6.44.745.393 I llama_moe_cache: stats after 206000 slot-map copies:
+6.44.745.403 I llama_moe_cache: ubatch <= 8: hits = 1029492, misses = 641990 (0 on the CPU), hit rate = 61.59%, uploaded = 1179239.98 MiB
+6.44.745.406 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.44.745.407 I llama_moe_cache: large batches: 377127 experts copied from the cache, 229840.78 MiB
+6.44.745.408 I llama_moe_cache: large batches: 512595 uploads of uncached experts, 1070254.58 MiB
+6.45.725.124 I llama_moe_cache: stats after 207000 slot-map copies:
+6.45.725.134 I llama_moe_cache: ubatch <= 8: hits = 1034953, misses = 644529 (0 on the CPU), hit rate = 61.62%, uploaded = 1183908.02 MiB
+6.45.725.136 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+6.45.725.136 I llama_moe_cache: large batches: 377127 experts copied from the cache, 229840.78 MiB
+6.45.725.138 I llama_moe_cache: large batches: 512595 uploads of uncached experts, 1070254.58 MiB
+6.46.226.918 I slot print_timing: id  0 | task 5272 | prompt eval time =    1673.64 ms /   175 tokens (    9.56 ms per token,   104.56 tokens per second)
+6.46.226.923 I slot print_timing: id  0 | task 5272 |        eval time =    1907.90 ms /    48 tokens (   40.59 ms per token,    24.63 tokens per second)
+6.51.596.850 I slot print_timing: id  0 | task 5322 | prompt processing, n_tokens =   4096, progress = 0.64, t =   5.21 s / 786.46 tokens per second
+6.54.324.855 I slot print_timing: id  0 | task 5322 | prompt processing, n_tokens =   6144, progress = 0.77, t =   7.94 s / 774.18 tokens per second
+6.56.861.510 I slot print_timing: id  0 | task 5322 | prompt processing, n_tokens =   7604, progress = 0.87, t =  10.47 s / 726.07 tokens per second
+6.59.637.809 I slot print_timing: id  0 | task 5322 | prompt processing, n_tokens =   9648, progress = 1.00, t =  13.25 s / 728.20 tokens per second
+7.00.251.315 I llama_moe_cache: stats after 208000 slot-map copies:
+7.00.251.337 I llama_moe_cache: ubatch <= 8: hits = 1040303, misses = 647525 (0 on the CPU), hit rate = 61.64%, uploaded = 1189418.40 MiB
+7.00.251.339 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.00.251.340 I llama_moe_cache: large batches: 401301 experts copied from the cache, 244574.06 MiB
+7.00.251.342 I llama_moe_cache: large batches: 538038 uploads of uncached experts, 1143136.32 MiB
+7.01.242.937 I llama_moe_cache: stats after 209000 slot-map copies:
+7.01.242.948 I llama_moe_cache: ubatch <= 8: hits = 1045731, misses = 650097 (0 on the CPU), hit rate = 61.66%, uploaded = 1194150.11 MiB
+7.01.242.950 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.01.242.951 I llama_moe_cache: large batches: 401301 experts copied from the cache, 244574.06 MiB
+7.01.242.952 I llama_moe_cache: large batches: 538038 uploads of uncached experts, 1143136.32 MiB
+7.01.776.163 I slot print_timing: id  0 | task 5322 | prompt eval time =   13357.82 ms /  9652 tokens (    1.38 ms per token,   722.57 tokens per second)
+7.01.776.168 I slot print_timing: id  0 | task 5322 |        eval time =    2029.63 ms /    51 tokens (   40.59 ms per token,    24.63 tokens per second)
+7.04.095.961 I llama_moe_cache: stats after 210000 slot-map copies:
+7.04.095.972 I llama_moe_cache: ubatch <= 8: hits = 1051135, misses = 653149 (0 on the CPU), hit rate = 61.68%, uploaded = 1199764.72 MiB
+7.04.095.974 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.04.095.975 I llama_moe_cache: large batches: 406140 experts copied from the cache, 247523.16 MiB
+7.04.095.976 I llama_moe_cache: large batches: 545877 uploads of uncached experts, 1154680.77 MiB
+7.05.039.209 I llama_moe_cache: stats after 211000 slot-map copies:
+7.05.039.218 I llama_moe_cache: ubatch <= 8: hits = 1056592, misses = 655692 (0 on the CPU), hit rate = 61.71%, uploaded = 1204440.18 MiB
+7.05.039.220 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.05.039.220 I llama_moe_cache: large batches: 406140 experts copied from the cache, 247523.16 MiB
+7.05.039.222 I llama_moe_cache: large batches: 545877 uploads of uncached experts, 1154680.77 MiB
+7.05.398.453 I slot print_timing: id  0 | task 5379 | prompt eval time =    1806.10 ms /   265 tokens (    6.82 ms per token,   146.73 tokens per second)
+7.05.398.458 I slot print_timing: id  0 | task 5379 |        eval time =    1781.53 ms /    45 tokens (   40.49 ms per token,    24.70 tokens per second)
+7.08.265.387 I llama_moe_cache: stats after 212000 slot-map copies:
+7.08.265.398 I llama_moe_cache: ubatch <= 8: hits = 1061517, misses = 659227 (0 on the CPU), hit rate = 61.69%, uploaded = 1210936.39 MiB
+7.08.265.399 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.08.265.400 I llama_moe_cache: large batches: 410997 experts copied from the cache, 250482.48 MiB
+7.08.265.402 I llama_moe_cache: large batches: 552057 uploads of uncached experts, 1168207.21 MiB
+7.09.406.748 I llama_moe_cache: stats after 213000 slot-map copies:
+7.09.406.759 I llama_moe_cache: ubatch <= 8: hits = 1066480, misses = 662264 (0 on the CPU), hit rate = 61.69%, uploaded = 1216509.91 MiB
+7.09.406.761 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.09.406.762 I llama_moe_cache: large batches: 410997 experts copied from the cache, 250482.48 MiB
+7.09.406.762 I llama_moe_cache: large batches: 552057 uploads of uncached experts, 1168207.21 MiB
+7.09.504.074 I slot print_timing: id  0 | task 5426 | prompt eval time =    2070.32 ms /   499 tokens (    4.15 ms per token,   241.03 tokens per second)
+7.09.504.079 I slot print_timing: id  0 | task 5426 |        eval time =    2017.04 ms /    44 tokens (   46.91 ms per token,    21.32 tokens per second)
+7.12.998.264 I llama_moe_cache: stats after 214000 slot-map copies:
+7.12.998.274 I llama_moe_cache: ubatch <= 8: hits = 1071893, misses = 665223 (0 on the CPU), hit rate = 61.71%, uploaded = 1221955.95 MiB
+7.12.998.275 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.12.998.276 I llama_moe_cache: large batches: 415857 experts copied from the cache, 253444.13 MiB
+7.12.998.277 I llama_moe_cache: large batches: 557640 uploads of uncached experts, 1182337.63 MiB
+7.13.955.499 I llama_moe_cache: stats after 215000 slot-map copies:
+7.13.955.510 I llama_moe_cache: ubatch <= 8: hits = 1077406, misses = 667710 (0 on the CPU), hit rate = 61.74%, uploaded = 1226526.98 MiB
+7.13.955.512 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.13.955.512 I llama_moe_cache: large batches: 415857 experts copied from the cache, 253444.13 MiB
+7.13.955.513 I llama_moe_cache: large batches: 557640 uploads of uncached experts, 1182337.63 MiB
+7.14.349.329 I slot print_timing: id  0 | task 5472 | prompt eval time =    2542.20 ms /   740 tokens (    3.44 ms per token,   291.09 tokens per second)
+7.14.349.334 I slot print_timing: id  0 | task 5472 |        eval time =    2282.46 ms /    57 tokens (   40.76 ms per token,    24.53 tokens per second)
+7.16.425.988 I llama_moe_cache: stats after 216000 slot-map copies:
+7.16.425.996 I llama_moe_cache: ubatch <= 8: hits = 1082981, misses = 670640 (0 on the CPU), hit rate = 61.76%, uploaded = 1231916.91 MiB
+7.16.425.998 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.16.426.000 I llama_moe_cache: large batches: 420480 experts copied from the cache, 256262.47 MiB
+7.16.426.001 I llama_moe_cache: large batches: 566589 uploads of uncached experts, 1190966.17 MiB
+7.17.360.924 I llama_moe_cache: stats after 217000 slot-map copies:
+7.17.360.933 I llama_moe_cache: ubatch <= 8: hits = 1088491, misses = 673130 (0 on the CPU), hit rate = 61.79%, uploaded = 1236494.87 MiB
+7.17.360.935 I llama_moe_cache: ubatch  > 8: hits = 502, misses = 2190 (0 on the CPU), hit rate = 18.65%, uploaded = 3969.38 MiB
+7.17.360.936 I llama_moe_cache: large batches: 420480 experts copied from the cache, 256262.47 MiB
+7.17.360.937 I llama_moe_cache: large batches: 566589 uploads of uncached experts, 1190966.17 MiB
+7.17.995.575 I slot print_timing: id  0 | task 5531 | prompt eval time =    1447.72 ms /   107 tokens (   13.53 ms per token,    73.91 tokens per second)
+7.17.995.580 I slot print_timing: id  0 | task 5531 |        eval time =    2163.62 ms /    57 tokens (   38.64 ms per token,    25.88 tokens per second)
+7.20.541.472 I slot print_timing: id  0 | task 5590 | prompt eval time =    2249.66 ms /   323 tokens (    6.96 ms per token,   143.58 tokens per second)
+7.20.541.477 I slot print_timing: id  0 | task 5590 |        eval time =     205.81 ms /     6 tokens (   41.16 ms per token,    24.29 tokens per second)
+7.21.800.969 I llama_moe_cache: stats after 218000 slot-map copies:
+7.21.800.980 I llama_moe_cache: ubatch <= 8: hits = 1093517, misses = 675739 (0 on the CPU), hit rate = 61.81%, uploaded = 1241289.09 MiB
+7.21.800.982 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.21.800.983 I llama_moe_cache: large batches: 424986 experts copied from the cache, 259008.95 MiB
+7.21.800.984 I llama_moe_cache: large batches: 575250 uploads of uncached experts, 1201154.21 MiB
+7.22.837.383 I llama_moe_cache: stats after 219000 slot-map copies:
+7.22.837.394 I llama_moe_cache: ubatch <= 8: hits = 1099232, misses = 678296 (0 on the CPU), hit rate = 61.84%, uploaded = 1245994.88 MiB
+7.22.837.432 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.22.837.435 I llama_moe_cache: large batches: 424986 experts copied from the cache, 259008.95 MiB
+7.22.837.464 I llama_moe_cache: large batches: 575250 uploads of uncached experts, 1201154.21 MiB
+7.23.495.375 I slot print_timing: id  0 | task 5599 | prompt eval time =    1234.62 ms /    55 tokens (   22.45 ms per token,    44.55 tokens per second)
+7.23.495.382 I slot print_timing: id  0 | task 5599 |        eval time =    1624.47 ms /    41 tokens (   40.61 ms per token,    24.62 tokens per second)
+7.25.976.451 I llama_moe_cache: stats after 220000 slot-map copies:
+7.25.976.461 I llama_moe_cache: ubatch <= 8: hits = 1104689, misses = 681320 (0 on the CPU), hit rate = 61.85%, uploaded = 1251552.81 MiB
+7.25.976.463 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.25.976.464 I llama_moe_cache: large batches: 429852 experts copied from the cache, 261974.23 MiB
+7.25.976.465 I llama_moe_cache: large batches: 581829 uploads of uncached experts, 1214293.83 MiB
+7.27.053.981 I llama_moe_cache: stats after 221000 slot-map copies:
+7.27.053.992 I llama_moe_cache: ubatch <= 8: hits = 1109694, misses = 684315 (0 on the CPU), hit rate = 61.86%, uploaded = 1257050.55 MiB
+7.27.053.994 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.27.053.995 I llama_moe_cache: large batches: 429852 experts copied from the cache, 261974.23 MiB
+7.27.053.996 I llama_moe_cache: large batches: 581829 uploads of uncached experts, 1214293.83 MiB
+7.27.546.917 I slot print_timing: id  0 | task 5643 | prompt eval time =    2106.42 ms /   557 tokens (    3.78 ms per token,   264.43 tokens per second)
+7.27.546.923 I slot print_timing: id  0 | task 5643 |        eval time =    1924.92 ms /    45 tokens (   43.75 ms per token,    22.86 tokens per second)
+7.29.827.393 I llama_moe_cache: stats after 222000 slot-map copies:
+7.29.827.406 I llama_moe_cache: ubatch <= 8: hits = 1114928, misses = 687539 (0 on the CPU), hit rate = 61.86%, uploaded = 1262971.28 MiB
+7.29.827.408 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.29.827.409 I llama_moe_cache: large batches: 434589 experts copied from the cache, 264861.45 MiB
+7.29.827.410 I llama_moe_cache: large batches: 590439 uploads of uncached experts, 1224358.38 MiB
+7.30.911.924 I llama_moe_cache: stats after 223000 slot-map copies:
+7.30.911.935 I llama_moe_cache: ubatch <= 8: hits = 1119953, misses = 690514 (0 on the CPU), hit rate = 61.86%, uploaded = 1268431.90 MiB
+7.30.911.936 I llama_moe_cache: ubatch  > 8: hits = 2377, misses = 7319 (0 on the CPU), hit rate = 24.52%, uploaded = 13265.69 MiB
+7.30.911.937 I llama_moe_cache: large batches: 434589 experts copied from the cache, 264861.45 MiB
+7.30.911.938 I llama_moe_cache: large batches: 590439 uploads of uncached experts, 1224358.38 MiB
+7.31.002.666 I slot print_timing: id  0 | task 5690 | prompt eval time =    1660.60 ms /   155 tokens (   10.71 ms per token,    93.34 tokens per second)
+7.31.002.673 I slot print_timing: id  0 | task 5690 |        eval time =    1765.29 ms /    41 tokens (   44.13 ms per token,    22.66 tokens per second)
+7.34.205.484 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =   2048, progress = 0.32, t =   3.08 s / 665.25 tokens per second
+7.36.750.162 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =   4096, progress = 0.44, t =   5.62 s / 728.41 tokens per second
+7.39.212.664 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =   6144, progress = 0.55, t =   8.09 s / 759.86 tokens per second
+7.41.785.339 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =   8192, progress = 0.67, t =  10.66 s / 768.60 tokens per second
+7.44.336.705 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =  10240, progress = 0.79, t =  13.21 s / 775.19 tokens per second
+7.46.758.568 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =  11990, progress = 0.88, t =  15.63 s / 767.04 tokens per second
+7.49.205.085 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =  13270, progress = 0.96, t =  18.08 s / 734.04 tokens per second
+7.51.500.979 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =  14010, progress = 1.00, t =  20.37 s / 687.64 tokens per second
+7.52.116.858 I slot print_timing: id  0 | task 5733 | prompt processing, n_tokens =  14034, progress = 1.00, t =  20.99 s / 668.61 tokens per second
+7.53.215.860 I llama_moe_cache: stats after 224000 slot-map copies:
+7.53.215.875 I llama_moe_cache: ubatch <= 8: hits = 1125508, misses = 693073 (0 on the CPU), hit rate = 61.89%, uploaded = 1273143.13 MiB
+7.53.215.877 I llama_moe_cache: ubatch  > 8: hits = 2914, misses = 9068 (0 on the CPU), hit rate = 24.32%, uploaded = 16435.75 MiB
+7.53.215.878 I llama_moe_cache: large batches: 473370 experts copied from the cache, 288493.73 MiB
+7.53.215.880 I llama_moe_cache: large batches: 631068 uploads of uncached experts, 1340649.48 MiB
+7.54.298.180 I slot print_timing: id  0 | task 5733 | prompt eval time =   21111.08 ms / 14038 tokens (    1.50 ms per token,   664.96 tokens per second)
+7.54.298.186 I slot print_timing: id  0 | task 5733 |        eval time =    2060.16 ms /    45 tokens (   46.82 ms per token,    21.36 tokens per second)
+7.56.330.634 I llama_moe_cache: stats after 225000 slot-map copies:
+7.56.330.646 I llama_moe_cache: ubatch <= 8: hits = 1130805, misses = 696204 (0 on the CPU), hit rate = 61.89%, uploaded = 1278892.87 MiB
+7.56.330.647 I llama_moe_cache: ubatch  > 8: hits = 2914, misses = 9068 (0 on the CPU), hit rate = 24.32%, uploaded = 16435.75 MiB
+7.56.330.648 I llama_moe_cache: large batches: 478224 experts copied from the cache, 291452.30 MiB
+7.56.330.650 I llama_moe_cache: large batches: 638661 uploads of uncached experts, 1352631.66 MiB
+7.56.750.183 I slot print_timing: id  0 | task 5788 | prompt eval time =    1923.11 ms /   305 tokens (    6.31 ms per token,   158.60 tokens per second)
+7.56.750.188 I slot print_timing: id  0 | task 5788 |        eval time =     483.59 ms /    13 tokens (   40.30 ms per token,    24.81 tokens per second)
+7.56.836.675 I llama_moe_cache: ubatch <= 8: hits = 1133078, misses = 697291 (0 on the CPU), hit rate = 61.90%, uploaded = 1280893.11 MiB
+7.56.836.678 I llama_moe_cache: ubatch  > 8: hits = 2914, misses = 9068 (0 on the CPU), hit rate = 24.32%, uploaded = 16435.75 MiB
+7.56.836.679 I llama_moe_cache: large batches: 478224 experts copied from the cache, 291452.30 MiB
+7.56.836.680 I llama_moe_cache: large batches: 638661 uploads of uncached experts, 1352631.66 MiB

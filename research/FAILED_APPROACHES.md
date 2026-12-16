@@ -321,6 +321,22 @@ write the environment of every run to its record (`runs.sh` and `info.txt`).
 
 ---
 
+### Reading a build's speed from a prompt of few words
+
+Found by EXP-0010. Codey's speed check (its `scripts/llama_speed_check.py`,
+first run 2026-11-26) reads 15,000 words drawn from a list of 20. That prompt
+uploads 3.3 to 3.5 MiB of experts per token; source text uploads 7.2 to 7.8.
+In one launch the list read at 1,421 to 1,444 tok/s and C++ source at 770 to
+825. The speed log's 1,201 to 1,345 tok/s was compared with an earlier sweep
+on a source file (729 and 759 tok/s), and the plan behind EXP-0010 took the
+difference for a faster build.
+
+**How it presents:** a read rate well above any earlier one after the
+benchmark's prompt changed, with no change in the code that reads.
+
+**Rule:** a read benchmark's text decides the bytes it uploads (Findings 5
+and 16). Use B8, or source text, and report the uploaded bytes with the rate.
+
 ## Code failures
 
 ### Pinning single experts without splitting the copies

@@ -4,17 +4,50 @@ Restart checkpoint. Read this first in every session.
 
 | | |
 |---|---|
-| Status | `COMPLETE` - iteration 9 complete; iteration 10 not started |
-| Iteration | 9 (EXP-0009) complete |
-| Experiment ID | EXP-0009 (R22: the hybrid policy as the default), **Adopt** |
-| Phase | idle; the next `go` starts iteration 10 |
+| Status | `COMPLETE` - iteration 10 complete; iteration 11 not started |
+| Iteration | 10 (EXP-0010) complete |
+| Experiment ID | EXP-0010 (R24: the agent session on Codey's server configuration, B8), **Adopt** (measurement, no code change) |
+| Phase | idle; the next `go` starts iteration 11 |
 | Branch | `moe-gpu-optimize` |
 | Last code commit | the EXP-0009 commit (iteration 9), on `4b5f15c6a` (EXP-0008) |
 | Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | rebuilt 2026-12-14 23:58 local from the EXP-0009 tree (the gated build plus one comment) |
-| Tree | clean after the EXP-0009 commit |
+| Build | rebuilt 2026-12-14 23:58 local from the EXP-0009 tree (the gated build plus one comment): `llama-bench` and `llama-completion` only. B8 ran Codey's deploy binary instead (`C:/code/llama.cpp-moe-bin/llama-server.exe`, `b1494-dd13a9889`); this tree's `llama-server.exe` is from 2026-10-31 |
+| Tree | clean after the EXP-0010 commit (scripts, results and docs; no llama.cpp file changed) |
 
 ## Last completed iteration
+
+**Iteration 10, EXP-0010, 2026-12-15 to 16: Adopt** R24, a measurement: B8,
+an agent session of 65 requests replayed on the server Codey runs (its deploy
+binary and arguments). The user asked for a plan to make the fork faster for
+Codey, then for its first step. No llama.cpp file changed.
+
+- **New tools:** `moe-bench/agent_session.py` (the session, the same bytes on
+  any tree) and `moe-bench/agent_replay.py` (starts the server, replays,
+  records the server's timings and memory, stops it with Ctrl+Break);
+  `EXP-0010/run.sh`, `summarize.py`, `batches.py`.
+- **Reading is 46.5 to 46.8% of the session**, generation the rest at 23.3
+  tok/s and a 61.89% hit rate (3,072 MiB). Four launches: token counts equal,
+  reads within 1.6%, generation within 0.4%.
+- **A read costs the bytes of its batches** (Finding 16): 81 tokens upload 7.0
+  GiB and take 1.2 s, 2,048 tokens 14.4 GiB and 2.5 s; over 54 appends read s
+  = 0.04 + 0.160 x GiB (r2 0.91). Half of the reading is appends of one batch.
+  The cache's size and policy do not touch this.
+- **What is read again** (Finding 17): an append loses 4 tokens; a cut move
+  reads 9,652 to 12,837 tokens again, a changed system text 14,038 (20 s);
+  the host prompt cache brings the parent back after a sub-agent in 46 ms but
+  grew to 3.8 GiB of saves that mostly cannot be used again. H4 failed for
+  one cut move: checkpoint thinning had removed the one at the user message.
+- **Codey's speed check reads 20 repeated words** and so reads 1.8 times as
+  fast as source code in the same launch (0.43 times the bytes). Reads of
+  code are not faster than in November; the plan had said they were.
+- **RAM:** the machine ran at a median of 0.5 to 0.6 GiB available.
+- Paused once at the machine check (`alpaca.exe`, the user's trading system,
+  on the GPU); the user said to run beside it, and it then used 0.0% of the
+  GPU through every arm.
+- Two arms (`words`, `lv4b`) were added after the planned three and are
+  marked so. Not done: one real Codey session with `-lv 4` (needs the user).
+
+## Earlier: iteration 9
 
 **Iteration 9, EXP-0009, 2026-12-14 to 15: Adopt** R22, the hybrid as the
 default eviction: a group with slots for one token's experts or more plans with
@@ -223,7 +256,32 @@ ENVIRONMENT.md.
 
 ## Exact next action on `go`
 
-Choose iteration 10 from ROADMAP priority 1, re-checked against the results:
+Choose iteration 11 from ROADMAP's Codey track, judged on B8 against
+EXP-0010's `rep1` and `rep2`:
+
+- **R25 (no new code, recommended first):** arms of B8, one launch each,
+  8.5 minutes: `LLAMA_MOE_PREFETCH=2`; `LLAMA_MOE_PIN_ONLINE=64`;
+  `--cache-ram 2048`; `-b 4096 -ub 4096`; then a larger `LLAMA_MOE_PIN_MIB`
+  with the smaller prompt cache. `run.sh` needs an arm per setting (it passes
+  extra arguments after the arm's name; variables go in front of `run`).
+  Fix the hypotheses first (ROADMAP has them).
+- **Q24 (cheap, decides R27):** B7's trace on two server requests, 300 and
+  2,048 tokens of source text, with the copy log.
+- **R26:** (a) and (c) are Codey changes; `agent_session.py` can give both
+  shapes of the session to measure them before Codey changes. (b) is a small
+  server patch.
+- Before any arm: `nvidia-smi` for a few seconds and the GPU engines by
+  process (ENVIRONMENT.md: `alpaca.exe`), no game, Codey's server stopped.
+- To test a change to the fork on B8, build `llama-server` in this tree
+  first (`--target llama-server`) and pass `SERVER=build/bin/llama-server.exe`.
+
+Still open from EXP-0010: one real Codey session with `-lv 4`, to check the
+synthetic session's mix. It needs the user: add `-lv 4` to the server
+arguments in Codey's config for one session, then
+`EXP-0010/batches.py`-style counts of its log (the log is
+`%APPDATA%/codey/llm.server.18434.log`, overwritten at each start).
+
+The choices recorded before the Codey review, now behind the Codey track:
 
 - **R23 (offline first):** map the switch between ClassLRU and the SLRU near
   one token's experts. Port the C++ LCG into `moe_sim.py`'s sampled SLRU so
@@ -257,7 +315,7 @@ llama-bench rep checks (now with `GGML_CUDA_REGISTER_HOST` set explicitly).
 
 ## Pending benchmark commands
 
-None queued. `research/results/experiments/EXP-0009/gate.sh` runs B1 on the
+None queued. `research/results/experiments/EXP-0010/run.sh [arm ...]` runs B8 (arms `rep*`, `lv4`, `lv4b`, `words`; it never overwrites an arm), `summarize.py` compares arms and `batches.py` gives batch times and uploads per request. `research/results/experiments/EXP-0009/gate.sh` runs B1 on the
 four prompts with selection traces and checks every group against its policy
 (`decompose.py`), then B3 and the tests; `EXP-0009/bench.sh` is the decode A/B
 of two policies (B2 and 1024-token runs). `research/results/experiments/EXP-0008/runs.sh` is the light

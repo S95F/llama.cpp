@@ -1,0 +1,17 @@
+  0 warmup          reused      0 read  12336 in  29.91 s, gen   64 in  3.08 s, wall  33.02 s, ws 21633 MiB
+  1 words           reused      0 read  15029 in  10.41 s, gen   64 in  2.75 s, wall  13.23 s, ws 21909 MiB
+  2 words           reused      0 read  15029 in  10.58 s, gen   64 in  2.21 s, wall  12.86 s, ws 21987 MiB
+  3 code            reused      0 read  15200 in  19.75 s, gen   64 in  3.07 s, wall  22.91 s, ws 21392 MiB
+  4 code            reused      0 read  16268 in  19.71 s, gen   64 in  2.65 s, wall  22.44 s, ws 20873 MiB
+  5 words           reused      0 read  15029 in  10.56 s, gen   64 in  2.31 s, wall  12.97 s, ws 20519 MiB
+  6 code            reused      0 read  15200 in  19.27 s, gen   64 in  2.67 s, wall  22.05 s, ws 19975 MiB
+label              n  read tok    reused   read s  gen tok    gen s  other s
+warmup             1     12336         0    29.91       64     3.08     0.03
+words              3     45087         0    31.56      192     7.27     0.23
+code               3     46668         0    58.73      192     8.39     0.28
+session            6     91755         0    90.29      384    15.66     0.51
+session without the warm-up: reading is 84.8% of the time, 1016.3 tok/s read, 24.52 tok/s generated
+request 2 (words): reused 0 of 15029 tokens, read 15029 in 10.58 s
+request 4 (code): reused 0 of 15200 tokens, read 16268 in 19.71 s
+request 5 (words): reused 0 of 15029 tokens, read 15029 in 10.56 s
+request 6 (code): reused 0 of 16268 tokens, read 15200 in 19.27 s

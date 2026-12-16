@@ -1,0 +1,81 @@
+== runs
+rep1: build b1494-dd13a9889, load 10.9 s, stop clean, 66 requests, timings from the log for []
+   session: read 96397 tokens in 212.1 s (454.5 tok/s), reused 1127531, generated 5565 in 238.7 s (23.31 tok/s), other 3.1 s, read share 46.7%
+   memory MiB: working set 10778 -> 13157 (max 13157), private 8079 -> 11991 (max 11991), available 135 -> 330 (min 87)
+   gpu: 102 samples, mean utilization 74%, max memory used 7640 MiB
+   watched process: 100 samples, GPU engines mean 0.0%, max 0.0%, 0 samples over 5%
+rep2: build b1494-dd13a9889, load 5.3 s, stop clean, 66 requests, timings from the log for []
+   session: read 96397 tokens in 212.6 s (453.5 tok/s), reused 1127531, generated 5565 in 238.3 s (23.35 tok/s), other 3.1 s, read share 46.8%
+   memory MiB: working set 21760 -> 11609 (max 22679), private 8082 -> 11991 (max 11991), available 1474 -> 314 (min 209)
+   gpu: 97 samples, mean utilization 80%, max memory used 7647 MiB
+   watched process: 95 samples, GPU engines mean 0.0%, max 0.0%, 0 samples over 5%
+lv4: build b1494-dd13a9889, load 4.9 s, stop clean, 66 requests, timings from the log for []
+   session: read 96397 tokens in 209.3 s (460.5 tok/s), reused 1127531, generated 5565 in 237.9 s (23.39 tok/s), other 2.9 s, read share 46.5%
+   memory MiB: working set 21761 -> 12166 (max 22334), private 8083 -> 11992 (max 11992), available 1191 -> 301 (min 190)
+   gpu: 96 samples, mean utilization 82%, max memory used 7503 MiB
+   watched process: 94 samples, GPU engines mean 0.0%, max 0.0%, 0 samples over 5%
+lv4b: build b1494-dd13a9889, load 4.7 s, stop clean, 66 requests, timings from the log for []
+   session: read 96397 tokens in 210.1 s (458.7 tok/s), reused 1127531, generated 5565 in 238.6 s (23.32 tok/s), other 2.9 s, read share 46.5%
+   memory MiB: working set 21760 -> 12422 (max 22146), private 8082 -> 11990 (max 11990), available 994 -> 401 (min 309)
+   gpu: 97 samples, mean utilization 80%, max memory used 7509 MiB
+   watched process: 95 samples, GPU engines mean 0.0%, max 0.0%, 0 samples over 5%
+
+== by label (read tokens, read s, generated tokens, generate s)
+label             n                               rep1                               rep2                                lv4                               lv4b
+warmup            1     12336    35.49     64     4.82     12336    17.88     64     2.89     12336    17.97     64     2.75     12336    17.48     64     2.85
+first             1      5708     9.04     49     2.15      5708     7.80     49     2.17      5708     7.86     49     2.03      5708     7.86     49     2.27
+append_small     49     21742    95.37   4322   186.08     21742    96.32   4322   185.25     21742    95.19   4322   185.43     21742    95.38   4322   186.45
+append_page       3     19619    28.90    151     5.87     19619    28.79    151     5.84     19619    29.20    151     5.90     19619    29.01    151     5.83
+sub_first         1      2033     3.24     41     1.65      2033     3.10     41     1.54      2033     3.13     41     1.57      2033     3.13     41     1.57
+sub_page          1      7385    10.33     55     2.22      7385     9.53     55     2.09      7385     9.79     55     2.18      7385     9.70     55     2.11
+sub_small         4      2568     8.63    256    10.58      2568     8.13    256    10.26      2568     8.66    256    10.66      2568     8.14    256    10.10
+parent_resume     1       437     2.04     48     2.06       437     2.01     48     2.06       437     2.21     48     2.09       437     2.16     48     2.18
+cut_move          2     22489    30.90    551    24.36     22489    32.44    551    25.14     22489    29.20    551    24.18     22489    30.17    551    24.21
+topic             1       323     2.25      6     0.21       323     2.33      6     0.22       323     2.38      6     0.22       323     2.25      6     0.21
+user_turn         1        55     1.33     41     1.62        55     1.25     41     1.66        55     1.12     41     1.67        55     1.24     41     1.62
+system_changed    1     14038    20.03     45     1.95     14038    20.85     45     2.10     14038    20.59     45     1.97     14038    21.11     45     2.06
+
+== tokens read and reused per request, equal in every arm?
+   66 of 66 requests equal
+
+== requests other than appends (read, reused, read s per arm)
+     1 first             5708      0   9.04 |   5708      0   7.81 |   5708      0   7.86 |   5708      0   7.86
+    21 sub_first         2033   3660   3.24 |   2033   3660   3.10 |   2033   3660   3.13 |   2033   3660   3.13
+    27 parent_resume      437  21256   2.04 |    437  21256   2.01 |    437  21256   2.21 |    437  21256   2.16
+    39 cut_move         12837   3660  17.94 |  12837   3660  19.09 |  12837   3660  16.75 |  12837   3660  16.81
+    55 cut_move          9652   5658  12.97 |   9652   5658  13.35 |   9652   5658  12.46 |   9652   5658  13.36
+    60 topic              323      0   2.25 |    323      0   2.33 |    323      0   2.38 |    323      0   2.25
+    61 user_turn           55  16901   1.33 |     55  16901   1.25 |     55  16901   1.13 |     55  16901   1.23
+    64 system_changed   14038   3660  20.03 |  14038   3660  20.85 |  14038   3660  20.59 |  14038   3660  21.11
+
+== hypotheses
+rep1:
+   H1 one-ubatch read: 1572.0 ms + 0.8419 ms per token, n = 56, r2 = 0.777 -> holds
+   H2 read share 46.7% -> inside 30 to 60%
+   H3 appends: the most tokens of the previous prompt read again is 4; over 8 in 0 requests []
+   reread: request 39 (cut_move) reused 3660 of 32010, read 12837 in 17.94 s
+   reread: request 55 (cut_move) reused 5658 of 29181, read 9652 in 12.97 s
+   reread: request 64 (system_changed) reused 3660 of 17660, read 14038 in 20.03 s
+rep2:
+   H1 one-ubatch read: 1563.7 ms + 0.8663 ms per token, n = 56, r2 = 0.771 -> holds
+   H2 read share 46.8% -> inside 30 to 60%
+   H3 appends: the most tokens of the previous prompt read again is 4; over 8 in 0 requests []
+   reread: request 39 (cut_move) reused 3660 of 32010, read 12837 in 19.09 s
+   reread: request 55 (cut_move) reused 5658 of 29181, read 9652 in 13.35 s
+   reread: request 64 (system_changed) reused 3660 of 17660, read 14038 in 20.85 s
+lv4:
+   H1 one-ubatch read: 1556.8 ms + 0.862 ms per token, n = 56, r2 = 0.81 -> holds
+   H2 read share 46.5% -> inside 30 to 60%
+   H3 appends: the most tokens of the previous prompt read again is 4; over 8 in 0 requests []
+   reread: request 39 (cut_move) reused 3660 of 32010, read 12837 in 16.75 s
+   reread: request 55 (cut_move) reused 5658 of 29181, read 9652 in 12.46 s
+   reread: request 64 (system_changed) reused 3660 of 17660, read 14038 in 20.59 s
+lv4b:
+   H1 one-ubatch read: 1556.3 ms + 0.8531 ms per token, n = 56, r2 = 0.797 -> holds
+   H2 read share 46.5% -> inside 30 to 60%
+   H3 appends: the most tokens of the previous prompt read again is 4; over 8 in 0 requests []
+   reread: request 39 (cut_move) reused 3660 of 32010, read 12837 in 16.81 s
+   reread: request 55 (cut_move) reused 5658 of 29181, read 9652 in 13.36 s
+   reread: request 64 (system_changed) reused 3660 of 17660, read 14038 in 21.11 s
+H8 read_s: lv4 209.3 against the reps' mean 212.3 (-1.4%)
+H8 gen_s: lv4 237.9 against the reps' mean 238.5 (-0.3%)

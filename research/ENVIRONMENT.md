@@ -186,6 +186,21 @@ Recorded explicitly so no document implies these were tested.
   EXP-0004's logs, 7051 in every EXP-0005 log). Steam, Battle.net (launchers,
   idle) and Discord were running; no game was. CUPTI traces only this process,
   so "idle" cannot exclude another process's GPU use.
+- **`C:\code\alpaca\alpaca.exe`, the user's trading system, uses the GPU for
+  long stretches** (50 to 54% and 41 to 44 W on 2026-12-15, against 0 to 3% and
+  24 to 26 W idle). It is not a game and a game check by process path misses
+  it: read `nvidia-smi` for a few seconds before every run, and
+  `Get-Counter '\GPU Engine(*)\Utilization Percentage'` to name the process.
+  Never stop it; ask the user. `EXP-0010/run.sh` logs its GPU engines beside
+  every arm; it was at 0.0% through all of EXP-0010's runs.
+- **Codey's server leaves this machine almost no RAM.** With 16.3 GiB available
+  before the launch, a B8 session ran at a median of 0.5 to 0.6 GiB available
+  (EXP-0010). The driver also moves other programs' GPU memory out when the
+  server loads (1,975 MiB in use before, 1,076 to 1,155 after it stopped).
+- **A server started from a script has no console to signal.** `agent_replay.py`
+  starts it with a hidden console and a process group of its own, attaches to
+  that console and sends Ctrl+Break, so that the server frees its context and
+  the cache logs its totals; a kill loses them.
 - **Fetching `upstream` may fail in a sandboxed session** (`git fetch upstream`
   exited 53, no network, on 2026-10-25). When it does, "no new upstream commits"
   means "none known locally", not "none exist". The base has since moved twice

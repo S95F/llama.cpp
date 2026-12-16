@@ -1,0 +1,237 @@
+== rep1: batches of the reads (the warm-up left out)
+      tokens    n  median s    min    max  ms/token
+    5-32        1      0.52   0.52   0.52     21.67
+   33-64        2      1.03   0.73   1.33     20.44
+   65-128       5      1.35   1.21   1.57     13.52
+  129-256       9      1.70   1.50   2.04      9.33
+  257-512      23      1.94   1.70   2.25      5.54
+  513-1024     19      2.16   1.88   2.39      3.21
+ 1025-2047     17      2.42   2.18   3.16      1.51
+ 2048-2048      8      2.54   2.42   3.53      1.29
+        <= 4    9      0.12   0.08   0.18
+   and 12 full batches logged 6 lines together: 2.57 s each
+   batches of 33 to 1024 tokens take 110.8 s of the 206.7 s logged
+
+== rep2: batches of the reads (the warm-up left out)
+      tokens    n  median s    min    max  ms/token
+    5-32        1      0.58   0.58   0.58     24.17
+   33-64        2      0.98   0.71   1.25     19.45
+   65-128       5      1.33   1.20   1.54     13.29
+  129-256       9      1.67   1.51   1.94      9.14
+  257-512      23      1.98   1.74   2.33      5.57
+  513-1024     19      2.16   1.83   2.71      3.24
+ 1025-2047     16      2.39   2.23   3.00      1.49
+ 2048-2048      9      2.72   2.44   3.37      1.35
+        <= 4    9      0.12   0.09   0.17
+   and 10 full batches logged 5 lines together: 2.57 s each
+   batches of 33 to 1024 tokens take 110.9 s of the 202.7 s logged
+
+== lv4: batches of the reads (the warm-up left out)
+      tokens    n  median s    min    max  ms/token
+    5-32        1      0.58   0.58   0.58     24.17
+   33-64        2      0.92   0.71   1.13     18.17
+   65-128       5      1.41   1.28   1.57     13.86
+  129-256       9      1.69   1.61   1.75      9.13
+  257-512      23      1.93   1.64   2.38      5.60
+  513-1024     19      2.14   1.88   2.36      3.16
+ 1025-2047     16      2.54   2.21   3.04      1.53
+ 2048-2048      7      2.46   2.42   2.52      1.21
+        <= 4    9      0.12   0.09   0.17
+   and 12 full batches logged 6 lines together: 2.52 s each
+   batches of 33 to 1024 tokens take 110.2 s of the 199.9 s logged
+
+== lv4: uploads per request (MiB). 'large' is the batches over 32 tokens, 'cache' the copies inside the GPU, 'small' the cache path
+  i label             read  read s     large    cache  experts  MiB/tok     small  gen  hit %
+  0 warmup           12336   17.97   (no totals logged inside this request: counted in the next line)
+  1 first             5708    7.86    147642    22214    87549    25.87     24290   49   60.4  (with the 1 before)
+  2 append_small       301    1.64   (no totals logged inside this request: counted in the next line)
+  3 append_small       731    2.06   (no totals logged inside this request: counted in the next line)
+  4 append_small       389    1.83     34831     8790    37620    89.54     20466   84   66.5  (with the 2 before)
+  5 append_small       875    2.17     13888     2970    10746    15.87     18517   41   68.9
+  6 append_small       582    2.05   (no totals logged inside this request: counted in the next line)
+  7 append_small       212    1.75     24243     5915    24537   114.35     20592   57   65.9  (with the 1 before)
+  8 append_small       863    2.20   (no totals logged inside this request: counted in the next line)
+  9 append_small       662    2.14     27919     5914    21354    42.17     20992   51   65.3  (with the 1 before)
+ 10 append_small      1148    2.35   (no totals logged inside this request: counted in the next line)
+ 11 append_small       324    1.92     27042     5926    22164    83.46     20399   44   66.2  (with the 1 before)
+ 12 append_page       6448    9.50   (no totals logged inside this request: counted in the next line)
+ 13 append_small       446    2.17     69956    14601    52512   156.85     19351   51   68.0  (with the 1 before)
+ 14 append_small       279    1.88   (no totals logged inside this request: counted in the next line)
+ 15 append_small       316    1.91     24838     5824    24222    78.60     20646   47   65.9  (with the 1 before)
+ 16 append_small       129    1.64   (no totals logged inside this request: counted in the next line)
+ 17 append_small      1089    2.44   (no totals logged inside this request: counted in the next line)
+ 18 append_small        81    1.28     31239     8669    37488   385.66     20217   57   67.0  (with the 2 before)
+ 19 append_small       411    1.95   (no totals logged inside this request: counted in the next line)
+ 20 append_small       342    1.93     25233     5860    23769    73.78     20357   51   66.4  (with the 1 before)
+ 21 sub_first         2033    3.13   (no totals logged inside this request: counted in the next line)
+ 22 sub_page          7385    9.79     72980    14657    49278     9.88     20984   55   64.7  (with the 1 before)
+ 23 sub_small          239    1.69     10909     2880    12927    45.64     19256   70   67.7
+ 24 sub_small          546    2.15   (no totals logged inside this request: counted in the next line)
+ 25 sub_small          636    2.21     26120     5885    23034    41.07     20442   61   66.2  (with the 1 before)
+ 26 sub_small         1147    2.62     14215     2969    10419    12.39     21189   45   64.5
+ 27 parent_resume      437    2.21   (no totals logged inside this request: counted in the next line)
+ 28 append_page       6488    9.96   (no totals logged inside this request: counted in the next line)
+ 29 append_small        97    1.41     78420    17533    66273   808.45    149517  512   57.8  (with the 2 before)
+ 30 append_small       157    1.70   (no totals logged inside this request: counted in the next line)
+ 31 append_small       425    2.11   (no totals logged inside this request: counted in the next line)
+ 32 append_small       128    1.57     34494     8674    37512   269.49     96656  328   59.3  (with the 2 before)
+ 33 append_small       274    1.93   (no totals logged inside this request: counted in the next line)
+ 34 append_small       258    1.82     24182     5862    24609    93.73     23234   51   61.6  (with the 1 before)
+ 35 append_small       679    2.23   (no totals logged inside this request: counted in the next line)
+ 36 append_small       529    2.08     27026     5872    22095    51.09     22713   51   62.4  (with the 1 before)
+ 37 append_small      1006    2.36   (no totals logged inside this request: counted in the next line)
+ 38 append_small       320    1.97     25946     5863    22785    81.08     22287   51   63.1  (with the 1 before)
+ 39 cut_move         12837   16.75    100484    20533    70965     7.83    118907  500   59.6
+ 40 append_small       699    2.14     13662     2963    11025    19.54    122835  512   58.3
+ 41 append_small       322    1.92     12131     2786    12018    37.67     71684  366   59.5
+ 42 append_small       434    2.01     13051     2951    11586    30.07    143631  504   59.3
+ 43 append_small       220    1.75   (no totals logged inside this request: counted in the next line)
+ 44 append_small       553    2.09   (no totals logged inside this request: counted in the next line)
+ 45 append_small       702    2.17     38840     8793    34533    55.33     25330   48   58.5  (with the 2 before)
+ 46 append_small        94    1.36   (no totals logged inside this request: counted in the next line)
+ 47 append_small       601    2.11     21639     5695    24843    36.00     22016   48   63.5  (with the 1 before)
+ 48 append_page       6683    9.75   (no totals logged inside this request: counted in the next line)
+ 49 append_small       214    1.71     67586    14557    54132   315.82     20538   48   65.9  (with the 1 before)
+ 50 append_small       480    2.06   (no totals logged inside this request: counted in the next line)
+ 51 append_small       167    1.67     23829     5893    24738   142.69     20933   48   65.4  (with the 1 before)
+ 52 append_small       337    1.97   (no totals logged inside this request: counted in the next line)
+ 53 append_small      1063    2.38     27290     5898    21801    25.67     21271   48   64.8  (with the 1 before)
+ 54 append_small       175    1.69   (no totals logged inside this request: counted in the next line)
+ 55 cut_move          9652   12.46     83503    17626    62805     8.65     20169   51   66.5  (with the 1 before)
+ 56 append_small       265    1.93   (no totals logged inside this request: counted in the next line)
+ 57 append_small       499    2.33     25071     5908    23715    50.24     21518   44   64.4  (with the 1 before)
+ 58 append_small       740    2.30   (no totals logged inside this request: counted in the next line)
+ 59 append_small       107    1.41     22759     5780    24015   212.70     20981   57   65.3  (with the 1 before)
+ 60 topic              323    2.38   (no totals logged inside this request: counted in the next line)
+ 61 user_turn           55    1.13   (no totals logged inside this request: counted in the next line)
+ 62 append_small       557    2.10     23328     5712    24612    41.88     19636   45   67.0  (with the 2 before)
+ 63 append_small       155    1.61   (no totals logged inside this request: counted in the next line)
+ 64 system_changed   14038   20.59    126356    26519    92757     9.00     21590   45   63.9  (with the 1 before)
+ 65 append_small       305    2.00   (no totals logged inside this request: counted in the next line)
+
+label             n    read  read s  large GiB  GiB/s  MiB/tok  experts/req
+append_small      4    2330    8.25       51.5   6.25    22.63        11344
+sub_small         2    1386    4.31       24.5   5.69    18.13        11673
+cut_move          1   12837   16.75       98.1   5.86     7.83        70965
+totals at the last request: large 1309.2 GiB uploaded, 281.7 GiB copied inside the GPU; small 1243.3 GiB, hit rate 61.89%
+
+== lv4b: batches of the reads (the warm-up left out)
+      tokens    n  median s    min    max  ms/token
+    5-32        1      0.62   0.62   0.62     25.83
+   33-64        2      0.97   0.71   1.23     19.25
+   65-128       5      1.33   1.20   1.56     13.53
+  129-256       9      1.67   1.52   1.78      9.03
+  257-512      23      1.96   1.76   2.25      5.54
+  513-1024     19      2.15   1.85   2.54      3.21
+ 1025-2047     16      2.46   2.26   3.03      1.51
+ 2048-2048      9      2.54   2.45   3.08      1.27
+        <= 4    9      0.12   0.10   0.17
+   and 10 full batches logged 5 lines together: 2.55 s each
+   batches of 33 to 1024 tokens take 110.2 s of the 200.7 s logged
+
+== lv4b: uploads per request (MiB). 'large' is the batches over 32 tokens, 'cache' the copies inside the GPU, 'small' the cache path
+  i label             read  read s     large    cache  experts  MiB/tok     small  gen  hit %
+  0 warmup           12336   17.48     99818    12351    48456     8.09     14511   64   53.9
+  1 first             5708    7.86     47824     9863    39093     8.38      9779   49   67.4
+  2 append_small       301    1.76     10080     2882    13440    33.49      5313   28   65.3
+  3 append_small       731    2.22     12897     2960    11673    17.64      9913   42   67.2
+  4 append_small       389    2.08     11854     2947    12507    30.47     13507   84   70.0
+  5 append_small       875    2.28     13888     2970    10746    15.87     10249   41   66.0
+  6 append_small       582    2.12     13304     2966    11331    22.86     10074   47   66.6
+  7 append_small       212    1.68     10939     2949    13206    51.60     10518   57   65.2
+  8 append_small       863    2.19     14061     2958    10530    16.29     10483   57   65.3
+  9 append_small       662    2.12     13858     2956    10824    20.93     10509   51   65.2
+ 10 append_small      1148    2.30     14300     2973    10299    12.46     10187   44   66.2
+ 11 append_small       324    1.91     12742     2952    11865    39.33     10212   44   66.2
+ 12 append_page       6448    9.40     56688    11640    41172     8.79      9379   47   68.9
+ 13 append_small       446    2.01     13268     2961    11340    29.75      9972   51   67.0
+ 14 append_small       279    1.89     12332     2910    12216    44.20     10477   47   65.4
+ 15 append_small       316    1.89     12505     2914    12006    39.57     10169   47   66.4
+ 16 append_small       129    1.52      9631     2806    13437    74.66      5155   47   67.0
+ 17 append_small      1089    2.34     14430     2967    10104    13.25      9833   47   67.4
+ 18 append_small        81    1.20      7177     2896    13947    88.61     14340   57   68.1
+ 19 append_small       411    1.92     12650     2936    11913    30.78      5421   45   65.2
+ 20 append_small       342    1.96     12584     2924    11856    36.79     11055   51   63.5
+ 21 sub_first         2033    3.13     14662     2936     9858     7.21     10267   41   65.1
+ 22 sub_page          7385    9.70     58317    11721    39420     7.90      9772   55   67.4
+ 23 sub_small          239    1.70     10909     2880    12927    45.64     14971   70   66.7
+ 24 sub_small          546    1.99     12892     2933    11634    23.61     15311   80   66.0
+ 25 sub_small          636    2.12     13228     2953    11400    20.80     14900   61   66.9
+ 26 sub_small         1147    2.33     14215     2969    10419    12.39     11420   45   62.1
+ 27 parent_resume      437    2.16     13267     2956    11385    30.36      5981   48   61.4
+ 28 append_page       6488    9.90     57103    11650    40893     8.80     10607   47   64.8
+ 29 append_small        97    1.33      8050     2927    13995    82.99    132929  512   57.0
+ 30 append_small       157    1.69     10688     2772    12978    68.07      7616   39   50.8
+ 31 append_small       425    2.06     13688     2973    10989    32.21     11883   48   60.5
+ 32 append_small       128    1.56     10119     2929    13545    79.06     77157  328   59.8
+ 33 append_small       274    1.92     12292     2931    12153    44.86     11304   47   62.6
+ 34 append_small       258    1.81     11890     2931    12456    46.09     11930   51   60.5
+ 35 append_small       679    2.19     13776     2945    10788    20.29     11311   48   62.5
+ 36 append_small       529    2.10     13249     2927    11307    25.05     11402   51   62.3
+ 37 append_small      1006    2.37     14163     2956    10413    14.08     10960   48   63.7
+ 38 append_small       320    2.00     11783     2907    12372    36.82     11327   51   62.6
+ 39 cut_move         12837   16.81    100484    20533    70965     7.83    118907  500   59.6
+ 40 append_small       699    2.43     13662     2963    11025    19.54    129262  512   58.2
+ 41 append_small       322    2.00     12131     2786    12018    37.67     82107  366   60.3
+ 42 append_small       434    2.04     13051     2951    11586    30.07    126782  504   59.0
+ 43 append_small       220    1.78     11412     2889    12618    51.87      6928   48   55.2
+ 44 append_small       553    2.11     13640     2958    11052    24.67     12007   48   60.2
+ 45 append_small       702    2.15     13787     2946    10863    19.64     11576   48   61.7
+ 46 append_small        94    1.32      8017     2733    13782    85.29     10973   48   63.6
+ 47 append_small       601    2.16     13622     2962    11061    22.67     10786   48   64.2
+ 48 append_page       6683    9.72     57015    11706    41079     8.53     10360   57   65.5
+ 49 append_small       214    1.67     10571     2851    13053    49.40     10367   48   65.7
+ 50 append_small       480    2.04     13223     2957    11412    27.55     10232   48   66.2
+ 51 append_small       167    1.67     10606     2936    13326    63.51     10414   48   65.6
+ 52 append_small       337    2.01     12903     2931    11628    38.29     10639   48   64.9
+ 53 append_small      1063    2.34     14387     2967    10173    13.53     10359   48   65.7
+ 54 append_small       175    1.67     10621     2893    13188    60.69     10106   48   66.6
+ 55 cut_move          9652   13.36     72882    14733    49617     7.55     10242   51   65.9
+ 56 append_small       265    1.81     11544     2949    12678    43.56     10290   45   66.0
+ 57 append_small       499    2.07     13526     2959    11037    27.11     12070   44   60.1
+ 58 append_small       740    2.54     14130     2962    10443    19.10     10017   57   66.7
+ 59 append_small       107    1.45      8629     2818    13572    80.64      9968   57   67.2
+ 60 topic              323    2.25   (no totals logged inside this request: counted in the next line)
+ 61 user_turn           55    1.23     10188     2746    13167   185.24      9500   41   67.5  (with the 1 before)
+ 62 append_small       557    2.11     13140     2965    11445    23.59     11056   45   63.5
+ 63 append_small       155    1.66     10065     2887    13347    64.93     11381   41   62.3
+ 64 system_changed   14038   21.11    116291    23632    79410     8.28      4711   45   68.5
+ 65 append_small       305    1.92     11982     2959    12447    39.29      5750   13   62.9
+
+label             n    read  read s  large GiB  GiB/s  MiB/tok  experts/req
+warmup            1   12336   17.48       97.5   5.58     8.09        48456
+first             1    5708    7.86       46.7   5.94     8.38        39093
+append_small     49   21742   95.38      582.9   6.11    27.45        11959
+append_page       3   19619   29.01      166.8   5.75     8.71        41048
+sub_first         1    2033    3.13       14.3   4.57     7.21         9858
+sub_page          1    7385    9.70       57.0   5.87     7.90        39420
+sub_small         4    2568    8.14       50.0   6.15    19.95        11595
+parent_resume     1     437    2.16       13.0   6.01    30.36        11385
+cut_move          2   22489   30.17      169.3   5.61     7.71        60291
+system_changed    1   14038   21.11      113.6   5.38     8.28        79410
+totals at the last request: large 1320.9 GiB uploaded, 284.6 GiB copied inside the GPU; small 1248.9 GiB, hit rate 61.89%
+
+== words: batches of the reads (the warm-up left out)
+      tokens    n  median s    min    max  ms/token
+  513-1024      5      0.93   0.88   2.15      1.84
+ 1025-2047      7      2.46   1.37   2.51      1.00
+ 2048-2048     21      2.40   1.28   2.66      0.96
+        <= 4    6      0.22   0.16   0.25
+   and 15 full batches logged 6 lines together: 1.76 s each
+   batches of 33 to 1024 tokens take 7.0 s of the 90.3 s logged
+
+== words: uploads per request (MiB). 'large' is the batches over 32 tokens, 'cache' the copies inside the GPU, 'small' the cache path
+  i label             read  read s     large    cache  experts  MiB/tok     small  gen  hit %
+  0 warmup           12336   29.91     99818    12351    48456     8.09     14511   64   53.9
+  1 words            15029   10.41     49108    12782    82401     3.27     15644   64   65.5
+  2 words            15029   10.58     52321    10086    76713     3.48      8334   64   72.8
+  3 code             15200   19.75    118538    23161    76536     7.80     18993   64   58.1
+  4 code             16268   19.71    117160    23500    78498     7.20     12032   64   60.9
+  5 words            15029   10.56     52285     9605    75396     3.48     15244   64   66.3
+  6 code             15200   19.27    118471    23228    76308     7.79     18205   64   59.8
+
+label             n    read  read s  large GiB  GiB/s  MiB/tok  experts/req
+warmup            1   12336   29.91       97.5   3.26     8.09        48456
+words             3   45087   31.56      150.1   4.76     3.41        78170
+code              3   46668   58.73      345.9   5.89     7.59        77114
+totals at the last request: large 593.5 GiB uploaded, 112.0 GiB copied inside the GPU; small 100.5 GiB, hit rate 62.42%

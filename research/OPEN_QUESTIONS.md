@@ -3,7 +3,64 @@
 Unresolved questions, missing evidence, and what it would take to settle each.
 Ordered by value, not by age. Q11 to Q14 are new from EXP-0004, Q15 to Q17 from
 EXP-0005, Q18 and Q19 from EXP-0006, Q20 from the 2026-11-01 merge check, Q21
-from EXP-0007, Q22 from EXP-0008, Q23 from EXP-0009.
+from EXP-0007, Q22 from EXP-0008, Q23 from EXP-0009, Q24 to Q27 from EXP-0010.
+
+## Q24 - Where does the time of a read batch go?
+
+**New, from EXP-0010.** A batch of source text above 32 tokens uploads 7 to 14
+GiB and takes 1.2 to 2.5 s, and its time follows the bytes (Finding 16). But
+no read has a timeline: whether the uploads overlap the compute here as little
+as in decode (Finding 4), how the bytes split between the 42% of experts that
+are registered and the pageable rest, and how much is staging and faults.
+
+**To settle:** B7's trace on one server request of 300 tokens and one of 2,048
+(the `words` arm's requests are short enough), with the copy log. Then the
+bound for each lever: a larger pinned share, the next layer's upload during
+the current layer's compute, fewer bytes.
+
+**Why it matters:** reading is half of Codey's session and nothing so far was
+aimed at it. This decides which of R27's options is worth code.
+
+## Q25 - What does the lack of RAM cost a Codey session?
+
+**New, from EXP-0010.** With 16.3 GiB available before the launch the server
+ran at a median of 0.5 to 0.6 GiB available, took 2.9 to 4.5 GiB of hard
+faults per session, and its prompt cache grew to 3.8 GiB of saves that mostly
+cannot be used again (Finding 17). The times repeated within 1.6%, so the
+state was steady, but no arm ran with more RAM.
+
+**To settle:** B8 with `--cache-ram 2048` (and 1024), and once with other
+programs closed: the read and generation totals, the hard-fault input, and
+whether the two restores that matter still happen.
+
+**Why it matters:** it is a change to Codey's server arguments, not to code,
+and it decides whether more experts can be pinned (R25).
+
+## Q26 - What is the 8.1 GiB of private bytes after the load?
+
+**New, from EXP-0010.** The server's private bytes are 8,079 to 8,083 MiB
+after the first request, before the prompt cache holds anything. 7,842 MiB of
+experts are registered then, but read-only over a read-only mapping, which
+should not make private copies. Whether this is commit behind the 6.4 GiB of
+dedicated GPU memory, host buffers, or something that takes RAM from the
+experts is not known.
+
+**To settle:** private bytes and working set at each step of a load with
+registration off and on (`GGML_CUDA_REGISTER_HOST`), and with `-c` small.
+
+## Q27 - Does the hit rate at 3072 MiB match the traces?
+
+**New, from EXP-0010.** Generation in the agent session hits 61.89% at a 3,072
+MiB cache. B1's references are short prose prompts at 2,048 MiB and below
+(60.25% with the SLRU and 62.27% with the hybrid default at 2,048 MiB), so a
+larger cache on tool calls and code does no better than a smaller one on
+prose. No trace of this traffic exists, and the cache
+is shared by the batches of 5 to 32 tokens and the 4-token tail of every
+read.
+
+**To settle:** a selection trace of one B8 session, replayed in `moe_sim.py`
+at 2,048, 3,072 and 4,096 MiB under each policy; and the hit rate of the
+tails against the generated tokens.
 
 ## Q23 - Why do the hybrid's 1024-token runs at 2048 MiB spread so much?
 
@@ -298,6 +355,13 @@ fixed headroom.
 **Why it matters:** every timing from R11 on is quoted against this baseline.
 EXP-0005's 52.95 ms pageable (traced, fresh process) is the current one.
 
+**Settled in part by EXP-0010.** A server in Codey's configuration generates
+at 23.31 to 23.39 tok/s (42.8 ms per token) over a 7.5 minute session at a
+3,072 MiB cache and a 61.89% hit rate, repeating within 0.4% across four
+launches. Its first read after a load takes 17.5 to 35.5 s for 12,336 tokens
+depending on what of the file is still in memory, and later reads repeat. The
+B2 disagreement is untouched.
+
 ## Q13 - Can a second stream overlap a copy with a kernel on this card?
 
 **New, from EXP-0004.** The RTX 4060 Ti reports one copy engine and runs under
@@ -477,6 +541,13 @@ the prefill could dominate, and this project has no number for it.
 
 **To settle:** run B4. Cheap. Upstream #30594 is the fix, so this is about sizing
 the problem, not solving it.
+
+**Settled by EXP-0010 for Codey's configuration** (Finding 16): a read of
+source text runs at 770 to 825 tok/s in 2,048-token batches (7.2 to 8.8 MiB
+uploaded per token), an append of 81 to 1,148 tokens costs 1.2 to 2.4 s and
+7.0 to 14.0 GiB, and reading is 46.5 to 46.8% of an agent session. B4's
+`llama-bench` sweep is still untabulated; B8 replaces it for Codey. What is
+open is where a batch's time goes (Q24).
 
 ## Settled questions
 

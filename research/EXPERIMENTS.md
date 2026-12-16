@@ -22,11 +22,12 @@ with the missing test named).
 
 | EXP-0009 | 2026-12-15 | R22: ClassLRU in the groups with slots for one token's experts or more, the sampled SLRU below, as the default | **Adopt** (the hybrid default; `LLAMA_MOE_CACHE_POLICY=slru` or `classlru` forces one) | B1 32 of 32 traces exact group by group; ties at 256-586 MiB, wins 4/4 traces at 645-2048 (+0.2 to +5.0 points, 0.3 to 8.4% fewer bytes); 610 MiB -0.84 on `prompt_c` (hypothesis fails there); B2 2048 MiB +5.7% (both blocks); 1024 tokens at 1024 MiB -5.0%; B3 22/22 | [EXP-0009.md](experiments/EXP-0009.md) |
 
-Next: **EXP-0010**, not chosen until the next `go`. ROADMAP priority 1: R23
-(map the switch near one token's experts; first an exact offline SLRU), R12b
-(the probed prefetch unpinned, at 15000 MiB and on the story prompt, then the
-default) and R20 (read the never-read pageable experts off the decode thread).
-Not started; awaiting authorization.
+| EXP-0010 | 2026-12-15 to 16 | R24: what a Codey turn costs on the server Codey runs (B8): a read costs per ubatch, reading is 30 to 60% of an agent session, and which requests read an old prompt again | **Adopt** (measurement; no code change). H4 fails for one of two cut moves | reading 46.5 to 46.8% of a 65-request session (4 launches, reads within 1.6%); an append of 81 to 1,148 tokens costs 1.2 to 2.4 s and uploads 7.0 to 14.0 GiB, read s = 0.04 + 0.160 x GiB (r2 0.91); 2,458 GiB on the link per session; hit rate 61.89% at 3072 MiB; a 20-word prompt reads 1.8x as fast as code (0.43x the bytes); prompt cache +3.8 GiB, available RAM median 0.5 to 0.6 GiB | [EXP-0010.md](experiments/EXP-0010.md) |
+
+Next: **EXP-0011**, not chosen until the next `go`. ROADMAP's Codey track,
+ordered by EXP-0010: R25 (what needs no new code, each an arm of B8), R26
+(what is read again), R27 (the bytes of a read batch). The older priority 1
+(R23, R12b, R20) stands behind it.
 
 ## Dependency graph
 

@@ -747,6 +747,76 @@ Read-back is 0.1 ms in every arm. Full tables in
 One traced rep each, 17.5 to 18.2 GiB free. Cold 128-token figures are in
 EXP-0004.md.
 
+## B8 - Agent session replay on a server
+
+```sh
+python moe-bench/agent_session.py --out C:/nsys/exp0010/session.jsonl
+python moe-bench/agent_replay.py --requests C:/nsys/exp0010/session.jsonl --out run.jsonl \
+    --server "$SERVER" --log server.txt -- -m "$MODEL" --n-cpu-moe 44 --moe-cache-mib 3072 \
+    -ngl 99 -fa on -c 49152 -ctk q4_0 -ctv q4_0 -np 1 --cache-reuse 256 --jinja --reasoning off \
+    -ub 2048 --port 18436 --host 127.0.0.1
+```
+
+The only benchmark here in Codey's shape: one `llama-server` process, Codey's
+arguments, 66 requests of one synthetic agent session (a fixed prompt of
+5,658 tokens before the first user message, small tool results, file pages,
+two moves of the history cut, a sub-agent, a topic request, a changed system
+text). `research/results/experiments/EXP-0010/run.sh` is the harness: it
+sources `moe-bench/env.sh`, sets `GGML_CUDA_REGISTER_HOST=1` as Codey's
+environment does, and refuses to start beside another llama process.
+
+- **Reports**, from the server's own `timings`: tokens read and reused, read
+  and generation time per request and per label, the share of reading in the
+  session, a line fit of read time against tokens for reads of one ubatch, and
+  every request that read an old prompt again. Also the server's working set
+  and private bytes per request.
+- **Exact across runs:** the tokens each request reads and reuses (the
+  assistant messages are scripted, so the prompts do not depend on what the
+  model generated). **Not exact:** every time, and the generated token counts
+  if the build changes the output.
+- The session is the same bytes on any tree (text of commit `d854d98ba`); its
+  sha256 is in `session_info.txt`. A new session needs a new reference.
+- `max_tokens` is capped at 512 per request; Codey's live runs generated 131
+  per request on average. The read share depends on that cap and on the mix,
+  so compare it between builds, not with Codey's sweeps.
+- A reply that fails to parse comes without `timings`; the replay then takes
+  the figures from the server's log and lists the request in
+  `timings_from_log`.
+
+- `-lv 4` does not change the times (EXP-0010: -1.4% read, -0.3% generate), so
+  a diagnostic arm can stand in for a timing arm. With it and
+  `LLAMA_MOE_CACHE_LOG=1000` the cache logs its totals inside nearly every
+  request, and `EXP-0010/batches.py` turns them into uploads per request.
+- A read is judged on source text. A prompt of few distinct words uploads
+  less than half the bytes and reads 1.8 times as fast (EXP-0010, `words`).
+
+### Reference, `b1494-dd13a9889` (`b138db4e0` plus a test-only commit), 2026-12-16
+
+Codey's deploy binary, 16,268 MiB of RAM available before the first launch,
+a median of 0.5 to 0.6 GiB during a session, the GPU otherwise idle. 65
+requests, the warm-up left out. Exact rows first.
+
+| | rep1 | rep2 |
+|---|---:|---:|
+| tokens read (exact) | 96,397 | 96,397 |
+| tokens reused (exact) | 1,127,531 | 1,127,531 |
+| tokens generated | 5,565 | 5,565 |
+| read s | 212.1 | 212.6 |
+| generate s | 238.7 | 238.3 |
+| read tok/s | 454.5 | 453.5 |
+| generate tok/s | 23.31 | 23.35 |
+| reading, of the session | 46.7% | 46.8% |
+| appends of one batch, 54 requests, read s | 106.0 | 106.5 |
+| file pages, 4 requests, read s | 39.2 | 38.3 |
+| cut moves, 2 requests, read s | 30.9 | 32.4 |
+| changed system text, read s | 20.0 | 20.9 |
+
+Exact counters from the `-lv 4` arms (`lv4b`, warm-up left out): 1,223 GiB
+uploaded by the batches above 32 tokens and 1,235 GiB by the cache path, hit
+rate 61.89%; 12.0 GiB per append of one batch (7.0 at 81 tokens, 14.0 at
+1,148); 139 checkpoints of 62.813 MiB made, 36 thinned, none erased for the
+limit; the host prompt cache at 3,795.8 MiB after the session.
+
 ## Raw results
 
 `research/results/baseline/` and `research/results/experiments/`. JSON or CSV,

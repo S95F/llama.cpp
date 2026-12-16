@@ -20,7 +20,8 @@ from EXP-0005, Finding 12, Finding 11's online figures and three
 measurement-discipline entries from EXP-0006, two more entries and a
 router check from the 2026-11-01 merge check
 (`research/results/baseline/rebase-2ca33f0d7/`), and Finding 13 and two
-entries from EXP-0007.
+entries from EXP-0007. Findings 16 and 17 and two entries come from EXP-0010,
+the first measurement on a server in Codey's configuration.
 RESULTS.md measured on two bases: `78a8ae1` (sections 1-11) and `d854d98b`
 (section 12). Where they differ, the `d854d98b` figure is the one to use. The
 base has since moved to `a91eab67d` (merge `2ca33f0d7`), and the router check
@@ -745,6 +746,70 @@ slot maps pageable against pinned, mirror order; B2 ABBA/BAAB).
   be taken. Before predicting a gain from removing a gap on the GPU timeline,
   check the host's lead: the API call's time against the GPU event that needs it.
 
+## Finding 16: a read costs the bytes of its batches, and a small append uploads most of the experts
+
+**Level 1** for the counters and the times (EXP-0010: Codey's deploy binary and
+arguments, a 65-request agent session, four launches with equal token counts
+and read totals within 1.6%). **Level 4** for the share of a batch's time that
+is the upload.
+
+- A batch above 32 tokens bypasses the cache and uploads every expert it uses
+  that the cache does not hold (Finding 5). On source text and tool results
+  that is **7.0 GiB for 81 tokens, about 12 GiB for 300, 14.0 GiB for 1,148 and
+  14.4 GiB for a full 2,048**, of 18.32 GiB of experts, with another 2.8 to 2.9
+  GiB copied out of the 3,068 MiB cache inside the GPU. So 81 tokens already
+  use 58% of all experts and 1,100 use 92%.
+- The time follows the bytes: over 54 appends **read s = 0.04 + 0.160 x
+  uploaded GiB (r2 0.907)**, against r2 0.749 for tokens. A batch of 65 to 128
+  tokens takes 1.35 s, of 257 to 512 tokens 1.94 s, of 2,048 tokens 2.54 s.
+- The same batch sizes on a text of 20 distinct words upload 6.3 GiB instead of
+  14.4 and take 1.31 s instead of 2.45: 0.14 s per GiB. By that slope about 2.0
+  s of a 2.45 s code batch is the upload (level 4, two points).
+- **In an agent session reading is 46.5 to 46.8% of the time** at 86 generated
+  tokens per request, and half of the reading is appends of one batch: 1.96 s
+  and 12.0 GiB each. Reads put 1,223 GiB on the link in 210 s and generation
+  1,235 GiB in 239 s (227 MiB per generated token; hit rate 61.89% at 3,072
+  MiB).
+- What follows: nothing that changes the cache's size or policy changes a
+  read, since the cache holds 16% of the experts and a batch needs 58 to 92%.
+  A read gets cheaper only with fewer bytes per batch (fewer batches per read,
+  experts kept between batches, or the CPU for an expert that few tokens of
+  the batch use), a faster byte (a larger pinned share: 42% is registered by
+  default), or bytes moved while the GPU computes.
+- Not measured: where inside a batch the time goes (no timeline of a read),
+  and how the bytes split between pinned and pageable memory.
+
+## Finding 17: what a server reuses for this model, and what it keeps in RAM
+
+**Level 1** (EXP-0010, the `-lv 4` arm; the rules themselves are level 2, code).
+
+- `--cache-reuse` and context shift are off (IMROPE). **An append reuses the
+  whole previous prompt but 4 tokens**: the server restores the checkpoint it
+  made 4 tokens before the previous end, in every one of 57 appends.
+- Anything that changes the prompt earlier restarts from the newest checkpoint
+  at or before the change, and reads everything after it again: a move of
+  Codey's history cut (12,837 and 9,652 tokens, 13 to 19 s), a changed end of
+  the system text (14,038 tokens, 20 to 21 s), the start of a sub-agent.
+- **A checkpoint is 62.813 MiB** (the recurrent state). The limit of 32 was
+  never reached: the server thins checkpoints closer than
+  `--checkpoint-min-step` (8,192 tokens) to a later one, and that removed the
+  one at the start of the first user message at the first file page. The
+  oldest stays, here 2,048 tokens before the end of the fixed prompt, so a cut
+  move or a sub-agent's start reads about 2,000 tokens of the fixed prompt
+  again (about 2.4 s).
+- **Switching conversations on the one slot works**: the parent came back
+  from the host prompt cache after a sub-agent and after a topic request in 36
+  to 46 ms with 4 tokens lost.
+- **That cache keeps what cannot be used again.** It saves the slot's state
+  (0.6 to 1.06 GiB for 16,000 to 32,000 tokens, checkpoints included) whenever
+  the next prompt keeps under half of the old one, so every cut move and
+  system change leaves a save behind. One session left 6 prompts and 3,796
+  MiB, toward a default limit of 8,192 MiB (`--cache-ram`), and the server's
+  private bytes grew from 8.08 to 11.99 GiB.
+- On this machine that RAM is the experts' own: with 16.3 GiB available before
+  the launch, a session ran at a median of 0.5 to 0.6 GiB available and took
+  2.9 to 4.5 GiB of hard faults. Their cost in time was not separated (Q25).
+
 ## Architectural facts
 
 Level 2 unless marked. Detail in ARCHITECTURE.md.
@@ -900,6 +965,16 @@ Level 1, all learned the hard way. FAILED_APPROACHES.md has the detail.
 - **The B2 reference and a traced CLI run disagree at 2048 MiB**: the traced CLI
   is 10 to 36% slower per token (they agree at 586). Unexplained; do not mix the
   two without reconciling them.
+- **Time a read on the kind of text the user reads.** Level 1, EXP-0010. A
+  prompt of 15,000 words drawn from a list of 20 reads at 1,421 to 1,444 tok/s
+  and source code at 770 to 825 in the same launch, because it uploads 0.43
+  times the bytes. Codey's speed check uses such a list, so its read rate says
+  nothing about a change in reads of code, and a build looked 1.8 times faster
+  than an earlier sweep on source text when it was not.
+- **Judge anything for Codey on B8, on a server.** Level 1, EXP-0010. Every
+  earlier number here is a fresh process, single-token decode, a 2048 MiB
+  cache and a short prose prompt. Codey's server has a 3072 MiB cache, reads
+  in 2,048-token batches and spends half of a session reading.
 - **Compare policies paired per trace, and require the sign to agree on all four
   traces.** Level 1, from EXP-0001. The spread of one policy **between** traces
   is 4.2 to 7.3 points, which is larger than several of the differences being
