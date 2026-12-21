@@ -1,0 +1,30 @@
+== trace2 2026-12-16T19:05:36Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.67 W, 896 MiB args: 
+   trace2 done 2026-12-16T19:15:14Z exit 0 gpu idle: 1 %, 25.01 W, 870 MiB
+== ref_a 2026-12-16T19:15:33Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.22 W, 871 MiB args: 
+   ref_a done 2026-12-16T19:23:53Z exit 0 gpu idle: 1 %, 24.75 W, 871 MiB
+== own_a 2026-12-16T19:23:54Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.76 W, 871 MiB profile: C:/nsys/exp0011/trace_b8.csv sha256 ea7e7daddd790140 args: 
+   own_a done 2026-12-16T19:32:11Z exit 0 gpu idle: 1 %, 24.77 W, 855 MiB
+== other_a 2026-12-16T19:32:12Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.71 W, 854 MiB profile: C:/nsys/exp0012/trace_s2.csv sha256 aa79021023094228 args: 
+   other_a done 2026-12-16T19:40:22Z exit 0 gpu idle: 1 %, 25.02 W, 872 MiB
+== prose_a 2026-12-16T19:40:22Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.99 W, 872 MiB profile: C:/nsys/exp0005/profile_bcd.csv sha256 31beea5edcc0a769 args: 
+   prose_a done 2026-12-16T19:48:27Z exit 0 gpu idle: 0 %, 26.15 W, 865 MiB
+== ref_b 2026-12-16T19:48:27Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.04 W, 865 MiB args: 
+   ref_b done 2026-12-16T19:56:13Z exit 0 gpu idle: 1 %, 30.82 W, 871 MiB
+== prose_b 2026-12-16T19:56:14Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 26.30 W, 871 MiB profile: C:/nsys/exp0005/profile_bcd.csv sha256 31beea5edcc0a769 args: 
+   prose_b done 2026-12-16T20:03:50Z exit 0 gpu idle: 0 %, 26.08 W, 848 MiB
+== other_b 2026-12-16T20:03:51Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.00 W, 848 MiB profile: C:/nsys/exp0012/trace_s2.csv sha256 aa79021023094228 args: 
+   other_b done 2026-12-16T20:11:23Z exit 0 gpu idle: 0 %, 27.43 W, 841 MiB
+== own_b 2026-12-16T20:11:24Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.50 W, 841 MiB profile: C:/nsys/exp0011/trace_b8.csv sha256 ea7e7daddd790140 args: 
+   own_b done 2026-12-16T20:19:01Z exit 0 gpu idle: 0 %, 25.28 W, 728 MiB
+== ref_c 2026-12-16T20:19:01Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.17 W, 728 MiB args: 
+   ref_c done 2026-12-16T20:27:00Z exit 0 gpu idle: 0 %, 31.16 W, 717 MiB
+== ref_d 2026-12-16T20:30:27Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.74 W, 717 MiB args: 
+   ref_d done 2026-12-16T20:38:34Z exit 0 gpu idle: 0 %, 30.07 W, 709 MiB
+== other_c 2026-12-16T20:38:35Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.91 W, 709 MiB profile: C:/nsys/exp0012/trace_s2.csv sha256 aa79021023094228 args: 
+   other_c done 2026-12-16T20:46:19Z exit 0 gpu idle: 0 %, 24.52 W, 843 MiB
+== prose_c 2026-12-16T20:46:19Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.53 W, 843 MiB profile: C:/nsys/exp0005/profile_bcd.csv sha256 31beea5edcc0a769 args: 
+   prose_c done 2026-12-16T20:54:07Z exit 0 gpu idle: 0 %, 25.44 W, 649 MiB
+== own_c 2026-12-16T20:54:08Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.32 W, 649 MiB profile: C:/nsys/exp0011/trace_b8.csv sha256 ea7e7daddd790140 args: 
+   own_c done 2026-12-16T21:01:57Z exit 0 gpu idle: 1 %, 24.67 W, 790 MiB
+== ref_e 2026-12-16T21:01:57Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.64 W, 790 MiB args: 
+   ref_e done 2026-12-16T21:11:53Z exit 0 gpu idle: 12 %, 34.68 W, 1157 MiB

@@ -1,6 +1,7 @@
 """Write a synthetic coding-agent session as request bodies for agent_replay.py, one JSON object per line.
 
     python moe-bench/agent_session.py --out C:/nsys/exp0010/session.jsonl
+    python moe-bench/agent_session.py --session 2 --seed 2 --out session2.jsonl    (another task on other files)
 
 The shape follows Codey's live runs on llama-server (research/BENCHMARKS.md B8): a fixed prompt of system text and tools,
 one conversation that grows by a tool call and its result per request, results that are mostly small with a few file
@@ -21,7 +22,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CORPUS_COMMIT = "d854d98ba"
-CODE_FILES = ["src/llama-context.cpp", "src/llama-kv-cache.cpp", "common/sampling.cpp", "src/llama-model-loader.cpp"]
+# the parts of a session that belong to its task. Session 1 is B8. Session 2 keeps the fixed prompt and the shape,
+# for a profile or a setting that must hold on a task B8 did not see
+SESSIONS = {
+    1: {"files": ["src/llama-context.cpp", "src/llama-kv-cache.cpp", "common/sampling.cpp", "src/llama-model-loader.cpp"],
+        "symbol": "llama_memory_seq_rm", "used": "llama_decode", "dir": "src", "build": "cmake --build build --target llama",
+        "task": "The build of llama-server fails after the last merge. Find the cause, fix it, and make sure the "
+                "tests of the memory module still pass. Tell me what you changed and why.",
+        "sub": "List every caller of llama_memory_seq_rm and say which of them check its result.",
+        "sub_result": "The helper found 14 callers in 6 files. Nine check the result and five do not:\n",
+        "turns": [("The build failed because a call kept the old signature. I updated it and the tests of the memory module pass.",
+                   "Good. Now check whether any other file still calls the old signature."),
+                  ("No other file calls the old signature.",
+                   "Then add a short comment above the call that says why its result is checked.")]},
+    2: {"files": ["tools/server/server-context.cpp", "common/chat.cpp", "src/llama-vocab.cpp", "src/llama-grammar.cpp"],
+        "symbol": "common_chat_parse", "used": "common_tokenize", "dir": "tools/server", "build": "cmake --build build --target llama-server",
+        "task": "A request with a JSON schema sometimes gets an empty reply from llama-server. Find where the grammar is "
+                "set up for a slot, fix the cause, and add a test for it. Tell me what you changed and why.",
+        "sub": "List every place that builds a grammar from a JSON schema and say which of them handle an empty schema.",
+        "sub_result": "The helper found 9 places in 4 files. Six handle an empty schema and three do not:\n",
+        "turns": [("The reply was empty because the grammar was reset after the first token. I moved the reset and added a test, which passes.",
+                   "Good. Now check whether the same reset happens when a request has tools."),
+                  ("It does not: the tools path builds its grammar once for each request.",
+                   "Then write down in the README of the server when a grammar is built again.")]},
+}
 PROSE_FILES = ["docs/build.md", "docs/development/HOWTO-add-model.md"]
 WARMUP_FILE = "common/arg.cpp"
 
@@ -120,8 +144,9 @@ def est_tokens(msg):
 
 
 class Conversation:
-    def __init__(self, name, task, code, rng):
+    def __init__(self, name, task, code, rng, session):
         self.name = name
+        self.s = session
         self.msgs = [{"role": "user", "content": task}]
         self.cut = 0
         self.code = code
@@ -138,19 +163,19 @@ class Conversation:
 
     def small(self):
         tool = self.rng.choices(["search", "run_command", "edit_file", "references", "outline", "list_files"], [4, 3, 3, 2, 1, 1])[0]
-        path = self.rng.choice(CODE_FILES)
+        path = self.rng.choice(self.s["files"])
         if tool == "edit_file":
             old = self.code.take(self.rng.randint(200, 900))
             self.call(tool, {"path": path, "old_string": old, "new_string": self.code.take(self.rng.randint(200, 900))})
             self.result(f"Edited {path}: 1 replacement.")
             return
-        args = {"search": {"query": "llama_memory_seq_rm"}, "run_command": {"command": "cmake --build build --target llama"},
-                "references": {"symbol": "llama_decode"}, "outline": {"path": path}, "list_files": {"path": "src"}}[tool]
+        args = {"search": {"query": self.s["symbol"]}, "run_command": {"command": self.s["build"]},
+                "references": {"symbol": self.s["used"]}, "outline": {"path": path}, "list_files": {"path": self.s["dir"]}}[tool]
         self.call(tool, args)
         self.result(self.code.take(int(min(3800, max(60, self.rng.lognormvariate(math.log(900), 0.9))))))
 
     def page(self):
-        path = self.rng.choice(CODE_FILES)
+        path = self.rng.choice(self.s["files"])
         self.call("read_file", {"path": path, "start_line": self.rng.randint(1, 4000), "max_lines": 600})
         self.result(f"{path}\n" + self.code.take(PAGE_CHARS))
 
@@ -172,9 +197,10 @@ class Conversation:
         return [first] + msgs[self.cut:], moved
 
 
-def build(seed):
+def build(seed, session):
     rng = random.Random(seed)
-    code = "\n".join(git_show(p) for p in CODE_FILES)
+    s = SESSIONS[session]
+    code = "\n".join(git_show(p) for p in s["files"])
     prose = "\n".join(git_show(p) for p in PROSE_FILES)
     tools = tools_json()
     system = system_text(prose, 132)
@@ -195,21 +221,19 @@ def build(seed):
     out.append({"_label": "warmup", "_conv": "warmup", "_endpoint": "/completion", "prompt": git_show(WARMUP_FILE)[:WARMUP_CHARS],
                 "n_predict": 64, "cache_prompt": False, "stream": True})
 
-    parent = Conversation("parent", "The build of llama-server fails after the last merge. Find the cause, fix it, and make sure the "
-                          "tests of the memory module still pass. Tell me what you changed and why.", Text(code), rng)
+    parent = Conversation("parent", s["task"], Text(code), rng, s)
     emit(parent, "first")
     rounds(parent, 10, "small", "append_small")
     rounds(parent, 1, "page", "append_page")
     rounds(parent, 8, "small", "append_small")
 
     # a sub-agent takes the slot in the middle of the parent's turn
-    parent.call("spawn_agents", {"task": "List every caller of llama_memory_seq_rm and say which of them check its result."})
-    sub = Conversation("sub", "List every caller of llama_memory_seq_rm and say which of them check its result. Answer with a short list.",
-                       Text(code, len(code) // 2), rng)
+    parent.call("spawn_agents", {"task": s["sub"]})
+    sub = Conversation("sub", s["sub"] + " Answer with a short list.", Text(code, len(code) // 2), rng, s)
     emit(sub, "sub_first")
     rounds(sub, 1, "page", "sub_page")
     rounds(sub, 4, "small", "sub_small")
-    parent.result("The helper found 14 callers in 6 files. Nine check the result and five do not:\n" + parent.code.take(1200))
+    parent.result(s["sub_result"] + parent.code.take(1200))
     emit(parent, "parent_resume")
 
     # enough pages for the history cut to move twice
@@ -222,14 +246,14 @@ def build(seed):
                 "messages": [{"role": "system", "content": "You label chats. Reply with one topic of at most three words and nothing else."},
                              {"role": "user", "content": parent.msgs[0]["content"] + "\n\n" + prose[20000:20900]}]})
 
-    parent.msgs.append({"role": "assistant", "content": "The build failed because a call kept the old signature. I updated it and the tests of the memory module pass."})
-    parent.msgs.append({"role": "user", "content": "Good. Now check whether any other file still calls the old signature."})
+    parent.msgs.append({"role": "assistant", "content": s["turns"][0][0]})
+    parent.msgs.append({"role": "user", "content": s["turns"][0][1]})
     emit(parent, "user_turn")
     rounds(parent, 2, "small", "append_small")
 
     # the tool history at the end of the system text has new counts after a turn that made edits
-    parent.msgs.append({"role": "assistant", "content": "No other file calls the old signature."})
-    parent.msgs.append({"role": "user", "content": "Then add a short comment above the call that says why its result is checked."})
+    parent.msgs.append({"role": "assistant", "content": s["turns"][1][0]})
+    parent.msgs.append({"role": "user", "content": s["turns"][1][1]})
     system = system_text(prose, 139)
     emit(parent, "system_changed")
     rounds(parent, 1, "small", "append_small")
@@ -240,9 +264,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--session", type=int, default=1, choices=sorted(SESSIONS))
     args = ap.parse_args()
 
-    reqs = build(args.seed)
+    reqs = build(args.seed, args.session)
     data = "".join(json.dumps(r) + "\n" for r in reqs).encode("utf-8")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_bytes(data)

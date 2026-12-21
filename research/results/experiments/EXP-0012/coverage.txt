@@ -1,0 +1,16 @@
+a profile pins 4335 of 10240 experts (42.3%); the default pins 41.8% of the bytes in address order
+own      1864320 selections on 10168 experts; the 4335 most selected take 81.9%
+other    2488000 selections on 10212 experts; the 4335 most selected take 79.4%
+prose     244824 selections on  8525 experts; the 4335 most selected take 89.1%
+
+coverage: the share of a session's selections on experts that the profile pins
+profile                on own   on other  pins shared with own  predicted gain on B8
+own                     81.9%      76.8%                100.0%                  6.1%
+other                   79.3%      79.4%                 85.4%                  5.7%
+prose                   52.9%      53.0%                 52.1%                  1.7%
+online64                58.9%      61.8%                 59.4%                  2.6%
+own, first half         80.3%      76.5%                 88.9%                  5.9%
+default (level 4)       41.8%      41.8%                                        0.0%
+
+the first half of B8 as the profile of its second half: 77.1%; the second half's own profile: 82.9%
+predicted gain = 6.1% x (coverage on own - 41.8) / (81.9 - 41.8): generation per token against the default pinning

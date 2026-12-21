@@ -1,0 +1,164 @@
+B: the mean of ref_a, ref_b, ref_c
+
+== session totals (65 requests, the warm-up left out). B is the mean of the ref arms
+arm         read tok    reused  read s    vs B  gen tok   gen s  ms/tok    vs B  read+gen    vs B errors
+ref_a          96397   1127531   218.6   +4.5%     5565   242.4   43.56   +2.6%     461.0   +3.5%      0
+own_a          96397   1127531   217.3   +3.8%     5565   225.8   40.58   -4.4%     443.1   -0.5%      0
+other_a        96397   1127531   222.4   +6.3%     5565   233.0   41.86   -1.4%     455.4   +2.2%      0
+prose_a        96397   1127531   201.7   -3.6%     5565   236.2   42.44   -0.0%     437.9   -1.7%      0
+ref_b          96397   1127531   202.7   -3.1%     5565   230.8   41.47   -2.3%     433.5   -2.7%      0
+prose_b        96397   1127531   195.8   -6.5%     5565   227.7   40.91   -3.6%     423.4   -5.0%      0
+other_b        96397   1127531   200.3   -4.3%     5565   218.9   39.34   -7.4%     419.2   -5.9%      0
+own_b          96397   1127531   203.7   -2.7%     5565   220.2   39.57   -6.8%     423.9   -4.9%      0
+ref_c          96397   1127531   206.5   -1.3%     5565   235.6   42.34   -0.3%     442.1   -0.8%      0
+the ref arms differ by 7.6% (read) and 4.9% (generation)
+
+== read time by kind of request, s (and against B)
+arm              appends of one batch pages, cut moves, system c              first request sub-agent start, topic, us
+ref_a         24747 tok  110.2  +4.3%    63531 tok   92.6  +4.3%     5708 tok    7.9  +2.1%     2411 tok    7.9 +11.7%
+own_a         24747 tok  106.6  +0.9%    63531 tok   96.7  +8.8%     5708 tok    7.8  +1.3%     2411 tok    6.2 -12.2%
+other_a       24747 tok  111.7  +5.8%    63531 tok   96.7  +8.8%     5708 tok    7.8  +0.7%     2411 tok    6.2 -12.3%
+prose_a       24747 tok  101.7  -3.7%    63531 tok   85.5  -3.8%     5708 tok    8.5 +10.5%     2411 tok    5.9 -16.5%
+ref_b         24747 tok  101.8  -3.7%    63531 tok   87.0  -2.1%     5708 tok    7.5  -2.7%     2411 tok    6.4  -9.1%
+prose_b       24747 tok   98.8  -6.4%    63531 tok   83.8  -5.7%     5708 tok    7.4  -3.8%     2411 tok    5.7 -19.2%
+other_b       24747 tok   99.9  -5.5%    63531 tok   86.6  -2.5%     5708 tok    7.6  -1.1%     2411 tok    6.2 -12.4%
+own_b         24747 tok  101.5  -3.9%    63531 tok   88.4  -0.5%     5708 tok    7.6  -2.1%     2411 tok    6.2 -12.2%
+ref_c         24747 tok  104.9  -0.7%    63531 tok   86.9  -2.2%     5708 tok    7.8  +0.6%     2411 tok    6.9  -2.5%
+
+== the long reads one by one: tokens read and seconds
+request                        ref_a         own_a       other_a       prose_a         ref_b       prose_b       other_b         own_b         ref_c
+ 12 append_page          6448   9.59   6448  10.74   6448  10.59   6448   9.38   6448   9.06   6448   9.02   6448   9.20   6448   9.25   6448   9.37
+ 22 sub_page             7385   9.61   7385   9.72   7385   9.77   7385   9.61   7385   9.39   7385   9.30   7385   9.44   7385   9.55   7385   9.57
+ 28 append_page          6488   9.93   6488   9.76   6488   9.99   6488   9.61   6488   9.30   6488   9.34   6488   9.49   6488   9.59   6488   9.52
+ 39 cut_move            12837  17.01  12837  16.98  12837  17.32  12837  16.53  12837  16.10  12837  16.01  12837  16.37  12837  16.41  12837  16.61
+ 48 append_page          6683  10.78   6683  11.32   6683  13.36   6683   9.30   6683   9.48   6683   9.30   6683   9.52   6683   9.75   6683   9.55
+ 55 cut_move             9652  13.60   9652  12.49   9652  12.66   9652  11.73   9652  12.17   9652  11.81   9652  12.28   9652  12.58   9652  12.68
+ 64 system_changed      14038  22.11  14038  25.66  14038  23.00  14038  19.34  14038  21.51  14038  19.02  14038  20.32  14038  21.28  14038  19.63
+
+== requests whose tokens read or reused differ from the first ref arm
+ref_a      0 of 66 differ; generated counts differ in 0
+own_a      0 of 66 differ; generated counts differ in 0
+other_a    0 of 66 differ; generated counts differ in 0
+prose_a    0 of 66 differ; generated counts differ in 0
+ref_b      0 of 66 differ; generated counts differ in 0
+prose_b    0 of 66 differ; generated counts differ in 0
+other_b    0 of 66 differ; generated counts differ in 0
+own_b      0 of 66 differ; generated counts differ in 0
+ref_c      0 of 66 differ; generated counts differ in 0
+
+== the cache's counters over the session, the pinned experts, the server's own state
+arm         hit %  cache GiB  large GiB  copied  pinned MiB  compute MiB    ub  checkpoints made/restored/thinned/invalid/over, full re-reads, prompt cache saves/restores, at the end
+ref_a       61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+own_a       61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+other_a     61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+prose_a     61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+ref_b       61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+prose_b     61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+other_b     61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+own_b       61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+ref_c       61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+
+uploads of batches above 32 tokens, GiB       one     long    first    other
+ref_a                                       645.9    506.6     46.7     24.3
+own_a                                       645.9    506.6     46.7     24.3
+other_a                                     645.9    506.6     46.7     24.3
+prose_a                                     645.9    506.6     46.7     24.3
+ref_b                                       645.9    506.6     46.7     24.3
+prose_b                                     645.9    506.6     46.7     24.3
+other_b                                     645.9    506.6     46.7     24.3
+own_b                                       645.9    506.6     46.7     24.3
+ref_c                                       645.9    506.6     46.7     24.3
+
+== memory (MiB unless marked). The 1 s log is cut to the session; faults and pagefile writes are integrated over it
+arm        avail before  median    min  hard-fault GiB  page reads  pagefile out GiB  private first    last  ws max  GPU peak  load s   stop
+ref_a             23096    1004     65           11.41      284233              0.71           8081   11990   22010      7320     5.0  clean
+own_a             22721    1056      2           13.78      389035              3.15           8105   12018   22385      7316     7.5  clean
+other_a           22716     494      4           10.87      334315              0.20           8109   12017   22377      7350     5.3  clean
+prose_a           21687    1042      1            6.53      209973              0.32           8109   12018   20407      7346     5.4  clean
+ref_b             21905     322    103            3.31       92395              0.08           8082   11991   22767      7345     4.7  clean
+prose_b           21450     489     19            1.55       40018              0.03           8107   12016   22413      7293     5.2  clean
+other_b           22350     435    154            2.51       51631              0.04           8109   12017   22952      7273     5.0  clean
+own_b             21951     475     13            3.46      108239              0.05           8110   12018   22509      7273     5.0  clean
+ref_c             21812     551     69            7.59      121330              0.09           8083   11991   22125      7142     5.7  clean
+
+== the warm-up request and the other GPU users
+ref_a      warm-up read 12336 tokens in  21.48 s, generated 64 in   3.58 s (55.9 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 99 samples, codey-gui mean 0.0% max 0.3%, above 0.5% in 0% of 99 samples
+own_a      warm-up read 12336 tokens in  34.93 s, generated 64 in   2.78 s (43.4 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 99 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 99 samples
+other_a    warm-up read 12336 tokens in  17.82 s, generated 64 in   2.64 s (41.2 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 97 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 97 samples
+prose_a    warm-up read 12336 tokens in  29.07 s, generated 64 in   3.31 s (51.7 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 96 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 96 samples
+ref_b      warm-up read 12336 tokens in  16.92 s, generated 64 in   2.62 s (41.0 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 92 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 92 samples
+prose_b    warm-up read 12336 tokens in  16.77 s, generated 64 in   2.65 s (41.4 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 91 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 91 samples
+other_b    warm-up read 12336 tokens in  16.69 s, generated 64 in   2.50 s (39.1 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 90 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 90 samples
+own_b      warm-up read 12336 tokens in  16.89 s, generated 64 in   2.53 s (39.5 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 91 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 91 samples
+ref_c      warm-up read 12336 tokens in  19.62 s, generated 64 in   2.75 s (43.0 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 95 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 95 samples
+
+== GPU memory by process, MiB, 5 s samples while the server was up (counters of committed memory, not of what is in the card)
+arm        samples  server dedicated min  median    max  server shared min    max  others dedicated min  median    max
+ref_a           82                  6369    6441   6441               8180   8243                  2385    2403   2431
+own_a           82                   155    6458   6458                 78   8343                  2380    2386   2423
+other_a         80                  6372    6458   6458               8281   8344                  2381    2411   2461
+prose_a         79                  6374    6458   6458               8281   8281                  2397    2413   2456
+ref_b           76                  6419    6441   6441               8180   8180                  2381    2401   2456
+prose_b         75                  6378    6458   6458               8281   8281                  2328    2328   2422
+other_b         74                  6386    6458   6458               8281   8281                  2328    2328   2384
+own_b           75                  6386    6458   6458               8281   8281                  2123    2328   2384
+ref_c           78                  6355    6441   6441               8180   8180                  2122    2122   2123
+
+== the same against B on the requests that ran with codey-gui off the GPU in the arm and in a base arm
+arm        requests  read s       B    vs B long reads    vs B one batch    vs B  gen tok  ms/tok       B    vs B
+ref_a            65   218.6   204.6   +6.9%       92.6   +6.5%     110.2   +6.6%     5565   43.56   41.91   +4.0%
+own_a            65   217.3   209.3   +3.8%       96.7   +8.8%     106.6   +0.9%     5565   40.58   42.46   -4.4%
+other_a          65   222.4   209.3   +6.3%       96.7   +8.8%     111.7   +5.8%     5565   41.86   42.46   -1.4%
+prose_a          65   201.7   209.3   -3.6%       85.5   -3.8%     101.7   -3.7%     5565   42.44   42.46   -0.0%
+ref_b            65   202.7   212.6   -4.6%       87.0   -3.1%     101.8   -5.4%     5565   41.47   42.95   -3.4%
+prose_b          65   195.8   209.3   -6.5%       83.8   -5.7%      98.8   -6.4%     5565   40.91   42.46   -3.6%
+other_b          65   200.3   209.3   -4.3%       86.6   -2.5%      99.9   -5.5%     5565   39.34   42.46   -7.4%
+own_b            65   203.7   209.3   -2.7%       88.4   -0.5%     101.5   -3.9%     5565   39.57   42.46   -6.8%
+ref_c            65   206.5   210.7   -2.0%       86.9   -3.2%     104.9   -1.0%     5565   42.34   42.52   -0.4%
+
+== hypotheses
+
+== EXP-0012: each launch on its matched undisturbed requests, against the references
+arm        requests    read  ms/token
+ref_a            65   +6.9%     +4.0%
+own_a            65   +3.8%     -4.4%
+other_a          65   +6.3%     -1.4%
+prose_a          65   -3.6%     -0.0%
+ref_b            65   -4.6%     -3.4%
+prose_b          65   -6.5%     -3.6%
+other_b          65   -4.3%     -7.4%
+own_b            65   -2.7%     -6.8%
+ref_c            65   -2.0%     -0.4%
+ref        3 launches: read +0.1%, generation +0.0% per token (+4.0%, -3.4%, -0.4%)
+own        2 launches: read +0.6%, generation -5.6% per token (-4.4%, -6.8%)
+other      2 launches: read +1.0%, generation -4.4% per token (-1.4%, -7.4%)
+prose      2 launches: read -5.0%, generation -1.8% per token (-0.0%, -3.6%)
+
+== EXP-0012: hypotheses
+H1 (own): HOLDS - generation -4.4%, -6.8% (needs -3% or better in each of two launches)
+H2 (other): HOLDS - generation -4.4% on the mean (needs -3% or better, every launch below B), read +1.0% (needs +2% or less)
+H3 (prose): HOLDS - gain 1.8% against 5.6% for own (needs less than half)
+H4 (coverage): HOLDS - other: coverage 79.3%, predicted 5.2%, measured 4.4%; prose: coverage 52.9%, predicted 1.5%, measured 1.8% (each needs to be within 1.5 points; own covers 81.9% and gains 5.6%, the default covers 41.8%)
+
+== not planned: each launch beside the references around it, and its paging (launches under 33 matched requests left out)
+arm         start  ms/token  refs then  vs them  read s  vs them  hard-fault GiB
+ref_a       12:16     43.56                       218.6                    11.41
+own_a       12:24     40.58      43.01    -5.7%   217.3    +1.3%           13.78
+other_a     12:32     41.86      42.51    -1.5%   222.4    +5.6%           10.87
+prose_a     12:41     42.44      41.97    +1.1%   201.7    -2.4%            6.53
+ref_b       12:48     41.47                       202.7                     3.31
+prose_b     12:56     40.91      41.69    -1.9%   195.8    -3.9%            1.55
+other_b     13:04     39.34      41.91    -6.1%   200.3    -2.1%            2.51
+own_b       13:11     39.57      42.12    -6.0%   203.7    -0.9%            3.46
+ref_c       13:19     42.34                       206.5                     7.59
+
+ms/token rises by 0.210 per GiB of hard faults inside the settings (9 launches); at 6.8 GiB: ref 42.32, own 39.69, other 40.62, prose 42.25
+launches at or under 6 GiB of hard faults: ref 1 of 3, own 1 of 2, other 1 of 2, prose 1 of 2
+
+== not planned: the gain in generation per token by each reading, %
+reading                                                 own  other  prose  other/own  prose/own
+against the mean of the references (the rule)           5.6    4.4    1.8       0.78       0.33
+against the references before and after, by time        5.8    3.8    0.4       0.65       0.06
+at one hard-fault volume (the slope above)              6.2    4.0    0.2       0.65       0.03
+launches at or under 6 GiB of hard faults only          4.6    5.2    1.4       1.13       0.30
+the coverage rule                                                               0.93       0.28
