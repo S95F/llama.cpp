@@ -1,0 +1,40 @@
+== ref1 2026-12-16T15:54:21Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 8 %, 26.12 W, 1628 MiB args: 
+   ref1 done 2026-12-16T16:03:26Z exit 0 gpu idle: 7 %, 38.77 W, 1225 MiB
+== pf2 2026-12-16T16:03:27Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 8 %, 26.30 W, 1225 MiB args: 
+   pf2 done 2026-12-16T16:12:38Z exit 0 gpu idle: 8 %, 56.35 W, 1144 MiB
+== online64 2026-12-16T16:12:38Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 8 %, 32.77 W, 1144 MiB args: 
+   online64 done 2026-12-16T16:21:28Z exit 0 gpu idle: 2 %, 25.07 W, 1179 MiB
+== ram2048 2026-12-16T16:21:29Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 2 %, 25.03 W, 1179 MiB args: --cache-ram 2048
+   ram2048 done 2026-12-16T16:29:30Z exit 0 gpu idle: 2 %, 31.25 W, 1094 MiB
+== pin10240 2026-12-16T16:29:30Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 26.19 W, 1094 MiB args: --cache-ram 2048
+   pin10240 done 2026-12-16T16:37:48Z exit 0 gpu idle: 1 %, 30.72 W, 1117 MiB
+== ub4096 2026-12-16T16:37:48Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 26.30 W, 1117 MiB args: -b 4096 -ub 4096
+   ub4096 done 2026-12-16T16:45:53Z exit 0 gpu idle: 1 %, 29.42 W, 755 MiB
+== ref2 2026-12-16T16:46:44Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 2 %, 24.63 W, 787 MiB args: 
+   ref2 done 2026-12-16T16:55:02Z exit 0 gpu idle: 0 %, 31.22 W, 792 MiB
+== online64b 2026-12-16T16:55:02Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 26.36 W, 792 MiB args: 
+   online64b done 2026-12-16T17:02:58Z exit 0 gpu idle: 0 %, 25.54 W, 798 MiB
+== pf2b 2026-12-16T17:02:59Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.49 W, 798 MiB args: 
+   pf2b done 2026-12-16T17:10:57Z exit 0 gpu idle: 0 %, 31.68 W, 798 MiB
+== ref3 2026-12-16T17:11:13Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.63 W, 834 MiB args: 
+   ref3 done 2026-12-16T17:19:15Z exit 0 gpu idle: 0 %, 31.26 W, 818 MiB
+== combo 2026-12-16T17:19:16Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.94 W, 818 MiB args: -b 4096 -ub 4096
+   combo done 2026-12-16T17:27:05Z exit 0 gpu idle: 0 %, 25.91 W, 757 MiB
+== ref4 2026-12-16T17:27:06Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.93 W, 757 MiB args: 
+   ref4 done 2026-12-16T17:35:17Z exit 0 gpu idle: 0 %, 28.96 W, 758 MiB
+== combo_ram 2026-12-16T17:35:18Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.84 W, 758 MiB args: -b 4096 -ub 4096 --cache-ram 2048
+   combo_ram done 2026-12-16T17:49:01Z exit 0 gpu idle: 0 %, 25.20 W, 740 MiB
+== ub4096c 2026-12-16T17:50:50Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.43 W, 809 MiB args: -b 4096 -ub 4096 --moe-cache-mib 2560
+   ub4096c done 2026-12-16T17:59:04Z exit 0 gpu idle: 1 %, 29.77 W, 844 MiB
+== combo_c 2026-12-16T17:59:05Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 25.24 W, 844 MiB args: -b 4096 -ub 4096 --moe-cache-mib 2560 --cache-ram 2048
+   combo_c done 2026-12-16T18:06:50Z exit 0 gpu idle: 1 %, 25.23 W, 844 MiB
+== combo_pair 2026-12-16T18:07:45Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 25.09 W, 845 MiB args: --cache-ram 2048
+   combo_pair done 2026-12-16T18:16:01Z exit 0 gpu idle: 1 %, 26.08 W, 848 MiB
+== ref5 2026-12-16T18:16:02Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 25.02 W, 848 MiB args: 
+   ref5 done 2026-12-16T18:24:11Z exit 0 gpu idle: 1 %, 30.30 W, 846 MiB
+== trace 2026-12-16T18:25:05Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 24.90 W, 846 MiB args: 
+   trace done 2026-12-16T18:33:20Z exit 0 gpu idle: 1 %, 32.56 W, 876 MiB
+== profile 2026-12-16T18:33:20Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 1 %, 27.44 W, 876 MiB args: 
+   profile done 2026-12-16T18:42:52Z exit 0 gpu idle: 8 %, 26.50 W, 890 MiB
+== profile_b 2026-12-16T18:43:54Z server 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 25.25 W, 890 MiB args: 
+   profile_b done 2026-12-16T18:51:49Z exit 0 gpu idle: 0 %, 24.86 W, 846 MiB

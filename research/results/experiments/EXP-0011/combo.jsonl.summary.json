@@ -1,0 +1,224 @@
+{
+ "by_label": {
+  "warmup": {
+   "n": 1,
+   "read_tokens": 12336,
+   "reused_tokens": 0,
+   "read_s": 27.947,
+   "gen_tokens": 64,
+   "gen_s": 4.082,
+   "other_s": 0.036
+  },
+  "first": {
+   "n": 1,
+   "read_tokens": 5708,
+   "reused_tokens": 0,
+   "read_s": 6.681,
+   "gen_tokens": 59,
+   "gen_s": 2.424,
+   "other_s": 0.078
+  },
+  "append_small": {
+   "n": 49,
+   "read_tokens": 21742,
+   "reused_tokens": 958820,
+   "read_s": 95.122,
+   "gen_tokens": 4342,
+   "gen_s": 181.917,
+   "other_s": 1.973
+  },
+  "append_page": {
+   "n": 3,
+   "read_tokens": 19619,
+   "reused_tokens": 53526,
+   "read_s": 19.573,
+   "gen_tokens": 152,
+   "gen_s": 5.802,
+   "other_s": 0.136
+  },
+  "sub_first": {
+   "n": 1,
+   "read_tokens": 4081,
+   "reused_tokens": 1612,
+   "read_s": 3.896,
+   "gen_tokens": 41,
+   "gen_s": 1.51,
+   "other_s": 0.079
+  },
+  "sub_page": {
+   "n": 1,
+   "read_tokens": 7385,
+   "reused_tokens": 5689,
+   "read_s": 6.518,
+   "gen_tokens": 68,
+   "gen_s": 2.626,
+   "other_s": 0.031
+  },
+  "sub_small": {
+   "n": 4,
+   "read_tokens": 2568,
+   "reused_tokens": 54701,
+   "read_s": 8.284,
+   "gen_tokens": 266,
+   "gen_s": 10.248,
+   "other_s": 0.136
+  },
+  "parent_resume": {
+   "n": 1,
+   "read_tokens": 437,
+   "reused_tokens": 21256,
+   "read_s": 2.05,
+   "gen_tokens": 48,
+   "gen_s": 1.978,
+   "other_s": 0.136
+  },
+  "cut_move": {
+   "n": 2,
+   "read_tokens": 28583,
+   "reused_tokens": 3224,
+   "read_s": 25.587,
+   "gen_tokens": 559,
+   "gen_s": 24.402,
+   "other_s": 0.235
+  },
+  "topic": {
+   "n": 1,
+   "read_tokens": 323,
+   "reused_tokens": 0,
+   "read_s": 2.407,
+   "gen_tokens": 6,
+   "gen_s": 0.239,
+   "other_s": 0.125
+  },
+  "user_turn": {
+   "n": 1,
+   "read_tokens": 55,
+   "reused_tokens": 16901,
+   "read_s": 1.152,
+   "gen_tokens": 41,
+   "gen_s": 1.58,
+   "other_s": 0.136
+  },
+  "system_changed": {
+   "n": 1,
+   "read_tokens": 16086,
+   "reused_tokens": 1612,
+   "read_s": 16.888,
+   "gen_tokens": 45,
+   "gen_s": 1.776,
+   "other_s": 0.094
+  }
+ },
+ "session": {
+  "n": 65,
+  "read_tokens": 106587,
+  "reused_tokens": 1117341,
+  "read_s": 188.159,
+  "gen_tokens": 5627,
+  "gen_s": 234.502,
+  "other_s": 3.16,
+  "read_share": 0.442,
+  "read_tok_s": 566.5,
+  "gen_tok_s": 24.0
+ },
+ "one_ubatch_fit": {
+  "n": 55,
+  "intercept_ms": 1502.7,
+  "ms_per_token": 0.9659,
+  "r2": 0.811
+ },
+ "reread": [
+  {
+   "i": 39,
+   "label": "cut_move",
+   "prev_prompt_tokens": 32010,
+   "reused": 1612,
+   "read": 14885,
+   "read_s": 12.99
+  },
+  {
+   "i": 55,
+   "label": "cut_move",
+   "prev_prompt_tokens": 29181,
+   "reused": 1612,
+   "read": 13698,
+   "read_s": 12.6
+  },
+  {
+   "i": 64,
+   "label": "system_changed",
+   "prev_prompt_tokens": 17660,
+   "reused": 1612,
+   "read": 16086,
+   "read_s": 16.89
+  }
+ ],
+ "info": {
+  "requests": "C:/nsys/exp0011/session.jsonl",
+  "url": "http://127.0.0.1:18436",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 1,
+  "server": "C:/code/llama.cpp-moe-bin/llama-server.exe",
+  "server_args": [
+   "-m",
+   "C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+   "--n-cpu-moe",
+   "44",
+   "--moe-cache-mib",
+   "3072",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "-c",
+   "49152",
+   "-ctk",
+   "q4_0",
+   "-ctv",
+   "q4_0",
+   "-np",
+   "1",
+   "--cache-reuse",
+   "256",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ub",
+   "2048",
+   "--port",
+   "18436",
+   "--host",
+   "127.0.0.1",
+   "-lv",
+   "4",
+   "-b",
+   "4096",
+   "-ub",
+   "4096"
+  ],
+  "start": {
+   "avail_mib": 23028,
+   "gpu_used_mib": 818,
+   "gpu_util": 0
+  },
+  "load_s": 5.4,
+  "build_info": "b1494-dd13a9889",
+  "n_ctx": 49152,
+  "loaded": {
+   "avail_mib": 17669,
+   "ws_mib": 5264,
+   "private_mib": 8519,
+   "gpu_used_mib": 7634,
+   "gpu_util": 23
+  },
+  "end": {
+   "avail_mib": 266,
+   "ws_mib": 12247,
+   "private_mib": 12817,
+   "gpu_used_mib": 7726,
+   "gpu_util": 85
+  },
+  "server_stop": "clean"
+ }
+}

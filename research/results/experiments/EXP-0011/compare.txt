@@ -1,0 +1,245 @@
+B: the mean of ref3, ref4, ref5
+
+== session totals (65 requests, the warm-up left out). B is the mean of the ref arms
+arm         read tok    reused  read s    vs B  gen tok   gen s  ms/tok    vs B  read+gen    vs B errors
+ref1           96397   1127531   229.3   +8.2%     5565   264.7   47.57  +10.0%     494.0   +9.2%      0
+pf2            96397   1127531   249.6  +17.8%     5565   265.1   47.64  +10.2%     514.8  +13.7%      0
+online64       96397   1127531   218.9   +3.3%     5565   243.1   43.68   +1.0%     462.0   +2.1%      0
+ram2048        96397   1127531   205.4   -3.1%     5565   235.2   42.26   -2.3%     440.6   -2.7%      0
+pin10240       96397   1127531   215.8   +1.8%     5565   246.6   44.31   +2.5%     462.3   +2.1%      0
+ub4096        106587   1117341   198.6   -6.3%     5627   240.6   42.76   -1.1%     439.3   -2.9%      0
+ref2           96397   1127531   216.6   +2.2%     5565   246.9   44.36   +2.6%     463.5   +2.4%      0
+online64b      96397   1127531   204.8   -3.4%     5565   231.0   41.50   -4.0%     435.8   -3.7%      0
+pf2b           96397   1127531   206.8   -2.5%     5565   236.9   42.57   -1.5%     443.7   -2.0%      0
+ref3           96397   1127531   209.7   -1.1%     5565   237.6   42.70   -1.2%     447.3   -1.2%      0
+combo         106587   1117341   188.2  -11.2%     5627   234.5   41.67   -3.6%     422.7   -6.6%      0
+ref4           96397   1127531   212.6   +0.3%     5565   242.7   43.61   +0.9%     455.3   +0.6%      0
+combo_ram     106587   1117341   431.7 +103.6%     5627   348.9   62.00  +43.4%     780.5  +72.5%      0
+ub4096c       106587   1117341   189.9  -10.4%     5627   258.7   45.98   +6.3%     448.6   -0.9%      0
+combo_c       106587   1117341   182.3  -14.0%     5627   250.1   44.45   +2.8%     432.4   -4.5%      0
+combo_pair     96397   1127531   210.4   -0.8%     5565   237.4   42.66   -1.3%     447.8   -1.1%      0
+ref5           96397   1127531   213.6   +0.8%     5565   241.6   43.41   +0.4%     455.2   +0.6%      0
+trace          96397   1127531   216.8   +2.3%     5565   244.2   43.88   +1.5%     461.1   +1.9%      0
+profile        96397   1127531   267.4  +26.1%     5565   265.6   47.73  +10.4%     533.0  +17.8%      0
+profile_b      96397   1127531   211.5   -0.2%     5565   226.0   40.61   -6.1%     437.5   -3.3%      0
+the ref arms differ by 1.9% (read) and 2.1% (generation)
+
+== read time by kind of request, s (and against B)
+arm              appends of one batch pages, cut moves, system c              first request sub-agent start, topic, us
+ref1          24747 tok  117.2  +9.7%    63531 tok   95.7  +6.7%     5708 tok    8.4  +0.1%     2411 tok    7.9 +14.1%
+pf2           24747 tok  121.1 +13.3%    63531 tok  111.1 +23.7%     5708 tok    8.4  +0.3%     2411 tok    9.0 +29.7%
+online64      24747 tok  112.8  +5.5%    63531 tok   90.3  +0.7%     5708 tok    8.9  +5.7%     2411 tok    6.9  -0.1%
+ram2048       24747 tok  104.0  -2.7%    63531 tok   86.9  -3.1%     5708 tok    8.1  -4.0%     2411 tok    6.4  -8.3%
+pin10240      24747 tok  112.4  +5.2%    63531 tok   89.2  -0.6%     5708 tok    7.6  -9.2%     2411 tok    6.5  -6.9%
+ub4096        24747 tok  107.6  +0.6%    71673 tok   76.7 -14.5%     5708 tok    6.6 -21.5%     4459 tok    7.7 +11.2%
+ref2          24747 tok  109.8  +2.7%    63531 tok   91.6  +2.1%     5708 tok    8.2  -2.6%     2411 tok    7.0  +1.3%
+online64b     24747 tok  103.3  -3.4%    63531 tok   87.0  -3.1%     5708 tok    8.0  -4.1%     2411 tok    6.5  -6.0%
+pf2b          24747 tok  104.8  -2.0%    63531 tok   87.8  -2.2%     5708 tok    7.8  -7.1%     2411 tok    6.4  -7.9%
+ref3          24747 tok  105.4  -1.4%    63531 tok   88.7  -1.2%     5708 tok    8.5  +1.5%     2411 tok    7.1  +1.6%
+combo         24747 tok  105.5  -1.3%    71673 tok   68.6 -23.6%     5708 tok    6.7 -20.4%     4459 tok    7.5  +7.3%
+ref4          24747 tok  107.9  +0.9%    63531 tok   89.9  +0.2%     5708 tok    7.9  -5.8%     2411 tok    6.9  -1.0%
+combo_ram     24747 tok  145.5 +36.1%    71673 tok  248.5 +176.9%     5708 tok    6.8 -19.2%     4459 tok   30.9 +344.6%
+ub4096c       24747 tok  108.6  +1.6%    71673 tok   67.2 -25.1%     5708 tok    6.4 -23.7%     4459 tok    7.7 +11.2%
+combo_c       24747 tok  105.5  -1.3%    71673 tok   63.6 -29.2%     5708 tok    6.4 -23.5%     4459 tok    6.8  -1.9%
+combo_pair    24747 tok  106.3  -0.5%    63531 tok   89.6  -0.2%     5708 tok    8.3  -1.5%     2411 tok    6.2 -11.0%
+ref5          24747 tok  107.4  +0.5%    63531 tok   90.6  +1.0%     5708 tok    8.8  +4.3%     2411 tok    6.9  -0.6%
+trace         24747 tok  108.1  +1.2%    63531 tok   92.9  +3.6%     5708 tok    8.4  +0.7%     2411 tok    7.3  +5.6%
+profile       24747 tok  128.2 +19.9%    63531 tok  123.3 +37.3%     5708 tok    7.9  -5.9%     2411 tok    8.0 +15.4%
+profile_b     24747 tok  105.2  -1.6%    63531 tok   92.0  +2.5%     5708 tok    8.0  -4.8%     2411 tok    6.4  -7.6%
+
+== the long reads one by one: tokens read and seconds
+request                         ref1           pf2      online64       ram2048      pin10240        ub4096          ref2     online64b          pf2b          ref3         combo          ref4     combo_ram       ub4096c       combo_c    combo_pair          ref5         trace       profile     profile_b
+ 12 append_page          6448  10.64   6448   9.88   6448   9.85   6448   9.47   6448   8.99   6448   6.28   6448  10.81   6448   9.36   6448   9.37   6448   9.40   6448   6.33   6448   9.52   6448  32.46   6448   6.04   6448   6.08   6448  10.70   6448  10.21   6448   9.80   6448  11.06   6448   9.86
+ 22 sub_page             7385  10.19   7385  10.09   7385  12.22   7385   9.45   7385   9.41   7385   6.66   7385   9.96   7385   9.61   7385   9.52   7385   9.65   7385   6.52   7385   9.70   7385  45.62   7385   6.30   7385   6.17   7385   9.69   7385   9.65   7385  10.49   7385  14.60   7385   9.99
+ 28 append_page          6488  10.54   6488  10.13   6488   9.72   6488   9.37   6488   9.29   6488   6.72   6488  11.54   6488   9.59   6488   9.62   6488   9.85   6488   6.64   6488   9.84   6488  82.72   6488   6.20   6488   6.28   6488   9.73   6488  10.49   6488   9.84   6488  11.72   6488   9.90
+ 39 cut_move            12837  18.54  12837  21.20  12837  16.34  12837  16.46  12837  16.37  14885  12.72  12837  16.93  12837  16.68  12837  16.78  12837  16.65  14885  12.99  12837  17.81  14885  52.03  14885  12.70  14885  12.21  12837  16.74  12837  16.83  12837  17.53  12837  19.66  12837  17.22
+ 48 append_page          6683  10.71   6683  10.13   6683   9.70   6683   9.78   6683  10.25   6683   6.83   6683   9.69   6683   9.70   6683   9.57   6683   9.94   6683   6.60   6683  10.16   6683   6.93   6683   6.23   6683   6.27   6683  10.48   6683   9.80   6683   9.97   6683  14.21   6683   9.92
+ 55 cut_move             9652  13.46   9652  14.08   9652  12.06   9652  12.77   9652  15.90  13698  13.73   9652  12.57   9652  12.13   9652  12.23   9652  12.62  13698  12.60   9652  12.41  13698  12.75  13698  12.87  13698  11.78   9652  12.68   9652  12.41   9652  12.90   9652  16.07   9652  12.66
+ 64 system_changed      14038  21.63  14038  35.55  14038  20.44  14038  19.64  14038  19.04  16086  23.79  14038  20.11  14038  19.91  14038  20.69  14038  20.59  16086  16.89  14038  20.49  16086  15.96  16086  16.88  16086  14.80  14038  19.57  14038  21.22  14038  22.42  14038  35.94  14038  22.40
+
+== requests whose tokens read or reused differ from the first ref arm
+ref1       0 of 66 differ; generated counts differ in 0
+pf2        0 of 66 differ; generated counts differ in 0
+online64   0 of 66 differ; generated counts differ in 0
+ram2048    0 of 66 differ; generated counts differ in 0
+pin10240   0 of 66 differ; generated counts differ in 0
+ub4096     4 of 66 differ; generated counts differ in 25
+             request 21 sub_first: read 2033 -> 4081, reused 3660 -> 1612
+             request 39 cut_move: read 12837 -> 14885, reused 3660 -> 1612
+             request 55 cut_move: read 9652 -> 13698, reused 5658 -> 1612
+             request 64 system_changed: read 14038 -> 16086, reused 3660 -> 1612
+ref2       0 of 66 differ; generated counts differ in 0
+online64b  0 of 66 differ; generated counts differ in 0
+pf2b       0 of 66 differ; generated counts differ in 0
+ref3       0 of 66 differ; generated counts differ in 0
+combo      4 of 66 differ; generated counts differ in 25
+             request 21 sub_first: read 2033 -> 4081, reused 3660 -> 1612
+             request 39 cut_move: read 12837 -> 14885, reused 3660 -> 1612
+             request 55 cut_move: read 9652 -> 13698, reused 5658 -> 1612
+             request 64 system_changed: read 14038 -> 16086, reused 3660 -> 1612
+ref4       0 of 66 differ; generated counts differ in 0
+combo_ram  4 of 66 differ; generated counts differ in 25
+             request 21 sub_first: read 2033 -> 4081, reused 3660 -> 1612
+             request 39 cut_move: read 12837 -> 14885, reused 3660 -> 1612
+             request 55 cut_move: read 9652 -> 13698, reused 5658 -> 1612
+             request 64 system_changed: read 14038 -> 16086, reused 3660 -> 1612
+ub4096c    4 of 66 differ; generated counts differ in 25
+             request 21 sub_first: read 2033 -> 4081, reused 3660 -> 1612
+             request 39 cut_move: read 12837 -> 14885, reused 3660 -> 1612
+             request 55 cut_move: read 9652 -> 13698, reused 5658 -> 1612
+             request 64 system_changed: read 14038 -> 16086, reused 3660 -> 1612
+combo_c    4 of 66 differ; generated counts differ in 25
+             request 21 sub_first: read 2033 -> 4081, reused 3660 -> 1612
+             request 39 cut_move: read 12837 -> 14885, reused 3660 -> 1612
+             request 55 cut_move: read 9652 -> 13698, reused 5658 -> 1612
+             request 64 system_changed: read 14038 -> 16086, reused 3660 -> 1612
+combo_pair 0 of 66 differ; generated counts differ in 0
+ref5       0 of 66 differ; generated counts differ in 0
+trace      0 of 66 differ; generated counts differ in 0
+profile    0 of 66 differ; generated counts differ in 0
+profile_b  0 of 66 differ; generated counts differ in 0
+
+== the cache's counters over the session, the pinned experts, the server's own state
+arm         hit %  cache GiB  large GiB  copied  pinned MiB  compute MiB    ub  checkpoints made/restored/thinned/invalid/over, full re-reads, prompt cache saves/restores, at the end
+ref1        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+pf2         61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+online64    61.98     1236.7     1223.5   272.6        7942          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+             online pinning registered after 0 finished requests, in 837 ms
+ram2048     61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 3 prompts 1894 MiB
+pin10240    61.98     1236.7     1223.5   272.6       10162          768  2048  139/63/36/49/0, 1, 8/2, 3 prompts 1894 MiB
+ub4096      61.84     1254.9     1008.3   227.2        7842         1280  4096  139/63/37/49/0, 1, 8/2, 6 prompts 3733 MiB
+ref2        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+online64b   61.98     1236.7     1223.5   272.6        7942          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+             online pinning registered after 0 finished requests, in 636 ms
+pf2b        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+ref3        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+combo       61.84     1254.9     1008.3   227.2        7942         1280  4096  139/63/37/49/0, 1, 8/2, 6 prompts 3733 MiB
+             online pinning registered after 0 finished requests, in 628 ms
+ref4        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+combo_ram   61.84     1254.9     1008.3   227.2        7942         1280  4096  139/63/37/49/0, 1, 8/2, 3 prompts 1831 MiB
+             online pinning registered after 0 finished requests, in 563 ms
+ub4096c     57.56     1395.2     1046.0   189.6        7842         1280  4096  139/63/37/49/0, 1, 8/2, 6 prompts 3733 MiB
+combo_c     57.56     1395.2     1046.0   189.6        7942         1280  4096  139/63/37/49/0, 1, 8/2, 3 prompts 1831 MiB
+             online pinning registered after 0 finished requests, in 596 ms
+combo_pair  61.98     1236.7     1223.5   272.6        7942          768  2048  139/63/36/49/0, 1, 8/2, 3 prompts 1894 MiB
+             online pinning registered after 0 finished requests, in 643 ms
+ref5        61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+trace       61.98     1236.7     1223.5   272.6        7842          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+profile     61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+profile_b   61.98     1236.7     1223.5   272.6        7943          768  2048  139/63/36/49/0, 1, 8/2, 6 prompts 3796 MiB
+
+uploads of batches above 32 tokens, GiB       one     long    first    other
+ref1                                        645.9    506.6     46.7     24.3
+pf2                                         645.9    506.6     46.7     24.3
+online64                                    645.9    506.6     46.7     24.3
+ram2048                                     645.9    506.6     46.7     24.3
+pin10240                                    645.9    506.6     46.7     24.3
+ub4096                                      646.1    304.3     33.5     24.5
+ref2                                        645.9    506.6     46.7     24.3
+online64b                                   645.9    506.6     46.7     24.3
+pf2b                                        645.9    506.6     46.7     24.3
+ref3                                        645.9    506.6     46.7     24.3
+combo                                       646.1    304.3     33.5     24.5
+ref4                                        645.9    506.6     46.7     24.3
+combo_ram                                   646.1    304.3     33.5     24.5
+ub4096c                                     671.5    314.4     34.7     25.4
+combo_c                                     671.5    314.4     34.7     25.4
+combo_pair                                  645.9    506.6     46.7     24.3
+ref5                                        645.9    506.6     46.7     24.3
+trace                                       645.9    506.6     46.7     24.3
+profile                                     645.9    506.6     46.7     24.3
+profile_b                                   645.9    506.6     46.7     24.3
+
+== memory (MiB unless marked). The 1 s log is cut to the session; faults and pagefile writes are integrated over it
+arm        avail before  median    min  hard-fault GiB  page reads  pagefile out GiB  private first    last  ws max  GPU peak  load s   stop
+ref1              18108     399     72            9.48      207506              0.87           8077   11989   19608      7794     9.9  clean
+pf2               21748     739     15           29.96      605097              1.79           8083   11991   22385      7715     5.7  clean
+online64          21363    1032     27           17.17      358865              0.75           8101   12013   21539      7675     4.9  clean
+ram2048           22221     562     49            4.57      142939              0.09           8079   10147   22205      7621     5.6  clean
+pin10240          22542     699     21           15.19      475229              0.06           8082   10148   21864      7601     5.2  clean
+ub4096            22612     469     51            5.22      150932              0.64           8881   12792   21573      7768     7.3  clean
+ref2              22969     952     35            8.91      205036              0.17           8081   11990   22056      7356     5.2  clean
+online64b         22112     588     52            2.49       63917              0.02           8105   12014   22166      7264     4.9  clean
+pf2b              21872     446    116            2.79       68804              0.04           8082   11991   22290      7244     5.7  clean
+ref3              22688     524    211            2.42       65905              0.04           8082   11991   22237      7249     5.2  clean
+combo             23028     580    144            2.05       58711              0.02           8904   12817   22200      7726     5.4  clean
+ref4              22540     301     51            5.72      189570              0.23           8081   11990   22215      7237     5.6  clean
+combo_ram         22178     902     11           13.87      352452              0.99           8905   10978   22148      7739     5.0  clean
+ub4096c           21410     428     19            3.86      100509              0.30           8365   12279   15685      7497     8.6  clean
+combo_c           22654     534    217            2.18       75852              0.02           8388   10460   22499      7383     4.4  clean
+combo_pair        22330     690      0            7.24      172399              0.15           8101   10169   21701      7299     4.1  clean
+ref5              22573     490     14            5.78      131539              0.05           8082   11990   22114      7300     5.0  clean
+trace             22863     492    127            6.89      208873              0.30           8081   11990   22171      7363     5.0  clean
+profile           21647     773      4           17.93      417425              1.75           8110   12019   21749      7401     5.7  clean
+profile_b         22892     326     17            4.56      112096              0.08           8110   12018   22520      7303     5.5  clean
+
+== the warm-up request and the other GPU users
+ref1       warm-up read 12336 tokens in  29.05 s, generated 64 in   3.39 s (53.0 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 108 samples, codey-gui mean 7.6% max 9.8%, above 0.5% in 99% of 108 samples
+pf2        warm-up read 12336 tokens in  19.38 s, generated 64 in   2.93 s (45.8 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 109 samples, codey-gui mean 7.2% max 9.2%, above 0.5% in 99% of 109 samples
+online64   warm-up read 12336 tokens in  48.90 s, generated 64 in   4.89 s (76.4 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 105 samples, codey-gui mean 1.7% max 8.0%, above 0.5% in 43% of 105 samples
+ram2048    warm-up read 12336 tokens in  23.51 s, generated 64 in   3.12 s (48.7 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 95 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 95 samples
+pin10240   warm-up read 12336 tokens in  19.01 s, generated 64 in   3.03 s (47.3 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 99 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 99 samples
+ub4096     warm-up read 12336 tokens in  26.28 s, generated 64 in   3.28 s (51.3 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 96 samples, codey-gui mean 0.2% max 3.1%, above 0.5% in 9% of 96 samples
+ref2       warm-up read 12336 tokens in  18.52 s, generated 64 in   2.76 s (43.1 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 99 samples, codey-gui mean 1.3% max 5.1%, above 0.5% in 42% of 99 samples
+online64b  warm-up read 12336 tokens in  22.73 s, generated 64 in   3.76 s (58.7 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 94 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 94 samples
+pf2b       warm-up read 12336 tokens in  17.66 s, generated 64 in   2.74 s (42.8 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 95 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 95 samples
+ref3       warm-up read 12336 tokens in  17.85 s, generated 64 in   2.97 s (46.4 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 96 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 96 samples
+combo      warm-up read 12336 tokens in  27.95 s, generated 64 in   4.08 s (63.8 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 93 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 93 samples
+ref4       warm-up read 12336 tokens in  18.67 s, generated 64 in   3.10 s (48.5 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 97 samples, codey-gui mean 0.5% max 5.6%, above 0.5% in 19% of 97 samples
+combo_ram  warm-up read 12336 tokens in  24.70 s, generated 64 in   4.00 s (62.5 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 164 samples, codey-gui mean 2.1% max 5.9%, above 0.5% in 73% of 164 samples
+ub4096c    warm-up read 12336 tokens in  24.69 s, generated 64 in   3.60 s (56.2 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 98 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 98 samples
+combo_c    warm-up read 12336 tokens in  15.63 s, generated 64 in   4.17 s (65.2 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 92 samples, codey-gui mean 0.0% max 0.2%, above 0.5% in 0% of 92 samples
+combo_pair warm-up read 12336 tokens in  30.61 s, generated 64 in   4.78 s (74.7 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 98 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 98 samples
+ref5       warm-up read 12336 tokens in  17.65 s, generated 64 in   3.11 s (48.7 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 97 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 97 samples
+trace      warm-up read 12336 tokens in  17.66 s, generated 64 in   2.95 s (46.0 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 98 samples, codey-gui mean 0.0% max 0.1%, above 0.5% in 0% of 98 samples
+profile    warm-up read 12336 tokens in  18.46 s, generated 64 in   2.71 s (42.4 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 113 samples, codey-gui mean 4.8% max 6.8%, above 0.5% in 91% of 113 samples
+profile_b  warm-up read 12336 tokens in  19.40 s, generated 64 in   2.72 s (42.6 ms/token); alpaca mean 0.0% max 0.0%, above 0.5% in 0% of 94 samples, codey-gui mean 0.2% max 0.8%, above 0.5% in 3% of 94 samples
+
+== GPU memory by process, MiB, 5 s samples while the server was up (counters of committed memory, not of what is in the card)
+arm        samples  server dedicated min  median    max  server shared min    max  others dedicated min  median    max
+ub4096c         81                  5049    6532   6534               4208   8592                  2245    2379   2604
+combo_c         76                  6438    6548   6550                594   8599                  2376    2379   2420
+combo_pair      81                  6403    6457   6457                338   8280                  2377    2382   2464
+ref5            80                  6369    6441   6441               8180   8180                  2380    2381   2411
+trace           81                  6369    6441   6441               8180   8180                  2327    2385   2465
+profile         94                  6372    6458   6458               1691   8281                  2319    2319   2566
+profile_b       78                  6372    6458   6458               5623   8281                  2319    2319   2426
+
+== the same against B on the requests that ran with codey-gui off the GPU in the arm and in a base arm
+arm        requests  read s       B    vs B long reads    vs B one batch    vs B  gen tok  ms/tok       B    vs B
+ref1              0
+pf2               0
+online64         36   118.5   123.3   -3.9%       58.5   -2.4%      56.7   -4.7%     3623   41.68   43.86   -5.0%
+ram2048          65   205.4   211.3   -2.8%       86.9   -2.7%     104.0   -2.4%     5565   42.26   43.05   -1.8%
+pin10240         65   215.8   211.3   +2.1%       89.2   -0.2%     112.4   +5.4%     5565   44.31   43.05   +2.9%
+ub4096           58   163.5   179.3   -8.8%       52.9  -22.8%     100.1   +0.9%     5357   42.63   43.10   -1.1%
+ref2             35   120.1   121.6   -1.2%       59.3   -1.1%      57.0   -1.4%     3584   43.37   43.85   -1.1%
+online64b        65   204.8   211.3   -3.1%       87.0   -2.7%     103.3   -3.2%     5565   41.50   43.05   -3.6%
+pf2b             65   206.8   211.3   -2.2%       87.8   -1.8%     104.8   -1.7%     5565   42.57   43.05   -1.1%
+ref3             65   209.7   212.3   -1.3%       88.7   -1.2%     105.4   -1.8%     5565   42.70   43.30   -1.4%
+combo            65   188.2   211.3  -11.0%       68.6  -23.3%     105.5   -1.1%     5627   41.67   43.01   -3.1%
+ref4             54   174.7   175.6   -0.5%       72.1   -1.1%      87.7   +0.8%     3842   42.10   42.10   -0.0%
+combo_ram        27    85.7    96.6  -11.3%       35.6  -17.5%      40.2   -2.4%     1719   41.08   42.39   -3.1%
+ub4096c          65   189.9   211.3  -10.1%       67.2  -24.8%     108.6   +1.8%     5627   45.98   43.01   +6.9%
+combo_c          65   182.3   211.3  -13.7%       63.6  -28.9%     105.5   -1.1%     5627   44.45   43.01   +3.4%
+combo_pair       65   210.4   211.3   -0.5%       89.6   +0.2%     106.3   -0.3%     5565   42.66   43.05   -0.9%
+ref5             65   213.6   210.0   +1.7%       90.6   +2.1%     107.4   +1.2%     5565   43.41   42.81   +1.4%
+trace            65   216.8   211.3   +2.6%       92.9   +4.0%     108.1   +1.4%     5565   43.88   43.05   +1.9%
+profile           3    11.7    12.1   -3.9%        0.0   +0.0%       3.8   +0.6%      119   37.31   41.21   -9.5%
+profile_b        58   199.0   198.3   +0.4%       92.0   +2.9%      96.0   -1.5%     5273   40.81   43.25   -5.6%
+
+== hypotheses
+H1 (pf2): FAILS - generation +10.2% per token (needs -3% or better), read +17.8% (needs +2% or less)
+H1 again (pf2b): FAILS - generation -1.5% per token (needs -3% or better), read -2.5% (needs +2% or less)
+H2 (online64): FAILS - generation +1.0% per token (needs -3% or better), read +3.3% (needs +2% or less)
+H2 again (online64b): HOLDS - generation -4.0% per token (needs -3% or better), read -3.4% (needs +2% or less)
+H2 by rule (profile): FAILS - generation +10.4% per token (needs -3% or better), read +26.1% (needs +2% or less)
+H2 by rule again (profile_b): HOLDS - generation -6.1% per token (needs -3% or better), read -0.2% (needs +2% or less)
+H3 (ram2048): FAILS - tokens read and reused equal ref's: True; median available RAM +124 MiB against B (needs +1,536)
+H4 (ub4096): FAILS - (i) errors 0, generation -1.1% per token (needs +2% or less); (ii) long reads -14.5% (needs -15% or better); (iii) appends of one batch +0.6% (needs +2% or less)
+H4 by rule (ub4096c): FAILS - read plus generation -0.9% (needs -3% or better); generation +6.3% per token, long reads -25.1%, appends of one batch +1.6%
+H5 (pin10240 against ram2048): FAILS - read +5.0% (needs -3% or better), generation +4.8% per token (needs +1% or less), pagefile output 0.06 GiB over the launch
+H6 (combo): gain +29.9 s of read plus generation against B; compare with half the sum of its parts' gains, by hand from the first table
+H6 (combo_ram): gain -327.9 s of read plus generation against B; compare with half the sum of its parts' gains, by hand from the first table
+H6 (combo_c): gain +20.2 s of read plus generation against B; compare with half the sum of its parts' gains, by hand from the first table
+H6 (combo_pair): gain +4.8 s of read plus generation against B; compare with half the sum of its parts' gains, by hand from the first table

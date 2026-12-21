@@ -337,6 +337,49 @@ benchmark's prompt changed, with no change in the code that reads.
 **Rule:** a read benchmark's text decides the bytes it uploads (Findings 5
 and 16). Use B8, or source text, and report the uploaded bytes with the rate.
 
+### A baseline of the first and the last launch, on a machine in use
+
+Found by EXP-0011. Its plan fixed the baseline as the mean of the first and
+the last launch of B8. The first launch ran with the Codey window repainting
+(8% of the GPU's 3D engine) and was 8.2% (read) and 10.0% (generation) slower
+than the references taken later with the window still. Judged against it,
+every later arm looked 5 to 11% faster, the settings that do nothing included.
+
+**How it presents:** all arms of a session better than its first reference,
+by about the same amount.
+
+**Rule:** log the other GPU users per arm and per request, take the baseline
+only from launches they stayed out of, and repeat a reference until two agree.
+A difference inside the spread of the quiet references (1.9% read, 2.1%
+generation by day; 1.6% and 0.4% at night in EXP-0010) is not a result.
+
+### Raising the pin cap on Codey's server (`LLAMA_MOE_PIN_MIB=10240`)
+
+EXP-0011, one launch against one with the same prompt-cache limit, both with
+the desktop still. 10,162 MiB registered instead of 7,842: **reads 5.0% slower
+and generation 4.8% slower**, hard-fault input 15.2 GiB against 4.6. The pinned
+experts cannot leave RAM, so the 8.4 GiB left pageable is what gives way when
+RAM is short, and it is read again from disk. Finding 11's gain at 15,000 MiB
+was in a process with 19.5 GiB available at launch and no server state; this
+server starts from about 16 GiB with other programs open.
+
+**Rule:** on this machine as it is used, do not pin more than the default
+cap. Which experts are pinned is the lever (Finding 12), not how many.
+
+### The probed prefetch on Codey's server (`LLAMA_MOE_PREFETCH=2`)
+
+EXP-0011, two launches. Generation +0.2% per token against a reference in the
+same machine state, and -1.5% against the quiet baseline in a quiet launch,
+inside the references' spread (2.1%). Reads are not touched by it (level 2:
+the prefetch acts on the cache's fill path, batches of 32 tokens or fewer).
+Finding 13's 6.2% was measured at a 2048 MiB cache in a fresh process whose
+pageable experts were on their first read; in a server that has read every
+expert many times there is little left to prefetch (2.4 to 5.8 GiB of
+hard-fault input in a session that uploads 2,460 GiB).
+
+**Rule:** not worth a setting on the server. It stays an option for a cold
+start (R28).
+
 ## Code failures
 
 ### Pinning single experts without splitting the copies

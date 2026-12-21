@@ -1,0 +1,85 @@
+  0 warmup          reused      0 read  12336 in  30.61 s, gen   64 in  4.78 s, wall  35.42 s, ws 21701 MiB
+  1 first           reused      0 read   5708 in   8.27 s, gen   49 in  2.08 s, wall  10.44 s, ws 21671 MiB
+  2 append_small    reused   5704 read    301 in   1.63 s, gen   28 in  1.06 s, wall   2.70 s, ws 21643 MiB
+  3 append_small    reused   6001 read    731 in   2.05 s, gen   42 in  1.67 s, wall   3.72 s, ws 21701 MiB
+  4 append_small    reused   6728 read    389 in   1.83 s, gen   84 in  3.05 s, wall   4.91 s, ws 21621 MiB
+  5 append_small    reused   7113 read    875 in   2.21 s, gen   41 in  1.58 s, wall   3.82 s, ws 21558 MiB
+  6 append_small    reused   7984 read    582 in   2.08 s, gen   47 in  1.73 s, wall   3.84 s, ws 21576 MiB
+  7 append_small    reused   8562 read    212 in   1.69 s, gen   57 in  2.20 s, wall   3.91 s, ws 21443 MiB
+  8 append_small    reused   8770 read    863 in   2.24 s, gen   57 in  2.15 s, wall   4.41 s, ws 21326 MiB
+  9 append_small    reused   9629 read    662 in   2.16 s, gen   51 in  1.99 s, wall   4.16 s, ws 21280 MiB
+ 10 append_small    reused  10287 read   1148 in   2.35 s, gen   44 in  1.68 s, wall   4.05 s, ws 21222 MiB
+ 11 append_small    reused  11431 read    324 in   1.95 s, gen   44 in  2.03 s, wall   3.99 s, ws 21189 MiB
+ 12 append_page     reused  11751 read   6448 in  10.70 s, gen   47 in  1.73 s, wall  12.48 s, ws 20102 MiB
+ 13 append_small    reused  18195 read    446 in   2.15 s, gen   51 in  2.11 s, wall   4.31 s, ws 19941 MiB
+ 14 append_small    reused  18637 read    279 in   1.93 s, gen   47 in  1.78 s, wall   3.74 s, ws 20004 MiB
+ 15 append_small    reused  18912 read    316 in   1.88 s, gen   47 in  1.79 s, wall   3.70 s, ws 20067 MiB
+ 16 append_small    reused  19224 read    129 in   1.48 s, gen   47 in  1.76 s, wall   3.28 s, ws 20140 MiB
+ 17 append_small    reused  19349 read   1089 in   2.32 s, gen   47 in  1.74 s, wall   4.10 s, ws 20079 MiB
+ 18 append_small    reused  20434 read     81 in   1.19 s, gen   57 in  2.08 s, wall   3.31 s, ws 20143 MiB
+ 19 append_small    reused  20511 read    411 in   1.91 s, gen   45 in  1.78 s, wall   3.70 s, ws 20208 MiB
+ 20 append_small    reused  20918 read    342 in   1.91 s, gen   51 in  2.05 s, wall   4.00 s, ws 20271 MiB
+ 21 sub_first       reused   3660 read   2033 in   3.08 s, gen   41 in  1.50 s, wall   4.65 s, ws 20672 MiB
+ 22 sub_page        reused   5689 read   7385 in   9.69 s, gen   55 in  2.08 s, wall  11.79 s, ws 20802 MiB
+ 23 sub_small       reused  13070 read    239 in   1.67 s, gen   70 in  2.64 s, wall   4.32 s, ws 20865 MiB
+ 24 sub_small       reused  13305 read    546 in   2.02 s, gen   80 in  3.12 s, wall   5.19 s, ws 20755 MiB
+ 25 sub_small       reused  13847 read    636 in   2.05 s, gen   61 in  2.59 s, wall   4.68 s, ws 20693 MiB
+ 26 sub_small       reused  14479 read   1147 in   2.35 s, gen   45 in  1.81 s, wall   4.17 s, ws 20758 MiB
+ 27 parent_resume   reused  21256 read    437 in   2.01 s, gen   48 in  2.02 s, wall   4.14 s, ws 20783 MiB
+ 28 append_page     reused  21689 read   6488 in   9.73 s, gen   47 in  1.79 s, wall  11.56 s, ws 20575 MiB
+ 29 append_small    reused  28173 read     97 in   1.29 s, gen  512 in 23.69 s, wall  25.02 s, ws 20509 MiB
+ 30 append_small    reused  28266 read    157 in   1.66 s, gen   39 in  1.75 s, wall   3.44 s, ws 20579 MiB
+ 31 append_small    reused  28419 read    425 in   2.08 s, gen   48 in  2.04 s, wall   4.17 s, ws 20518 MiB
+ 32 append_small    reused  28840 read    128 in   1.56 s, gen  328 in 14.22 s, wall  15.82 s, ws 20585 MiB
+ 33 append_small    reused  28964 read    274 in   1.87 s, gen   47 in  2.05 s, wall   3.95 s, ws 20585 MiB
+ 34 append_small    reused  29234 read    258 in   1.81 s, gen   51 in  2.10 s, wall   3.95 s, ws 20585 MiB
+ 35 append_small    reused  29488 read    679 in   2.19 s, gen   48 in  2.02 s, wall   4.26 s, ws 20585 MiB
+ 36 append_small    reused  30163 read    529 in   2.06 s, gen   51 in  2.11 s, wall   4.20 s, ws 20632 MiB
+ 37 append_small    reused  30688 read   1006 in   2.35 s, gen   48 in  1.98 s, wall   4.38 s, ws 20675 MiB
+ 38 append_small    reused  31690 read    320 in   1.82 s, gen   51 in  2.10 s, wall   3.98 s, ws 20675 MiB
+ 39 cut_move        reused   3660 read  12837 in  16.74 s, gen  500 in 22.66 s, wall  39.52 s, ws 17826 MiB
+ 40 append_small    reused  16493 read    699 in   2.45 s, gen  512 in 25.21 s, wall  27.70 s, ws 10669 MiB
+ 41 append_small    reused  17188 read    322 in   3.37 s, gen  366 in 16.31 s, wall  19.73 s, ws 10727 MiB
+ 42 append_small    reused  17506 read    434 in   2.63 s, gen  504 in 22.63 s, wall  25.29 s, ws 10860 MiB
+ 43 append_small    reused  17936 read    220 in   1.82 s, gen   48 in  2.18 s, wall   4.02 s, ws 10947 MiB
+ 44 append_small    reused  18152 read    553 in   2.33 s, gen   48 in  2.01 s, wall   4.38 s, ws 10901 MiB
+ 45 append_small    reused  18701 read    702 in   2.42 s, gen   48 in  1.93 s, wall   4.39 s, ws 11052 MiB
+ 46 append_small    reused  19399 read     94 in   1.35 s, gen   48 in  1.94 s, wall   3.33 s, ws 11130 MiB
+ 47 append_small    reused  19489 read    601 in   2.23 s, gen   48 in  1.94 s, wall   4.22 s, ws 11237 MiB
+ 48 append_page     reused  20086 read   6683 in  10.48 s, gen   57 in  2.23 s, wall  12.75 s, ws 11391 MiB
+ 49 append_small    reused  26765 read    214 in   1.66 s, gen   48 in  1.89 s, wall   3.61 s, ws 11397 MiB
+ 50 append_small    reused  26975 read    480 in   2.05 s, gen   48 in  1.87 s, wall   3.95 s, ws 11467 MiB
+ 51 append_small    reused  27451 read    167 in   1.63 s, gen   48 in  1.92 s, wall   3.59 s, ws 11477 MiB
+ 52 append_small    reused  27614 read    337 in   1.95 s, gen   48 in  1.91 s, wall   3.90 s, ws 11477 MiB
+ 53 append_small    reused  27947 read   1063 in   2.38 s, gen   48 in  1.85 s, wall   4.28 s, ws 11484 MiB
+ 54 append_small    reused  29006 read    175 in   1.62 s, gen   48 in  2.01 s, wall   3.68 s, ws 11547 MiB
+ 55 cut_move        reused   5658 read   9652 in  12.68 s, gen   51 in  1.97 s, wall  14.78 s, ws 12004 MiB
+ 56 append_small    reused  15306 read    265 in   1.74 s, gen   45 in  1.75 s, wall   3.53 s, ws 12006 MiB
+ 57 append_small    reused  15567 read    499 in   2.04 s, gen   44 in  1.87 s, wall   3.93 s, ws 12072 MiB
+ 58 append_small    reused  16062 read    740 in   2.19 s, gen   57 in  2.15 s, wall   4.38 s, ws 12140 MiB
+ 59 append_small    reused  16798 read    107 in   1.37 s, gen   57 in  2.10 s, wall   3.50 s, ws 12203 MiB
+ 60 topic           reused      0 read    323 in   2.15 s, gen    6 in  0.22 s, wall   2.43 s, ws 12806 MiB
+ 61 user_turn       reused  16901 read     55 in   0.96 s, gen   41 in  1.53 s, wall   2.58 s, ws 12984 MiB
+ 62 append_small    reused  16952 read    557 in   2.02 s, gen   45 in  1.85 s, wall   3.90 s, ws 13048 MiB
+ 63 append_small    reused  17505 read    155 in   1.55 s, gen   41 in  1.64 s, wall   3.22 s, ws 13112 MiB
+ 64 system_changed  reused   3660 read  14038 in  19.57 s, gen   45 in  1.70 s, wall  21.35 s, ws 13610 MiB
+ 65 append_small    reused  17694 read    305 in   1.81 s, gen   13 in  0.48 s, wall   2.33 s, ws 13674 MiB
+label              n  read tok    reused   read s  gen tok    gen s  other s
+warmup             1     12336         0    30.61       64     4.78     0.03
+first              1      5708         0     8.27       49     2.08     0.09
+append_small      49     21742    958820    96.22     4322   185.76     1.75
+append_page        3     19619     53526    30.91      151     5.75     0.14
+sub_first          1      2033      3660     3.08       41     1.50     0.07
+sub_page           1      7385      5689     9.69       55     2.08     0.03
+sub_small          4      2568     54701     8.09      256    10.16     0.11
+parent_resume      1       437     21256     2.01       48     2.02     0.11
+cut_move           2     22489      9318    29.43      551    24.63     0.24
+topic              1       323         0     2.15        6     0.22     0.06
+user_turn          1        55     16901     0.96       41     1.53     0.09
+system_changed     1     14038      3660    19.57       45     1.70     0.08
+session           65     96397   1127531   210.37     5565   237.42     2.77
+session without the warm-up: reading is 46.7% of the time, 458.2 tok/s read, 23.44 tok/s generated
+reads of one ubatch: 1560.6 ms + 0.8559 ms per token (n = 56, r2 = 0.535)
+request 39 (cut_move): reused 3660 of 32010 tokens, read 12837 in 16.74 s
+request 55 (cut_move): reused 5658 of 29181 tokens, read 9652 in 12.68 s
+request 64 (system_changed): reused 3660 of 17660 tokens, read 14038 in 19.57 s

@@ -1,0 +1,222 @@
+{
+ "by_label": {
+  "warmup": {
+   "n": 1,
+   "read_tokens": 12336,
+   "reused_tokens": 0,
+   "read_s": 19.011,
+   "gen_tokens": 64,
+   "gen_s": 3.028,
+   "other_s": 0.036
+  },
+  "first": {
+   "n": 1,
+   "read_tokens": 5708,
+   "reused_tokens": 0,
+   "read_s": 7.62,
+   "gen_tokens": 49,
+   "gen_s": 2.09,
+   "other_s": 0.072
+  },
+  "append_small": {
+   "n": 49,
+   "read_tokens": 21742,
+   "reused_tokens": 958820,
+   "read_s": 102.463,
+   "gen_tokens": 4322,
+   "gen_s": 195.893,
+   "other_s": 1.934
+  },
+  "append_page": {
+   "n": 3,
+   "read_tokens": 19619,
+   "reused_tokens": 53526,
+   "read_s": 28.534,
+   "gen_tokens": 151,
+   "gen_s": 5.99,
+   "other_s": 0.143
+  },
+  "sub_first": {
+   "n": 1,
+   "read_tokens": 2033,
+   "reused_tokens": 3660,
+   "read_s": 3.014,
+   "gen_tokens": 41,
+   "gen_s": 1.573,
+   "other_s": 0.082
+  },
+  "sub_page": {
+   "n": 1,
+   "read_tokens": 7385,
+   "reused_tokens": 5689,
+   "read_s": 9.405,
+   "gen_tokens": 55,
+   "gen_s": 2.07,
+   "other_s": 0.042
+  },
+  "sub_small": {
+   "n": 4,
+   "read_tokens": 2568,
+   "reused_tokens": 54701,
+   "read_s": 7.787,
+   "gen_tokens": 256,
+   "gen_s": 9.86,
+   "other_s": 0.121
+  },
+  "parent_resume": {
+   "n": 1,
+   "read_tokens": 437,
+   "reused_tokens": 21256,
+   "read_s": 2.163,
+   "gen_tokens": 48,
+   "gen_s": 2.003,
+   "other_s": 0.158
+  },
+  "cut_move": {
+   "n": 2,
+   "read_tokens": 22489,
+   "reused_tokens": 9318,
+   "read_s": 32.268,
+   "gen_tokens": 551,
+   "gen_s": 23.524,
+   "other_s": 0.188
+  },
+  "topic": {
+   "n": 1,
+   "read_tokens": 323,
+   "reused_tokens": 0,
+   "read_s": 2.25,
+   "gen_tokens": 6,
+   "gen_s": 0.232,
+   "other_s": 0.066
+  },
+  "user_turn": {
+   "n": 1,
+   "read_tokens": 55,
+   "reused_tokens": 16901,
+   "read_s": 1.204,
+   "gen_tokens": 41,
+   "gen_s": 1.628,
+   "other_s": 0.092
+  },
+  "system_changed": {
+   "n": 1,
+   "read_tokens": 14038,
+   "reused_tokens": 3660,
+   "read_s": 19.043,
+   "gen_tokens": 45,
+   "gen_s": 1.71,
+   "other_s": 0.065
+  }
+ },
+ "session": {
+  "n": 65,
+  "read_tokens": 96397,
+  "reused_tokens": 1127531,
+  "read_s": 215.751,
+  "gen_tokens": 5565,
+  "gen_s": 246.573,
+  "other_s": 2.963,
+  "read_share": 0.464,
+  "read_tok_s": 446.8,
+  "gen_tok_s": 22.57
+ },
+ "one_ubatch_fit": {
+  "n": 56,
+  "intercept_ms": 1697.2,
+  "ms_per_token": 0.8046,
+  "r2": 0.333
+ },
+ "reread": [
+  {
+   "i": 39,
+   "label": "cut_move",
+   "prev_prompt_tokens": 32010,
+   "reused": 3660,
+   "read": 12837,
+   "read_s": 16.37
+  },
+  {
+   "i": 55,
+   "label": "cut_move",
+   "prev_prompt_tokens": 29181,
+   "reused": 5658,
+   "read": 9652,
+   "read_s": 15.9
+  },
+  {
+   "i": 64,
+   "label": "system_changed",
+   "prev_prompt_tokens": 17660,
+   "reused": 3660,
+   "read": 14038,
+   "read_s": 19.04
+  }
+ ],
+ "info": {
+  "requests": "C:/nsys/exp0011/session.jsonl",
+  "url": "http://127.0.0.1:18436",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 1,
+  "server": "C:/code/llama.cpp-moe-bin/llama-server.exe",
+  "server_args": [
+   "-m",
+   "C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+   "--n-cpu-moe",
+   "44",
+   "--moe-cache-mib",
+   "3072",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "-c",
+   "49152",
+   "-ctk",
+   "q4_0",
+   "-ctv",
+   "q4_0",
+   "-np",
+   "1",
+   "--cache-reuse",
+   "256",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ub",
+   "2048",
+   "--port",
+   "18436",
+   "--host",
+   "127.0.0.1",
+   "-lv",
+   "4",
+   "--cache-ram",
+   "2048"
+  ],
+  "start": {
+   "avail_mib": 22542,
+   "gpu_used_mib": 1094,
+   "gpu_util": 1
+  },
+  "load_s": 5.2,
+  "build_info": "b1494-dd13a9889",
+  "n_ctx": 49152,
+  "loaded": {
+   "avail_mib": 8477,
+   "ws_mib": 13926,
+   "private_mib": 7750,
+   "gpu_used_mib": 7447,
+   "gpu_util": 39
+  },
+  "end": {
+   "avail_mib": 1123,
+   "ws_mib": 11340,
+   "private_mib": 10148,
+   "gpu_used_mib": 7534,
+   "gpu_util": 78
+  },
+  "server_stop": "clean"
+ }
+}

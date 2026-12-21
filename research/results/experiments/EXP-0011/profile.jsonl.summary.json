@@ -1,0 +1,220 @@
+{
+ "by_label": {
+  "warmup": {
+   "n": 1,
+   "read_tokens": 12336,
+   "reused_tokens": 0,
+   "read_s": 18.465,
+   "gen_tokens": 64,
+   "gen_s": 2.711,
+   "other_s": 0.035
+  },
+  "first": {
+   "n": 1,
+   "read_tokens": 5708,
+   "reused_tokens": 0,
+   "read_s": 7.899,
+   "gen_tokens": 49,
+   "gen_s": 1.894,
+   "other_s": 0.088
+  },
+  "append_small": {
+   "n": 49,
+   "read_tokens": 21742,
+   "reused_tokens": 958820,
+   "read_s": 114.645,
+   "gen_tokens": 4322,
+   "gen_s": 205.749,
+   "other_s": 2.178
+  },
+  "append_page": {
+   "n": 3,
+   "read_tokens": 19619,
+   "reused_tokens": 53526,
+   "read_s": 36.989,
+   "gen_tokens": 151,
+   "gen_s": 6.477,
+   "other_s": 0.142
+  },
+  "sub_first": {
+   "n": 1,
+   "read_tokens": 2033,
+   "reused_tokens": 3660,
+   "read_s": 3.6,
+   "gen_tokens": 41,
+   "gen_s": 1.69,
+   "other_s": 0.095
+  },
+  "sub_page": {
+   "n": 1,
+   "read_tokens": 7385,
+   "reused_tokens": 5689,
+   "read_s": 14.595,
+   "gen_tokens": 55,
+   "gen_s": 2.467,
+   "other_s": 0.037
+  },
+  "sub_small": {
+   "n": 4,
+   "read_tokens": 2568,
+   "reused_tokens": 54701,
+   "read_s": 10.921,
+   "gen_tokens": 256,
+   "gen_s": 12.269,
+   "other_s": 0.131
+  },
+  "parent_resume": {
+   "n": 1,
+   "read_tokens": 437,
+   "reused_tokens": 21256,
+   "read_s": 2.618,
+   "gen_tokens": 48,
+   "gen_s": 2.188,
+   "other_s": 0.132
+  },
+  "cut_move": {
+   "n": 2,
+   "read_tokens": 22489,
+   "reused_tokens": 9318,
+   "read_s": 35.731,
+   "gen_tokens": 551,
+   "gen_s": 27.519,
+   "other_s": 0.238
+  },
+  "topic": {
+   "n": 1,
+   "read_tokens": 323,
+   "reused_tokens": 0,
+   "read_s": 3.25,
+   "gen_tokens": 6,
+   "gen_s": 0.245,
+   "other_s": 0.106
+  },
+  "user_turn": {
+   "n": 1,
+   "read_tokens": 55,
+   "reused_tokens": 16901,
+   "read_s": 1.167,
+   "gen_tokens": 41,
+   "gen_s": 1.808,
+   "other_s": 0.081
+  },
+  "system_changed": {
+   "n": 1,
+   "read_tokens": 14038,
+   "reused_tokens": 3660,
+   "read_s": 35.938,
+   "gen_tokens": 45,
+   "gen_s": 3.3,
+   "other_s": 0.159
+  }
+ },
+ "session": {
+  "n": 65,
+  "read_tokens": 96397,
+  "reused_tokens": 1127531,
+  "read_s": 267.352,
+  "gen_tokens": 5565,
+  "gen_s": 265.606,
+  "other_s": 3.386,
+  "read_share": 0.498,
+  "read_tok_s": 360.6,
+  "gen_tok_s": 20.95
+ },
+ "one_ubatch_fit": {
+  "n": 56,
+  "intercept_ms": 1853.3,
+  "ms_per_token": 1.0869,
+  "r2": 0.407
+ },
+ "reread": [
+  {
+   "i": 39,
+   "label": "cut_move",
+   "prev_prompt_tokens": 32010,
+   "reused": 3660,
+   "read": 12837,
+   "read_s": 19.66
+  },
+  {
+   "i": 55,
+   "label": "cut_move",
+   "prev_prompt_tokens": 29181,
+   "reused": 5658,
+   "read": 9652,
+   "read_s": 16.07
+  },
+  {
+   "i": 64,
+   "label": "system_changed",
+   "prev_prompt_tokens": 17660,
+   "reused": 3660,
+   "read": 14038,
+   "read_s": 35.94
+  }
+ ],
+ "info": {
+  "requests": "C:/nsys/exp0011/session.jsonl",
+  "url": "http://127.0.0.1:18436",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 1,
+  "server": "C:/code/llama.cpp-moe-bin/llama-server.exe",
+  "server_args": [
+   "-m",
+   "C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+   "--n-cpu-moe",
+   "44",
+   "--moe-cache-mib",
+   "3072",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "-c",
+   "49152",
+   "-ctk",
+   "q4_0",
+   "-ctv",
+   "q4_0",
+   "-np",
+   "1",
+   "--cache-reuse",
+   "256",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ub",
+   "2048",
+   "--port",
+   "18436",
+   "--host",
+   "127.0.0.1",
+   "-lv",
+   "4"
+  ],
+  "start": {
+   "avail_mib": 21647,
+   "gpu_used_mib": 876,
+   "gpu_util": 2
+  },
+  "load_s": 5.7,
+  "build_info": "b1494-dd13a9889",
+  "n_ctx": 49152,
+  "loaded": {
+   "avail_mib": 10978,
+   "ws_mib": 11521,
+   "private_mib": 7779,
+   "gpu_used_mib": 7237,
+   "gpu_util": 0
+  },
+  "end": {
+   "avail_mib": 554,
+   "ws_mib": 12241,
+   "private_mib": 12019,
+   "gpu_used_mib": 7379,
+   "gpu_util": 5
+  },
+  "server_stop": "clean"
+ }
+}
