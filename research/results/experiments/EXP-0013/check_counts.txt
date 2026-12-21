@@ -1,0 +1,29 @@
+learn2's counts file against its own trace:
+file: 2488000 selections on 10212 of 10240 experts in 40 layers
+trace: 2488000 selections in 7580 small batches, 0 of them on experts that the file does not have
+0 experts differ
+EQUAL
+
+kill2's counts file against the first 1024 small batches of its own trace (the trace on disk has 1651):
+file: 344216 selections on 9518 of 10240 experts in 40 layers
+trace: 344216 selections in 1024 small batches, 0 of them on experts that the file does not have
+0 experts differ
+EQUAL
+
+and against the first 2048:
+file: 344216 selections on 9518 of 10240 experts in 40 layers
+trace: 552270 selections in 1651 small batches, 0 of them on experts that the file does not have
+9558 experts differ, the first: layer 0 expert 0: file 9, trace 21
+DIFFERENT
+
+not planned: counts_a's file after its launch, minus the seed, against EXP-0011's trace of B8 (C:/nsys/exp0011/trace_b8.csv):
+file: 1864320 selections on 10168 of 10240 experts in 40 layers
+trace: 1864320 selections in 5631 small batches, 0 of them on experts that the file does not have
+0 experts differ
+EQUAL
+
+sha256 of the files after the three counts launches (first 16) and their sizes:
+counts_a 446d80ef54824c66 40428 bytes
+counts_b 446d80ef54824c66 40428 bytes
+counts_c 446d80ef54824c66 40428 bytes
+seed     76f0d22c1c81931c 38138 bytes

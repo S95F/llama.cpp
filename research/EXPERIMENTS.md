@@ -24,10 +24,19 @@ with the missing test named).
 
 | EXP-0010 | 2026-12-15 to 16 | R24: what a Codey turn costs on the server Codey runs (B8): a read costs per ubatch, reading is 30 to 60% of an agent session, and which requests read an old prompt again | **Adopt** (measurement; no code change). H4 fails for one of two cut moves | reading 46.5 to 46.8% of a 65-request session (4 launches, reads within 1.6%); an append of 81 to 1,148 tokens costs 1.2 to 2.4 s and uploads 7.0 to 14.0 GiB, read s = 0.04 + 0.160 x GiB (r2 0.91); 2,458 GiB on the link per session; hit rate 61.89% at 3072 MiB; a 20-word prompt reads 1.8x as fast as code (0.43x the bytes); prompt cache +3.8 GiB, available RAM median 0.5 to 0.6 GiB | [EXP-0010.md](experiments/EXP-0010.md) |
 
-Next: **EXP-0011**, not chosen until the next `go`. ROADMAP's Codey track,
-ordered by EXP-0010: R25 (what needs no new code, each an arm of B8), R26
-(what is read again), R27 (the bytes of a read batch). The older priority 1
-(R23, R12b, R20) stands behind it.
+| EXP-0011 | 2026-12-16 | R25: settings of Codey's server that need no new code, each a launch of B8: the probed prefetch, pinning by use, a smaller prompt cache, a larger pin cap, `-ub 4096`, and combinations | **Reject** as a source of speed: H1, H3, H4, H5 fail, H2 holds in one launch of three and with a file profile in one of two, H6 holds for a combination the card cannot carry. `--cache-ram 2048` proposed for memory | 20 launches by day, baseline three quiet references (1.9% and 2.1% apart); `-ub 4096`: long reads -23 to -29%, all reading -10 to -14%, 40% fewer bytes, but 575 MiB more of a card with 0.3 GiB free: file pages 32 to 83 s instead of 6.5 when a window repainted; with the cache at 2,560 MiB hit rate 57.56% against 61.84%, generation +6.3%, the sum -0.9%; prefetch -1.5% (noise); online pinning 1 to 4% of generation, a profile of the session's own trace -6.1%; pin cap 10,240 MiB reads +5.0%, generation +4.8%; `--cache-ram 2048` 1.8 GiB less private memory, both restores kept, no time; the Codey window repainting costs 6 to 30% of reading | [EXP-0011.md](experiments/EXP-0011.md) |
+
+| EXP-0012 | 2026-12-16 | R31: the experts pinned by a profile of another coding session (session 2 of `agent_session.py`), of B8 itself and of prose, on B8; and whether the coverage of a profile, computed offline from traces, tells its gain | **Adopt** (measurement; no code change). H1 to H4 hold by their rules; H4 as a ranking only | 14 timed launches by day (9 planned, 5 added; one spoiled); generation per token against the default pinning: own profile -5.6% (-5.9% with a third launch), another session's -4.4% (-4.8%), prose -1.8% (-1.9%); reads unchanged by the two coding profiles; coverage of B8's selections 81.9 / 79.3 / 52.9% against 41.8% by default; references 4.9% apart in generation; a profile of Codey's own traffic proposed, not applied | [EXP-0012.md](experiments/EXP-0012.md) |
+
+| EXP-0013 | 2026-12-20 | R32: the server keeps its own pin profile (`LLAMA_MOE_PIN_COUNTS`: counts of small-batch selections, pinned by at the load, saved every 1,024 batches because Codey kills its server) | **Adopt** (the patch). H1 to H5 hold; H6 fails by its rule: Codey's deploy binary was 0.2% (generation) and 0.5% (reading) under the fastest of four references of the new build, one launch (Q31) | 10 timed launches of B8 at night on a server built from this tree, references 1.1% apart; with the counts of another session generation -4.7% per token (-4.2, -4.9, -4.9), with that session's trace as the profile -4.4%, reads -0.3% and +0.4%; the counts file equals its trace expert by expert (2,488,000 selections), a hard kill after 1,651 small batches leaves the first 1,024 in a whole file that loads; B3 24 of 24; the file is 38 KB against a trace of 14 MB; the new build and the variable proposed for Codey, not applied | [EXP-0013.md](experiments/EXP-0013.md) |
+
+Next: the user's decision first. For
+Codey, both proposed and not applied: the new build in place of the deploy
+binary, and `LLAMA_MOE_PIN_COUNTS` in the user environment. Then Q31 (is the
+new build as fast as the deploy binary with the variable unset: four launches
+of each), Q28 (what the desktop holds of the card; needs the user), R26 (what
+is read again) and Q24 with R27 (the bytes of a read batch). The older
+priority 1 (R23, R12b, R20) stands behind them.
 
 ## Dependency graph
 

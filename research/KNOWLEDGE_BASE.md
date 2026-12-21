@@ -778,6 +778,12 @@ is the upload.
   default), or bytes moved while the GPU computes.
 - Not measured: where inside a batch the time goes (no timeline of a read),
   and how the bytes split between pinned and pageable memory.
+- **One batch of 4,096 tokens uploads about what one of 2,048 does** (level 1,
+  EXP-0011, `-b 4096 -ub 4096`): the 7 long reads of B8 upload 304.3 GiB
+  instead of 506.6 (4.35 MiB per token against 8.17), a 4,096-token batch
+  takes 3.2 to 3.6 s against 4.9 s for two of 2,048, and file pages of 6,400
+  to 7,400 tokens read in 6.3 to 6.8 s instead of 9.4 to 9.9. An append of one
+  batch does not change. What it costs is in Finding 18.
 
 ## Finding 17: what a server reuses for this model, and what it keeps in RAM
 
@@ -809,6 +815,142 @@ is the upload.
 - On this machine that RAM is the experts' own: with 16.3 GiB available before
   the launch, a session ran at a median of 0.5 to 0.6 GiB available and took
   2.9 to 4.5 GiB of hard faults. Their cost in time was not separated (Q25).
+- **`--cache-ram 2048` keeps both restores and drops the rest** (level 1,
+  EXP-0011, three launches): 3 prompts and 1,894 MiB at the end instead of 6
+  and 3,796, the server's private bytes 1.8 GiB lower, the tokens of every
+  request unchanged, no change in time. Available RAM does not rise (+124
+  MiB at the median): the experts' pages take what is freed.
+- **The oldest checkpoint follows the batch size** (level 2, code; level 1 at
+  two sizes): a checkpoint is made `min(n_batch, 4 + n_ubatch)` tokens before
+  the end of a prompt, so at `-ub 2048` the oldest is 2,048 tokens before the
+  end of the fixed prompt and at `-ub 4096` 4,096 before it (1,612 instead of
+  3,660 here). Each restart from it reads 2,048 tokens more.
+- **The server's private bytes follow its GPU memory**, not the registered
+  experts (level 1, EXP-0011): 8.08 to 8.11 GiB after the first request with
+  7,842 or with 10,162 MiB registered, 8.88 to 8.91 GiB with a compute buffer
+  512 MiB larger. Why is level 4 (Q26).
+
+## Finding 18: on Codey's server the card is the tight resource, and the desktop takes the margin
+
+**Level 1** (EXP-0011: 20 launches of B8 on Codey's deploy binary, by day, the
+user at the machine over Remote Desktop; single launches per setting, three
+quiet references within 1.9% for reads and 2.1% for generation). **Level 4**
+for why a launch with no free memory collapsed.
+
+- **In Codey's configuration 314 to 327 MiB of the card is free** (the
+  server's own query at exit: 6,210 MiB its own, 1,649 to 1,662 MiB other
+  programs). By the per-process counters the server has 6,441 MiB committed
+  and the other programs 2,381 MiB, 1,540 of it the `dwm` of the Remote
+  Desktop session: 8.8 GiB committed on a card of 8.2. It works because only
+  about 850 MiB of the others' is in the card while the display is still.
+- **512 MiB of expert cache is 4.3 points of hit rate and 6.3 to 7.5% of
+  generation time**: 61.84% at 3,072 MiB, 57.56% at 2,560 MiB (1,256 slots a
+  layer instead of 1,508), 11.2% more bytes on the cache path.
+- **575 MiB of compute buffer (`-ub 4096`) is 23 to 29% of the long reads** and
+  10 to 14% of all reading in B8 (Finding 16).
+- **The two trade one for one.** `-ub 4096` with the cache at 2,560 MiB: reads
+  -10.4%, generation +6.3% per token, the sum -0.9%.
+- **With nothing free, the desktop breaks the server.** `-ub 4096` with the
+  full cache leaves 0 MiB. With the display still the session is 2.9 to 6.6%
+  shorter; in the one launch where the Codey window repainted for ten
+  minutes, file pages took 32 to 83 s instead of 6.5 and generation 53 to 98
+  ms per token instead of 42. Its undisturbed requests were as fast as the
+  quiet launch's.
+- **Even with 0.3 GiB free the desktop costs time.** While the Codey window
+  repaints (2 to 8% of the 3D engine) a request reads 6 to 30% slower and
+  generates 5 to 15% slower (six launches, against the same requests of a
+  quiet one).
+- What follows: a setting that moves GPU memory between the cache, the batch
+  and the KV cache gains nothing on B8, and anything that takes memory from
+  the card must be tested with the desktop drawing. GPU memory taken back
+  from the other programs would pay twice (Q28).
+
+## Finding 19: of the opt-in wins of single-token decode, only the profile order carries to Codey's server
+
+**Level 1** (EXP-0011, single launches). Findings 11 to 13 were measured at a
+2,048 MiB cache in a fresh process that generates 1,024 tokens. Codey's
+server has a 3,072 MiB cache, has read every expert many times before it
+generates, and starts with other programs holding RAM.
+
+- **`LLAMA_MOE_PIN_PROFILE` with a trace of the same session: generation
+  -6.1% per token** (-4.9 to -6.9% against each of three references), reads
+  unchanged, nothing lost at the start. In decode the profile order gave
+  -8.1% against address order at the same cap (Finding 11). The profile is of
+  the session it ran on; Finding 20 has the profiles of other sessions.
+- **`LLAMA_MOE_PREFETCH=2`: nothing.** Generation +0.2% against a reference in
+  the same machine state and -1.5% against the quiet baseline, inside the
+  references' spread. A quiet session has 2.4 to 5.8 GiB of hard-fault input
+  for 2,460 GiB uploaded: there is little to prefetch.
+- **`LLAMA_MOE_PIN_ONLINE=64`: 1 to 4% of generation** (-4.0%, -1.3%, -2.5%,
+  -3.3% in four contrasts; the first run was disturbed), for 5 to 13 s more on
+  the first read after a start. It ranks by the first 64 generated tokens
+  after the load.
+- **`LLAMA_MOE_PIN_MIB=10240`: worse.** Reads +5.0%, generation +4.8% against
+  the same launch at the default cap, hard-fault input 15.2 GiB against 4.6.
+  The default cap (a quarter of RAM) is at or above what this machine can
+  give with its other programs open.
+
+## Finding 20: a pin profile carries from one coding session to another, and its coverage ranks it
+
+**Level 1** (EXP-0012: 13 valid launches of B8 by day, two to three per
+setting, references 4.9% apart in generation). `LLAMA_MOE_PIN_PROFILE` pins
+the experts most selected in a trace's batches of 8 tokens or fewer, 4,335
+of 10,240 at the default cap, in place of whole tensors in address order.
+
+- **Generation per token against the default pinning:** the session's own
+  trace -5.6% (-5.9% with a third launch; 4.4 to 7.0 by launch), a trace of
+  another coding session -4.4% (-4.8%; 1.4 to 7.6), a trace of three prose
+  prompts -1.8% (-1.9%; 0.0 to 3.9). By three other readings of the same
+  launches the other session's profile gives 3.8 to 5.2% and prose's 0.2 to
+  1.4%. No profile launch was slower than the references by the rule.
+- **Nothing else moves:** the same bytes pinned (7,943 MiB against 7,842),
+  the same hit rate and uploads, no GPU memory, the load within its spread.
+  Reads are unchanged with the two coding profiles (+0.6%, +1.0%). A session
+  is about 2% shorter.
+- **Coverage** is the share of a session's small-batch selections on experts
+  the profile pins: 81.9% (own), 79.3% (other session), 58.9% (the first 64
+  batches, as online pinning takes them), 52.9% (prose), and 41.8% of the
+  bytes by default. The gains are in that order: 5.9, 4.8, 2.8 (EXP-0011),
+  1.9, 0. It is computed from two traces with no launch
+  (`EXP-0012/coverage.py`). As a formula, gain in proportion to the coverage
+  above the default's, it passes its test by the rule and gives too much for
+  the other session in the other readings (0.93 of the own gain predicted,
+  0.68 to 0.88 measured): use it to rank.
+- **Limits:** both sessions come from one generator with the same fixed
+  prompt; a profile of real Codey work is not measured (Q29). Prose's reads
+  were 2 to 4% under the references around them in three launches,
+  unexplained (Q30).
+
+## Finding 21: the server can keep the pin profile itself, if it saves while it runs
+
+**Level 1** (EXP-0013: B3, a kill test and ten launches of B8 at night,
+references 1.1% apart in generation), and level 2 for how Codey stops its
+server. `LLAMA_MOE_PIN_COUNTS=<file>` makes the cache count the experts of
+every batch of 8 tokens or fewer, write the counts to the file every 1,024
+such batches and at teardown, and pin by the file's counts at the next load.
+
+- **The counts are a profile, exact:** after a session the file equals the
+  small-batch counts of the session's trace expert by expert (2,488,000
+  selections on 10,212 of 10,240 experts), and a load by it registers the
+  same bytes in the same ranges as a load by the trace (7,943.26 MiB, 7,407
+  ranges). A second session adds to the file exactly.
+- **A server that is killed never runs its teardown.** Codey ends its server
+  with `taskkill /T /F` (`serverproc.rs`). A server killed that way after
+  1,651 small batches left a whole file with the first 1,024, and it loaded
+  at the next start. Anything a server writes only at exit is lost under
+  Codey; this holds for any later feature that keeps state.
+- **The gain is the trace's:** with the counts of another session B8
+  generates 4.7% faster per token than the default pinning (-4.2, -4.9,
+  -4.9%), with that session's trace as the profile 4.4% (-3.8, -5.1); reads
+  -0.3% and +0.4%; reading and generation together 2.6% shorter. EXP-0012
+  had 4.4 to 4.8% for the same kind of profile by day.
+- **The cost does not show:** a file of 38 KB against a trace of 14 MB, read
+  in 3 ms against 140; five saves in a session of 5,631 small batches;
+  0.6 to 0.7 s at the load to register 7,407 ranges, as with a trace.
+- **Limits:** the counts were of a synthetic session, not of Codey's work;
+  counts only grow (no decay); the kill test covers one save interval; one
+  launch of the deploy binary was faster than every reference of the new
+  build by 0.2 to 0.5%, not settled (Q31).
 
 ## Architectural facts
 
@@ -975,6 +1117,44 @@ Level 1, all learned the hard way. FAILED_APPROACHES.md has the detail.
   earlier number here is a fresh process, single-token decode, a 2048 MiB
   cache and a short prose prompt. Codey's server has a 3072 MiB cache, reads
   in 2,048-token batches and spends half of a session reading.
+- **By day, run B8's references beside the arms and log the desktop.** Level
+  1, EXP-0011. The first reference of the day was 8.2% (read) and 10.0%
+  (generation) slower than three later ones because the Codey window was
+  repainting; judged against it every arm looked better. Take the baseline
+  from launches the other GPU users stayed out of, repeat it until two agree,
+  and compare a disturbed arm on its undisturbed requests only (`EXP-0011/
+  compare.py` does both). Quiet references by day differ by 1.9% and 2.1%,
+  so one launch cannot show a 3% effect.
+- **By day the references can be 5% apart with no window drawing; set a
+  tolerance wider than that or run more launches.** Level 1, EXP-0012. Three
+  references differed by 4.9% (generation) and 7.6% (reading) while the
+  Codey window stayed off the GPU: the first four launches had 6.5 to 13.8
+  GiB of hard faults, the later ones 1.6 to 3.5, cause not found. Two
+  references twelve minutes apart agreed within 0.05%. A rule that needed
+  1.5 points passed and could not have been trusted to fail. Mirror the
+  order around the middle reference, log the processes' memory beside every
+  launch (`EXP-0012/run.sh` does), and use four references or more.
+- **At night four references agree within 1.1%; measure small effects
+  then.** Level 1, EXP-0013. Four references of B8 between 22:11 and 23:27
+  differed by 1.1% (generation) and 1.9% (reading), with 0.8 to 4.7 GiB of
+  hard faults a launch, against 4.9%, 7.6% and 1.6 to 13.8 GiB by day
+  (EXP-0012). Three launches of one setting were within 0.7 points.
+- **Do not judge one launch by "inside the range of the references".** Level
+  1 and arithmetic, EXP-0013. With n references and equal builds, one more
+  launch falls outside their range 2 times in n + 1. H6 failed that way by
+  0.2% and settled nothing. Compare means over several launches with a
+  stated tolerance.
+- **The server's log at `-lv 4` has no debug line of the llama library.**
+  Level 1, EXP-0013: 0 of about 3,500 lines; the information lines are
+  there. A check that needs to see an event of the cache in a server log
+  must log it as information, or read a file the code writes (the trace).
+- **Test the way the application stops the server.** Level 1 and 2,
+  EXP-0013. B8's replay stops its server with Ctrl+Break, which runs the
+  teardown; Codey kills it. A feature that writes at exit passes B8 and does
+  nothing under Codey. `EXP-0013/run.sh kill2` kills a server mid-session.
+- **Test a setting that takes GPU memory with the desktop drawing.** Level 1,
+  EXP-0011. `-ub 4096` passed a quiet launch 6.6% ahead and took 73% longer
+  when a window repainted.
 - **Compare policies paired per trace, and require the sign to agree on all four
   traces.** Level 1, from EXP-0001. The spread of one policy **between** traces
   is 4.2 to 7.3 points, which is larger than several of the differences being

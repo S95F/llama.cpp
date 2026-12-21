@@ -76,6 +76,11 @@ LLAMA_MOE_PIN_ONLINE=16 run cache2048-pinonline "$BIN" GGML_CUDA_REGISTER_HOST=1
 # fails with a CUDA out of memory error (both sides of the cddaa915a merge, at 15000 and 15200 MiB)
 LLAMA_MOE_PIN_ONLINE=64 LLAMA_MOE_PIN_MIB=14000 run cache2048-pinonline14000 "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
 
+# nor pinning by the counts of an earlier run: the first run counts and writes the file, the second pins by it
+rm -f "$OUT/pin_counts.dat" "$OUT/pin_counts.dat.tmp"
+LLAMA_MOE_PIN_COUNTS="$OUT/pin_counts.dat" run cache2048-pincounts-first "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
+LLAMA_MOE_PIN_COUNTS="$OUT/pin_counts.dat" run cache2048-pincounts "$BIN" GGML_CUDA_REGISTER_HOST=1 --moe-cache-mib 2048
+
 # nor prefetching the pages of the missed experts, all pageable or around pinned ones
 run cache2048-prefetch "$BIN" LLAMA_MOE_PREFETCH=1 --moe-cache-mib 2048
 if [ -n "${PIN_PROFILE:-}" ]; then

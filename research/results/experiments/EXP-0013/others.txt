@@ -1,0 +1,12 @@
+arm        samples  others: mean %   max %  samples above 5%   the largest (mean %, max %)
+learn2         114            0.38     0.7                 0   none above 0.5%
+ref_a           92            0.01     0.0                 0   none above 0.5%
+counts_a        90            0.01     0.1                 0   none above 0.5%
+prof_a          91            0.10     3.5                 0   csrss.exe 0.0 0.7, msedge.exe 0.0 1.4
+ref_b           91            0.03     0.1                 0   none above 0.5%
+counts_b        89            0.03     0.1                 0   none above 0.5%
+deploy          91            0.03     0.1                 0   none above 0.5%
+ref_c           92            0.03     0.1                 0   none above 0.5%
+prof_b          89            0.03     0.1                 0   none above 0.5%
+counts_c        89            0.03     0.1                 0   none above 0.5%
+ref_d           91            0.03     0.1                 0   none above 0.5%

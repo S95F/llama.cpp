@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <mutex>
 #include <sstream>
@@ -1460,6 +1461,14 @@ struct llama_moe_cache::impl {
     int32_t online_layer  = -1; // first cached layer, starts a pass
     std::vector<std::vector<int64_t>> online_use;
 
+    // LLAMA_MOE_PIN_COUNTS=path: selections per layer and expert of the small batches, summed over the runs that used the file
+    // the experts are pinned by the counts read at load; the file is written every counts_every small batches, as a server may be killed
+    static constexpr int64_t counts_every = 1024;
+    std::string counts_path;
+    int64_t counts_passes = 0;
+    int32_t counts_layer  = -1; // first cached layer, starts a pass
+    std::vector<std::vector<int64_t>> counts_use;
+
     std::vector<device> devices;
     std::vector<group> groups;
     std::vector<layer> layers;
@@ -1965,7 +1974,7 @@ struct llama_moe_cache::impl {
             static const char * names[] = {
                 "LLAMA_MOE_CACHE_POLICY", "LLAMA_MOE_CACHE_SAMPLE", "LLAMA_MOE_CACHE_DIST", "LLAMA_MOE_CACHE_SLRU_RAMP",
                 "LLAMA_MOE_CACHE_DIRECT_IO", "LLAMA_MOE_CACHE_IN_GRAPH", "LLAMA_MOE_PREFETCH",
-                "LLAMA_MOE_PIN_MIB", "LLAMA_MOE_PIN_PROFILE", "LLAMA_MOE_PIN_ONLINE", "LLAMA_MOE_CACHE_LOG", "LLAMA_MOE_CACHE_TRACE",
+                "LLAMA_MOE_PIN_MIB", "LLAMA_MOE_PIN_PROFILE", "LLAMA_MOE_PIN_ONLINE", "LLAMA_MOE_PIN_COUNTS", "LLAMA_MOE_CACHE_LOG", "LLAMA_MOE_CACHE_TRACE",
                 "LLAMA_MOE_CACHE_TRACE_BIN", "LLAMA_MOE_COPY_LOG", "LLAMA_MOE_RANDOM_ROUTING", "LLAMA_MOE_AMAX_SKIP",
                 "GGML_CUDA_REGISTER_HOST", "GGML_CUDA_NO_PINNED", "GGML_OP_OFFLOAD_MIN_BATCH",
             };
@@ -1982,7 +1991,7 @@ struct llama_moe_cache::impl {
             const size_t mem_before = llama_moe_cache_mem_available();
 
             // fork: this cache pins its host experts itself (pin_host_experts: GGML_CUDA_REGISTER_HOST opt-in, LLAMA_MOE_PIN_MIB,
-            // LLAMA_MOE_PIN_PROFILE, LLAMA_MOE_PIN_ONLINE); upstream's moe_cache_pins is not used, so one table knows every pinned byte
+            // LLAMA_MOE_PIN_PROFILE, LLAMA_MOE_PIN_ONLINE, LLAMA_MOE_PIN_COUNTS); upstream's moe_cache_pins is not used, so one table knows every pinned byte
             pin_host_experts();
             size_t newly_pinned = 0;
             for (const auto & r : pinned_ranges) {
@@ -2132,25 +2141,31 @@ struct llama_moe_cache::impl {
             online_n = std::max<long long>(0, atoll(env));
         }
         if (online_n > 0) {
-            if (getenv("LLAMA_MOE_PIN_PROFILE") != nullptr) {
-                LLAMA_LOG_WARN("%s: LLAMA_MOE_PIN_ONLINE is set, LLAMA_MOE_PIN_PROFILE is ignored\n", __func__);
+            if (getenv("LLAMA_MOE_PIN_PROFILE") != nullptr || getenv("LLAMA_MOE_PIN_COUNTS") != nullptr) {
+                LLAMA_LOG_WARN("%s: LLAMA_MOE_PIN_ONLINE is set, LLAMA_MOE_PIN_PROFILE and LLAMA_MOE_PIN_COUNTS are ignored\n", __func__);
             }
-            online_use = empty_use();
-            for (size_t il = 0; il < layers.size() && online_layer < 0; ++il) {
-                if (layers[il].ig >= 0 && groups[layers[il].ig].host) {
-                    online_layer = (int32_t) il;
-                }
-            }
+            online_use   = empty_use();
+            online_layer = first_host_layer();
             LLAMA_LOG_INFO("%s: pinning nothing until %lld small batches have run, then the experts they selected most\n", __func__, (long long) online_n);
             return;
         }
 
-        // LLAMA_MOE_PIN_PROFILE=<trace in the LLAMA_MOE_CACHE_TRACE format>: pin the experts it selects most instead of whole tensors in address order
-        if (const char * env = getenv("LLAMA_MOE_PIN_PROFILE")) {
-            std::vector<std::pair<uintptr_t, uintptr_t>> by_use = ranges_by_use(env);
-            if (!by_use.empty()) {
-                merged = std::move(by_use);
+        // LLAMA_MOE_PIN_COUNTS=<file>: pin the experts that the earlier runs selected most, and add the selections of this run to the file
+        std::vector<std::pair<uintptr_t, uintptr_t>> by_use;
+        if (const char * env = getenv("LLAMA_MOE_PIN_COUNTS")) {
+            counts_path  = env;
+            counts_layer = first_host_layer();
+            if (read_counts()) {
+                by_use = ranges_by_count(counts_use);
             }
+        }
+
+        // LLAMA_MOE_PIN_PROFILE=<trace in the LLAMA_MOE_CACHE_TRACE format>: pin the experts it selects most instead of whole tensors in address order
+        if (const char * env = getenv("LLAMA_MOE_PIN_PROFILE"); env != nullptr && by_use.empty()) {
+            by_use = ranges_by_use(env);
+        }
+        if (!by_use.empty()) {
+            merged = std::move(by_use);
         }
 
         register_ranges(merged);
@@ -2203,6 +2218,109 @@ struct llama_moe_cache::impl {
                 use[e]++;
             }
         }
+    }
+
+    // LLAMA_MOE_PIN_COUNTS: count the selections of a small batch; a pass is one small batch through all the layers
+    void count_selections(int32_t il, const std::vector<int32_t> & sel) {
+        if (il == counts_layer) {
+            if (counts_passes > 0 && counts_passes % counts_every == 0) {
+                write_counts();
+            }
+            counts_passes++;
+        }
+        auto & use = counts_use[il];
+        for (int32_t e : sel) {
+            if (e >= 0 && e < (int32_t) use.size()) {
+                use[e]++;
+            }
+        }
+    }
+
+    // bytes of one expert of a layer in all its tensors: a counts file of another model or quantization does not match
+    size_t expert_bytes(size_t il) const {
+        size_t n = 0;
+        for (const ggml_tensor * t : layers[il].experts) {
+            n += t->nb[2];
+        }
+        return n;
+    }
+
+    // read counts_use from counts_path; false, with zero counts, if there is no file, no selection in it, or a layer that this model does not have
+    // one line per layer: layer, experts, bytes per expert, then the count of each expert
+    bool read_counts() {
+        counts_use = empty_use();
+
+        std::ifstream in(counts_path);
+        if (!in) {
+            LLAMA_LOG_INFO("%s: no MoE pin counts in '%s' yet\n", __func__, counts_path.c_str());
+            return false;
+        }
+        std::string magic;
+        int version = 0;
+        in >> magic >> version;
+        bool ok = in && magic == "moe-pin-counts" && version == 1;
+        size_t n_sel = 0;
+        long long il, n, bytes;
+        while (ok && in >> il >> n >> bytes) {
+            ok = il >= 0 && il < (long long) counts_use.size() && n > 0 && n == (long long) counts_use[il].size() && bytes == (long long) expert_bytes(il);
+            for (long long e = 0; ok && e < n; ++e) {
+                long long c = -1;
+                in >> c;
+                ok = in && c >= 0;
+                if (ok) {
+                    counts_use[il][e] = c;
+                    n_sel += c;
+                }
+            }
+        }
+        if (!ok || !in.eof() || n_sel == 0) {
+            LLAMA_LOG_WARN("%s: the MoE pin counts in '%s' are not of this model, starting from zero\n", __func__, counts_path.c_str());
+            counts_use = empty_use();
+            return false;
+        }
+        LLAMA_LOG_INFO("%s: pinning the experts most selected in '%s' first (%zu selections)\n", __func__, counts_path.c_str(), n_sel);
+        return true;
+    }
+
+    // write counts_use to counts_path through a temporary file, so that a kill leaves the last whole file
+    void write_counts() {
+        const std::string tmp = counts_path + ".tmp";
+        bool ok = false;
+        if (FILE * f = fopen(tmp.c_str(), "w")) {
+            fprintf(f, "moe-pin-counts 1\n");
+            for (size_t il = 0; il < counts_use.size(); ++il) {
+                if (counts_use[il].empty()) {
+                    continue;
+                }
+                fprintf(f, "%zu %zu %zu", il, counts_use[il].size(), expert_bytes(il));
+                for (int64_t c : counts_use[il]) {
+                    fprintf(f, " %lld", (long long) c);
+                }
+                fputc('\n', f);
+            }
+            ok = ferror(f) == 0;
+            ok = fclose(f) == 0 && ok;
+        }
+        std::error_code ec;
+        if (ok) {
+            std::filesystem::rename(tmp, counts_path, ec);
+        }
+        if (!ok || ec) {
+            LLAMA_LOG_WARN("%s: failed to write the MoE pin counts to '%s', they are not saved in this run\n", __func__, counts_path.c_str());
+            counts_path.clear();
+            return;
+        }
+        LLAMA_LOG_DEBUG("%s: saved the MoE pin counts of %lld small batches of this run\n", __func__, (long long) counts_passes);
+    }
+
+    // first cached layer with host experts, -1 if none
+    int32_t first_host_layer() const {
+        for (size_t il = 0; il < layers.size(); ++il) {
+            if (layers[il].ig >= 0 && groups[layers[il].ig].host) {
+                return (int32_t) il;
+            }
+        }
+        return -1;
     }
 
     // a zero count per expert of each cached layer
@@ -2369,6 +2487,9 @@ struct llama_moe_cache::impl {
         }
         if (trace_bin != nullptr) {
             fclose(trace_bin);
+        }
+        if (!counts_path.empty() && counts_passes > 0) {
+            write_counts();
         }
         if (!copy_log_path.empty()) {
             FILE * f = fopen(copy_log_path.c_str(), "w");
@@ -2657,6 +2778,9 @@ struct llama_moe_cache::impl {
 
         if (online_n > 0 && ids.size() <= (size_t) 8*n_expert_used) {
             pin_online(il, ids);
+        }
+        if (!counts_path.empty() && ids.size() <= (size_t) 8*n_expert_used) {
+            count_selections(il, ids);
         }
 
         // part of the misses is computed on the CPU once the cache is full, the carry keeps the share right on average

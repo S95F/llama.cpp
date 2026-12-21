@@ -3,7 +3,93 @@
 Unresolved questions, missing evidence, and what it would take to settle each.
 Ordered by value, not by age. Q11 to Q14 are new from EXP-0004, Q15 to Q17 from
 EXP-0005, Q18 and Q19 from EXP-0006, Q20 from the 2026-11-01 merge check, Q21
-from EXP-0007, Q22 from EXP-0008, Q23 from EXP-0009, Q24 to Q27 from EXP-0010.
+from EXP-0007, Q22 from EXP-0008, Q23 from EXP-0009, Q24 to Q27 from EXP-0010,
+Q28 and Q29 from EXP-0011, Q30 from EXP-0012, Q31 from EXP-0013.
+
+## Q29 - How much of a pinning profile's gain holds on another session? SETTLED IN PART
+
+**EXP-0012, for a second synthetic session: 0.7 to 0.9 of it.** With the
+profile of session 2 (another task on other files, same fixed prompt and
+generator) B8 generates 4.4% faster per token than with the default pinning
+(4.8% with a third launch), with its own profile 5.6% (5.9%), with a profile
+of prose 1.8% (1.9%). The profiles pin experts that take 79.3, 81.9 and
+52.9% of B8's small-batch selections (the default: 41.8% of the bytes), and
+the gains follow that order.
+
+**EXP-0013:** the server can keep the profile itself
+(`LLAMA_MOE_PIN_COUNTS`), and the counts of session 2 give what its trace
+gives: -4.7% against -4.4% on B8.
+
+**Still to settle:** a profile of real Codey work. With the variable set for
+Codey (the user's decision), the counts file after some days of use is that
+profile: one launch of B8 on a copy of it gives its gain, and
+`EXP-0012/coverage.py` with a reader of the counts format gives its coverage
+on B8 offline. Whether the coverage gives the gain as a number and not only
+an order needs references closer than a day's 4.9%; at night they were 1.1%
+apart (EXP-0013).
+
+**Why it matters:** it is the one setting found on B8 that gives more than
+the day's spread without taking GPU memory, and it costs Codey one variable
+and a file (or nothing, with R32).
+
+## Q31 - Is the new build as fast as the deploy binary with the variable unset?
+
+**New, from EXP-0013, weak.** One launch of Codey's deploy binary generated
+0.8% faster per token and read 1.2% faster than the mean of four references
+of the new build (the same source plus the `LLAMA_MOE_PIN_COUNTS` patch,
+built five days later), and was under the fastest of them by 0.2% and 0.5%.
+The references differ by 1.1% and 1.9%. With the variable unset the patch
+adds one test of an empty string per expert copy (level 2), which is not
+0.8% of a token; a difference between two builds could be. With equal
+builds, one launch of five is the fastest one time in five.
+
+**To settle:** four launches each of `deploy*` and `ref*`, interleaved and
+mirrored (`EXP-0013/run.sh`), at night. That shows a difference of 1%.
+
+**Why it matters:** it decides whether the patch is free when it is off.
+With the counts on, the new build generated 3.9% faster than the deploy
+launch either way.
+
+## Q30 - Does the set of pinned experts change the read time?
+
+**New, from EXP-0012, weak.** With the profile of prose B8 read 2.1 to 3.9%
+faster than the references around it in each of three launches (-5.0% by the
+experiment's rule), while the two coding profiles read as the default does
+(+1.1% each). It was not predicted, the uploaded bytes are the same, and the
+references differ by 7.6% in reading that day. A read of 81 to 1,148 tokens
+uses a part of each layer's experts, so which of them are pinned could
+matter; the profile counts batches of 8 tokens or fewer only, and the trace
+does not log batches above 32 tokens.
+
+**To settle:** log the experts of the batches above 32 tokens (the trace, or
+a count by pinned and pageable bytes in the cache's totals), then the share
+of read bytes that come from pinned memory under each profile; and four
+launches each of `prose*` and `ref*` in a quiet hour.
+
+**Why it matters:** reading is 47% of a session. If the pinned set moves it,
+the profile should count read batches too.
+
+## Q28 - Can the server have the card that the desktop holds?
+
+**New, from EXP-0011.** Other programs have 2,381 MiB committed on the card,
+1,540 of it the `dwm` of the user's Remote Desktop session, and the server's
+own query finds 0.3 GiB free (Finding 18). 512 MiB more would be worth 6 to
+7% of generation as cache or 10 to 14% of reading as `-ub 4096`, and a
+drawing desktop costs a request 6 to 30% of its reading. The
+machine has a second adapter, the processor's Radeon, with 39 to 67 MiB in
+use.
+
+**To settle** (each needs the user; none was tried): what the session's `dwm`
+holds and whether it shrinks with fewer or smaller windows; whether Remote
+Desktop sessions can compose without the hardware adapter (the policy "Use
+hardware graphics adapters for all Remote Desktop Services sessions"); the
+Windows graphics preference of `codey-gui.exe` set to the Radeon; the display
+cable on the board's output. Judge each by the server's query at exit (free
+MiB), the committed counters, and B8 with the window drawing.
+
+**Why it matters:** it is the only lever found that gives the cache and the
+batch more memory at once, and it removes the disturbance that EXP-0011 had
+to measure around.
 
 ## Q24 - Where does the time of a read batch go?
 
@@ -12,6 +98,10 @@ GiB and takes 1.2 to 2.5 s, and its time follows the bytes (Finding 16). But
 no read has a timeline: whether the uploads overlap the compute here as little
 as in decode (Finding 4), how the bytes split between the 42% of experts that
 are registered and the pageable rest, and how much is staging and faults.
+
+**From EXP-0011:** one batch of 4,096 tokens takes 3.2 to 3.6 s and two of
+2,048 take 4.9 s, with 40% fewer bytes over the long reads. So most of what a
+second batch costs is its upload, as Finding 16's slope says.
 
 **To settle:** B7's trace on one server request of 300 tokens and one of 2,048
 (the `words` arm's requests are short enough), with the copy log. Then the
@@ -29,12 +119,17 @@ faults per session, and its prompt cache grew to 3.8 GiB of saves that mostly
 cannot be used again (Finding 17). The times repeated within 1.6%, so the
 state was steady, but no arm ran with more RAM.
 
-**To settle:** B8 with `--cache-ram 2048` (and 1024), and once with other
-programs closed: the read and generation totals, the hard-fault input, and
-whether the two restores that matter still happen.
+**In part, from EXP-0011.** `--cache-ram 2048` keeps both restores, lowers
+the private bytes by 1.8 GiB and changes no time (-2.7%, +2.8% and 0% in
+three contrasts); the median available RAM stays where it was (+124 MiB),
+because the experts' pages take what is freed. 2.3 GiB more pinned experts
+(`LLAMA_MOE_PIN_MIB=10240`) make reads 5.0% and generation 4.8% slower with
+three times the hard-fault input. So RAM is short enough that pinning more
+hurts, and not so short that 1.8 GiB more changes a session of this length.
 
-**Why it matters:** it is a change to Codey's server arguments, not to code,
-and it decides whether more experts can be pinned (R25).
+**Still open:** a session several times as long (B8 reached 3.8 GiB of the
+prompt cache's default limit of 8,192 MiB), and one with the other programs
+closed.
 
 ## Q26 - What is the 8.1 GiB of private bytes after the load?
 
@@ -44,6 +139,12 @@ experts are registered then, but read-only over a read-only mapping, which
 should not make private copies. Whether this is commit behind the 6.4 GiB of
 dedicated GPU memory, host buffers, or something that takes RAM from the
 experts is not known.
+
+**In part, from EXP-0011.** It is not the registration: 8,079 to 8,105 MiB
+with 7,842 MiB registered and 8,101 with 10,162. It follows the GPU memory:
+8,881 to 8,905 MiB with a compute buffer 512 MiB larger on the card and 256
+MiB larger on the host, 8,365 to 8,388 with that and a cache 512 MiB smaller.
+Level 4: Windows commits system memory behind a process's GPU allocations.
 
 **To settle:** private bytes and working set at each step of a load with
 registration off and on (`GGML_CUDA_REGISTER_HOST`), and with `-c` small.
@@ -58,9 +159,13 @@ prose. No trace of this traffic exists, and the cache
 is shared by the batches of 5 to 32 tokens and the 4-token tail of every
 read.
 
-**To settle:** a selection trace of one B8 session, replayed in `moe_sim.py`
-at 2,048, 3,072 and 4,096 MiB under each policy; and the hit rate of the
-tails against the generated tokens.
+**From EXP-0011:** 61.84% at 3,072 MiB and 57.56% at 2,560 MiB on the same
+requests (`-ub 4096`), 8.6 points per GiB there. A selection trace of one B8
+session now exists (`C:/nsys/exp0011/trace_b8.csv`, outside git).
+
+**To settle:** that trace replayed in `moe_sim.py` at 2,048, 2,560, 3,072 and
+4,096 MiB under each policy, checked against the two measured points; and the
+hit rate of the tails against the generated tokens.
 
 ## Q23 - Why do the hybrid's 1024-token runs at 2048 MiB spread so much?
 

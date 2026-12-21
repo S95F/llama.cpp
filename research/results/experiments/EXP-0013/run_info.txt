@@ -1,0 +1,24 @@
+== learn2 2026-12-21T04:58:08Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 1 %, 24.83 W, 836 MiB counts: C:/nsys/exp0013/counts_learn2.dat sha256 none
+   learn2 done 2026-12-21T05:07:45Z exit 0 gpu idle: 0 %, 31.40 W, 653 MiB
+== kill2 2026-12-21T05:07:45Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 26.34 W, 653 MiB counts: C:/nsys/exp0013/counts_kill2.dat sha256 none
+   kill2 killed pid 40840 2026-12-21T05:10:22Z replay exit 0 gpu idle: 0 %, 25.42 W, 653 MiB
+== ref_a 2026-12-21T05:11:13Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 24.10 W, 653 MiB
+   ref_a done 2026-12-21T05:18:57Z exit 0 gpu idle: 0 %, 33.56 W, 653 MiB
+== counts_a 2026-12-21T05:18:58Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 28.52 W, 653 MiB counts: C:/nsys/exp0013/counts_counts_a.dat sha256 76f0d22c1c81931c
+   counts_a done 2026-12-21T05:26:32Z exit 0 gpu idle: 0 %, 24.96 W, 653 MiB
+== prof_a 2026-12-21T05:26:33Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 24.88 W, 653 MiB profile: C:/nsys/exp0013/trace_learn2.csv sha256 aa79021023094228
+   prof_a done 2026-12-21T05:34:10Z exit 0 gpu idle: 0 %, 24.87 W, 804 MiB
+== ref_b 2026-12-21T05:34:10Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 24.93 W, 804 MiB
+   ref_b done 2026-12-21T05:41:50Z exit 0 gpu idle: 0 %, 32.11 W, 804 MiB
+== counts_b 2026-12-21T05:41:50Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 27.04 W, 804 MiB counts: C:/nsys/exp0013/counts_counts_b.dat sha256 76f0d22c1c81931c
+   counts_b done 2026-12-21T05:49:19Z exit 0 gpu idle: 0 %, 25.92 W, 804 MiB
+== deploy 2026-12-21T05:49:20Z server C:/code/llama.cpp-moe-bin/llama-server.exe 2026-12-15 09:13:13.703440200 -0700 gpu idle: 0 %, 24.81 W, 804 MiB
+   deploy done 2026-12-21T05:56:59Z exit 0 gpu idle: 0 %, 31.18 W, 804 MiB
+== ref_c 2026-12-21T05:56:59Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 28.21 W, 804 MiB
+   ref_c done 2026-12-21T06:04:41Z exit 0 gpu idle: 0 %, 30.90 W, 804 MiB
+== prof_b 2026-12-21T06:04:42Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 25.84 W, 804 MiB profile: C:/nsys/exp0013/trace_learn2.csv sha256 aa79021023094228
+   prof_b done 2026-12-21T06:12:10Z exit 0 gpu idle: 0 %, 25.82 W, 808 MiB
+== counts_c 2026-12-21T06:12:10Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 24.72 W, 808 MiB counts: C:/nsys/exp0013/counts_counts_c.dat sha256 76f0d22c1c81931c
+   counts_c done 2026-12-21T06:19:39Z exit 0 gpu idle: 0 %, 25.54 W, 804 MiB
+== ref_d 2026-12-21T06:19:39Z server C:/code/llama.cpp-fork/build/bin/llama-server.exe 2026-12-20 21:35:24.152629400 -0700 gpu idle: 0 %, 24.61 W, 804 MiB
+   ref_d done 2026-12-21T06:27:20Z exit 0 gpu idle: 0 %, 30.12 W, 804 MiB

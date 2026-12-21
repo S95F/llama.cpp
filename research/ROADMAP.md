@@ -4,8 +4,47 @@ Prioritized optimization opportunities. Reordered after every experiment, not
 followed blindly. Each item carries an estimate of gain, complexity, risk and
 cost, and names the evidence that motivates it.
 
-Last reprioritized: 2026-12-16, after EXP-0010: the Codey track comes first,
-in the order below. Priorities 1 to 4 keep their order of 2026-11-01 behind it.
+Last reprioritized: 2026-12-20, after EXP-0013: the Codey track comes first,
+in the order R32 for Codey (the user's decision) with Q31, R30 (Q28), R26,
+R27. Priorities 1 to 4 keep their order of 2026-11-01 behind it.
+
+**What EXP-0013 changed.** R32 is built and holds: with
+`LLAMA_MOE_PIN_COUNTS=<file>` the server counts the experts its small batches
+select, saves the counts while it runs (Codey kills its server, so nothing
+is written at exit) and pins by them at the next load. On another session's
+counts B8 generates 4.7% faster per token, as with a recorded trace (4.4%),
+at no cost that shows; the counts are exact and survive a hard kill (Finding
+21). The manual step of R31 is gone. What is left is the user's: the new
+build and the variable for Codey. One launch of the deploy binary was a
+little faster than every reference of the new build, which one launch cannot
+settle (Q31). At night four references were 1.1% apart, a quarter of the
+day's spread: effects under 3% should be measured then.
+
+**What EXP-0012 changed.** R31 holds: a pin profile recorded on another
+coding session makes B8 generate 4.4 to 4.8% faster per token, 0.7 to 0.9 of
+what the session's own profile gives (5.6 to 5.9%), and a profile of prose
+1.8 to 1.9%. Reads do not change, no GPU memory is taken, and no launch was
+slower than the default. It is the first gain on B8 above the day's spread
+that the card can carry, about 2% of a session. The coverage of a profile,
+computed from traces, ranks profiles before any launch (Finding 20). What is
+left is a profile of real work, which needs the user, and R32, which removes
+the manual step. By day the references were 4.9% apart with no window
+drawing, so B8 by day needs four references or more.
+
+**What EXP-0011 changed.** R25 is closed with nothing adopted for speed. No
+setting of Codey's server beats its present one by more than the day's
+spread, except `-ub 4096`, and that one needs 575 MiB of a card that has 0.3
+GiB free: it reads long prompts 23 to 29% faster with the display still and
+took 73% longer when a window repainted. Paid for out of the expert cache it
+is a wash (512 MiB of cache is 6 to 7% of generation). Of the decode wins of
+EXP-0005 to 0007 one carries over: the experts pinned by a profile of the
+session's own trace, 6.1% of generation in one launch (R31). The probed
+prefetch does nothing on a server, online pinning gives 1 to 4%, a larger
+pin cap makes it 5% slower (Findings 18 and 19). So the card's memory is the
+first lever (Q28: other programs have 2.4 GiB committed on it), then the
+profile, the tokens read again (R26) and the bytes of a batch (R27), which
+`-ub 4096` bounds from above: 40% fewer bytes over the long reads. B8 by day
+needs its references beside it.
 
 **What EXP-0010 changed.** B8, an agent session on the server Codey runs, is
 the first measurement in Codey's shape. Reading is 46.5 to 46.8% of the
@@ -205,7 +244,8 @@ not run unpinned or at 15000 MiB (R12b). KNOWLEDGE_BASE.md Finding 13.
 
 ## Codey track
 
-Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
+Judged on B8 (BENCHMARKS.md), against references run beside the arms
+(EXP-0011: by day one reference is not enough).
 
 ### R24 - Measure an agent session on Codey's server configuration (B8)
 
@@ -226,6 +266,44 @@ Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
 | Complexity | None for the arms. Adopted ones become Codey's arguments or user environment, then arguments in place of variables. |
 | Risk | RAM for (d), VRAM for (c): the card peaked at 7.5 to 7.6 of 8.19 GiB. B3 has no row at `-ub 4096`. |
 | Cost | Low: 8.5 minutes an arm. |
+| Status | **Done in EXP-0011: Reject** as a source of speed. (a) fails for the prefetch (-1.5%, noise) and holds for online pinning in one launch of three (1 to 4% of generation, 5 to 13 s more on the first read); a file profile of the session's own trace gives -6.1% in one quiet launch of two (R31). (b) keeps both restores and frees 1.8 GiB of private memory, but the available RAM does not rise and no time changes: `--cache-ram 2048` is proposed for Codey for memory only. (c) reads long prompts 23 to 29% faster and does not fit: 0 MiB free, a collapse when the desktop drew; with the cache cut by 512 MiB the sum is -0.9%. (d) is reversed: reads +5.0%, generation +4.8%. |
+
+### R30 - Give the server more of the card (Q28)
+
+| | |
+|---|---|
+| Motivated by | EXP-0011, Finding 18: 0.3 GiB of the card is free in Codey's configuration, other programs have 2,381 MiB committed on it (1,540 the `dwm` of the Remote Desktop session), and a repainting window costs a request 6 to 30% of its reading. 512 MiB is worth 6 to 7% of generation as cache or 10 to 14% of reading as `-ub 4096`. |
+| Hypothesis | Not fixed yet: it depends on what can move. With 600 MiB or more taken back, `-ub 4096` at the full cache holds its 6.6% with the desktop drawing; with 1.1 GiB, a cache of 3,584 MiB on top. |
+| Candidates | Remote Desktop sessions composed without the hardware adapter; `codey-gui.exe` on the processor's Radeon by its Windows graphics preference; the display on the board's output. All are the user's settings, none is a change to the fork. |
+| Falsifiable by | The server's query at exit (free MiB), the committed counters by process, and B8 with a window drawing through a whole launch. |
+| Risk | The desktop gets slower. Nothing here was tried. |
+| Cost | Low for the fork; it needs the user at the machine. |
+
+### R31 - Pin by a profile of a coding session (Q29)
+
+| | |
+|---|---|
+| Motivated by | EXP-0011, Finding 19: `LLAMA_MOE_PIN_PROFILE` with B8's own trace generates 6.1% faster per token (one quiet launch; reads unchanged, nothing lost at the start), where online pinning gets 1 to 4% and costs the first read. The profile was of the session it ran on. |
+| Hypothesis | A profile from a second session (`agent_session.py --seed 2`) keeps at least half of that on B8: generation 3% or more below references run beside it, in two launches, reads not more than 2% above. |
+| Falsifiable by | Two launches each of the own profile, the other session's profile and the reference, interleaved, on matched quiet requests. |
+| Expected gain | Up to 6% of generation, about 3% of a session (level 1 in sample, one launch). |
+| Complexity | None in the fork. For Codey: one variable in the server's environment and a profile file, then a profile of its real traffic (a trace of one session, which needs the user). |
+| Risk | Low. The profile is read at the load; B3 covers profile pinning. |
+| Cost | Low: a runner that takes a second session, 7 launches. |
+| Status | **Done in EXP-0012: Adopt** (measurement). Generation -4.4% per token with the other session's profile (-4.8% with a third launch; -1.4 to -7.6% by launch), -5.6% (-5.9%) with B8's own, -1.8% (-1.9%) with prose; reads +1.0%, +0.6%, -5.0%. Left: a trace of one real Codey session as the profile, and the variable in the server's environment; both need the user. |
+
+### R32 - The server keeps its own pin profile
+
+| | |
+|---|---|
+| Motivated by | EXP-0012, Finding 20: a profile of an earlier coding session gives 0.7 to 0.9 of the gain of the session's own, and Codey's server takes arguments and one inherited variable only. A trace file is 10 to 14 MB per session and has to be made by hand. |
+| Hypothesis | With the counts of small-batch selections written at exit and read at the next load, a second launch of B8 generates 3% or more faster per token than the default pinning and within 1.5 points of `LLAMA_MOE_PIN_PROFILE` with B8's trace, reads not more than 2% above. |
+| Falsifiable by | B8 twice on one profile file against `own*` and `ref*` of `EXP-0012/run.sh`, four references. |
+| Expected gain | 4 to 6% of generation, about 2% of a session (level 1 for a file profile). |
+| Complexity | Low to moderate: online pinning already counts selections; add a file of 10,240 counts beside the model or at a path from an argument, written at exit and merged with decay at the load. A server argument, since Codey passes arguments only. |
+| Risk | A profile of one kind of work pinned for another: prose's profile still did not lose to the default in three launches. A stale file after the model changes: key it by the model's size and expert shape. |
+| Cost | Moderate: a patch to `src/llama-moe-cache.cpp` and the argument parser, B3 for the new path, 8 launches. |
+| Status | **Done in EXP-0013: Adopt** (the patch). As built: a variable, `LLAMA_MOE_PIN_COUNTS`, not an argument; saved every 1,024 small batches and at teardown, not only at exit, because Codey stops its server with a hard kill; no decay; the file is checked by each layer's expert count and bytes. Generation -4.7% per token with the counts of session 2 (-4.2, -4.9, -4.9), -4.4% with session 2's trace as the profile, reads -0.3%. The comparison with B8's own trace named above was not run: the experiment fixed the comparison with the same session's trace instead (0.2 points apart). Left: the new build and the variable for Codey (the user's), Q31, and a decay if Codey's work turns out to shift (not justified yet). |
 
 ### R26 - Stop reading the same tokens again
 
@@ -245,7 +323,8 @@ Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
 |---|---|
 | Motivated by | EXP-0010, Finding 16: an append of one batch is 1.96 s and 12.0 GiB, and such appends are half of the reading. The cache cannot help (16% of the experts held, 58 to 92% needed). |
 | Hypothesis | Not fixed yet: Q24 first. A timeline of a 300-token and a 2,048-token read says how much of a batch is DMA, staging, faults and compute, and whether they overlap. |
-| Candidates | A larger pinned share (with R25's RAM); the next layer's experts uploaded while the current layer computes; the CPU for an expert that one or two tokens of the batch use. Each needs its bound from the timeline before any code. |
+| Bound | EXP-0011: `-ub 4096` uploads each layer's experts once for 4,096 tokens instead of twice: 40% fewer bytes and 23 to 29% less time over the long reads. That is what any way of not uploading an expert twice within one read can reach, and its price there was 575 MiB of compute buffer. The 54 appends of one batch (half of the reading) are not touched by it. |
+| Candidates | The next layer's experts uploaded while the current layer computes; the CPU for an expert that one or two tokens of the batch use; two ubatches of a long read taken through each MoE layer together, without the larger buffer for the rest of the graph. A larger pinned share is out (EXP-0011: +5% with 2.3 GiB more pinned). Each needs its bound from the timeline before any code. |
 | Cost | Low for the timeline (B7's method on two requests). |
 
 ### Behind these
@@ -253,8 +332,9 @@ Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
 - **R28 - The cold start.** The first read after a load took 17.5 to 35.5 s
   for 12,336 tokens (EXP-0010). R19, R21 and a warm-up request after the load.
 - **R29 - Generation in Codey's shape.** 61.89% hits at 3072 MiB and 227 MiB
-  uploaded per generated token (Q27 first: a trace of B8 traffic). Then R20
-  and R13, measured on B8.
+  uploaded per generated token (Q27 first: the trace of B8 traffic from
+  EXP-0011, replayed against its two measured points, 57.56% at 2,560 MiB and
+  61.84% at 3,072). Then R20 and R13, measured on B8.
 - **Codey's speed check** should read source text and report uploaded bytes
   (the server would need them in `timings`: a small part of R25's flags).
 - R23, R2b and R3 move behind all of these: a few tenths of a point of hit
@@ -291,7 +371,7 @@ Judged on B8 (BENCHMARKS.md), against EXP-0010's `rep1` and `rep2`.
 
 | | |
 |---|---|
-| Motivated by | EXP-0007: mode 2 won warm in both pinning orders and both rounds, but ran only pinned at the default cap on one prompt; the cold unpinned arms ran mode 1 only (-16.5%) |
+| Motivated by | EXP-0007: mode 2 won warm in both pinning orders and both rounds, but ran only pinned at the default cap on one prompt; the cold unpinned arms ran mode 1 only (-16.5%). EXP-0011: on Codey's server (3,072 MiB cache, the default pinning) mode 2 changes nothing (+0.2% and -1.5% of generation), so the default would not help Codey; what is left for it there is the cold start (R28). |
 | Hypothesis | Mode 2 is no slower than mode 1 cold and unpinned, and no slower than no prefetch anywhere (pageable warm, 15000 MiB, the story prompt), so it can be on by default whenever the cache is. |
 | Falsifiable by | Any arm where mode 2 is slower than no prefetch by more than 0.3 ms per token warm in both rounds, or slower than mode 1 cold. |
 | Expected gain | None new warm; it decides the default. Cold, unpinned, about mode 1's -12.9 ms per token over tokens 3-126 (pageable warm was not run: unknown, bounded by its slow-copy idle, 6.7 ms in EXP-0004). |

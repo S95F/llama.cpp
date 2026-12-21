@@ -4,17 +4,124 @@ Restart checkpoint. Read this first in every session.
 
 | | |
 |---|---|
-| Status | `COMPLETE` - iteration 10 complete; iteration 11 not started |
-| Iteration | 10 (EXP-0010) complete |
-| Experiment ID | EXP-0010 (R24: the agent session on Codey's server configuration, B8), **Adopt** (measurement, no code change) |
-| Phase | idle; the next `go` starts iteration 11 |
+| Status | `COMPLETE` - iteration 13 complete on 2026-12-20; iteration 14 not started. Iterations 11, 12 and 13 were committed on 2026-12-21, on the user's word |
+| Iteration | 13 (EXP-0013) complete |
+| Experiment ID | EXP-0013 (R32: the server keeps its own pin profile, `LLAMA_MOE_PIN_COUNTS`), **Adopt**; the new build and the variable proposed for Codey, not applied |
+| Phase | idle; the next `go` starts iteration 14. Open with the user: the new build and the variable for Codey |
 | Branch | `moe-gpu-optimize` |
-| Last code commit | the EXP-0009 commit (iteration 9), on `4b5f15c6a` (EXP-0008) |
+| Last code commit | the EXP-0013 commit (iteration 13: `LLAMA_MOE_PIN_COUNTS` in `src/llama-moe-cache.cpp`), on the EXP-0012 commit. Before it: the EXP-0009 commit (iteration 9) |
 | Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | rebuilt 2026-12-14 23:58 local from the EXP-0009 tree (the gated build plus one comment): `llama-bench` and `llama-completion` only. B8 ran Codey's deploy binary instead (`C:/code/llama.cpp-moe-bin/llama-server.exe`, `b1494-dd13a9889`); this tree's `llama-server.exe` is from 2026-10-31 |
-| Tree | clean after the EXP-0010 commit (scripts, results and docs; no llama.cpp file changed) |
+| Build | `llama.dll`, `llama-server` and `llama-completion` rebuilt 2026-12-20 21:35 local from the tree of the EXP-0013 commit before it was committed (`a3fffc31e` plus the patch; build 13361, MSVC 19.29); `llama-bench.exe` is from 2026-12-14 and loads the new `llama.dll`. Codey's deploy binary (`C:/code/llama.cpp-moe-bin/llama-server.exe`, `b1494-dd13a9889`) is unchanged and does not have the patch |
+| Tree | clean after the commits of EXP-0011, EXP-0012 and EXP-0013, one each on `a3fffc31e` (EXP-0010): the record and results of EXP-0011; those of EXP-0012 with `moe-bench/agent_session.py` (session 2); those of EXP-0013 with `src/llama-moe-cache.cpp` (`LLAMA_MOE_PIN_COUNTS`), `moe-bench/env.sh` and `moe-bench/check-correctness.sh` (two B3 rows). The shared files of `research/` for all three iterations are in the EXP-0013 commit |
 
 ## Last completed iteration
+
+**Iteration 13, EXP-0013, 2026-12-20: Adopt** R32, the patch.
+B3, a learning launch, a kill test and ten timed launches of B8 at night on a
+`llama-server` built from this tree. Nothing of Codey's was changed.
+
+- **`LLAMA_MOE_PIN_COUNTS=<file>`** (`src/llama-moe-cache.cpp`, 139 lines
+  added, 15 removed): the cache pins by the counts in the file at the load,
+  adds the selections of every batch of 8 tokens or fewer, and writes the
+  file every 1,024 such batches and at teardown through `<file>.tmp` and a
+  rename. A file whose layers do not match the model is not used. No decay.
+  Ignored with `LLAMA_MOE_PIN_ONLINE` and without `GGML_CUDA_REGISTER_HOST`.
+- **Why it saves while running (level 2):** Codey stops its server with a
+  hard kill (`C:/code/Codey/src/provider/serverproc.rs`: `taskkill /T /F`,
+  then `child.kill()`), so nothing written at exit is ever written.
+- **Exact, and safe under a kill (H1, H2):** after session 2 the file equals
+  its trace expert by expert (2,488,000 selections in 7,580 small batches).
+  A server killed with `taskkill /F` after 1,651 small batches left a whole
+  file with the first 1,024, and it loaded at the next start.
+- **The gain (H3, H4):** on the counts of session 2, B8 generates 4.7%
+  faster per token than the default pinning (-4.2, -4.9, -4.9%), as with the
+  trace of session 2 as the profile (-4.4%); reads -0.3%; reading and
+  generation together 2.6% shorter. References 1.1% apart (Finding 21).
+- **B3 24 of 24** with two new rows (H5).
+- **H6 fails by its rule:** the one launch of Codey's deploy binary was 0.2%
+  (generation) and 0.5% (reading) under the fastest of the four references
+  of the new build. One launch; not settled either way (Q31). Against that
+  launch the counts still generate 3.9% faster.
+- **Proposed to the user, not applied:** the new build in place of the
+  deploy binary and `LLAMA_MOE_PIN_COUNTS` in the user environment.
+- Deviations, all in the record: paused once at the game check (the user
+  said `go`); H2 judged by the trace because the server's log at `-lv 4`
+  has no debug line of the library; the kill fell in the second save
+  interval, not later; two checks on saved files and `others.py` were not
+  planned. `alpaca.exe` was running at 21:38 and at no launch from 21:58 on;
+  nothing here stopped it.
+- **New tools:** `EXP-0013/run.sh` (arms `ref*`, `counts*`, `prof*`,
+  `deploy*`, `learn2`, `kill2`), `check_counts.py`, `others.py`,
+  `compare.py`.
+
+## Earlier: iteration 12
+
+**Iteration 12, EXP-0012, 2026-12-16: Adopt** R31 as a measurement. 15
+launches of B8 on Codey's deploy binary by day (one to record a trace, nine
+planned, five added). No llama.cpp source file changed, and nothing of
+Codey's was changed.
+
+- **A pinning profile carries from one coding session to another.** With
+  `LLAMA_MOE_PIN_PROFILE` set to a trace of session 2 (another task on other
+  files), B8 generates 4.4% faster per token than with the default pinning
+  (4.8% with a third launch), against 5.6% (5.9%) with B8's own trace and
+  1.8% (1.9%) with a trace of prose. Reads are unchanged by the two coding
+  profiles; a session is about 2% shorter. H1 to H4 hold by their rules
+  (Finding 20).
+- **Coverage ranks profiles offline** (`EXP-0012/coverage.py`): the share of
+  a session's selections on experts the profile pins. 81.9, 79.3 and 52.9%
+  on B8 for the three profiles, 41.8% by default. The order held in every
+  reading; the rule's numbers are not shown to its 1.5 points, because the
+  references were 4.9% apart.
+- **Proposed to the user, not applied:** a profile of Codey's own traffic
+  (one session traced with `LLAMA_MOE_CACHE_TRACE`), then the variable in
+  the server's environment. R32 would make the server keep its own profile.
+- **The day's spread was twice EXP-0011's** with no window drawing: the
+  first four launches paged two to four times as much as the later ones,
+  cause not found. Deviations, all in the record: five launches added after
+  the first results, one of them spoiled when the user came back (a
+  compiler and the Codey window) and not repeated; three other readings of
+  the gains printed apart from the verdicts; a sampler of the processes'
+  memory added for the last block.
+- **New tools:** `agent_session.py --session 2 --seed 2` (session 1 keeps
+  B8's bytes), `EXP-0012/run.sh` (arms `ref*`, `own*`, `other*`, `prose*`,
+  `trace2`), `coverage.py`, `compare.py`.
+
+## Earlier: iteration 11
+
+**Iteration 11, EXP-0011, 2026-12-16: Reject** R25 as a source of speed. 20
+launches of B8 on Codey's deploy binary, one per setting, by day with the user
+at the machine. No llama.cpp file changed, and nothing of Codey's was changed.
+
+- **Nothing tested beats Codey's present settings by more than the day's
+  spread** (three quiet references: 1.9% for reads, 2.1% for generation),
+  except `-ub 4096`, which the card cannot carry.
+- **`-ub 4096`** reads long prompts 23 to 29% faster (40% fewer bytes) and
+  takes 575 MiB more of a card that has 0.3 GiB free. With the display still
+  the session is 2.9 to 6.6% shorter; when the Codey window repainted, file
+  pages took 32 to 83 s instead of 6.5. With the expert cache cut to 2,560
+  MiB to pay for it: hit rate 57.56% against 61.84%, generation +6.3%, the sum
+  -0.9% (Finding 18).
+- **Of the decode wins one carries over** (Finding 19): the experts pinned by
+  a profile of the session's own trace, generation -6.1% in one quiet launch
+  (in sample; R31 tests another session's profile). The probed prefetch -1.5%
+  (noise); online pinning 1 to 4% of generation for 5 to 13 s more on the
+  first read; a pin cap of 10,240 MiB reads +5.0% and generation +4.8%.
+- **`--cache-ram 2048`** keeps both restores and 1.8 GiB less private memory,
+  with no change in time: proposed to the user for Codey's server arguments,
+  not applied.
+- **The desktop is in every measurement by day.** A repainting Codey window
+  costs a request 6 to 30% of its reading at the usual settings. The plan's baseline (first
+  and last launch) broke on it; the baseline became three later quiet
+  references, and `compare.py` also compares on undisturbed requests. Other
+  programs have 2.4 GiB committed on the card (Q28).
+- Deviations, all in the record: nine unplanned launches (three more
+  references, three repeats, three combinations), `combo` run on judgment, a
+  leftover `nvidia-smi -l 2` beside the first six launches.
+- **New tools:** `EXP-0011/run.sh` (arms with the desktop's GPU use and the
+  memory logged beside them) and `compare.py`.
+
+## Earlier: iteration 10
 
 **Iteration 10, EXP-0010, 2026-12-15 to 16: Adopt** R24, a measurement: B8,
 an agent session of 65 requests replayed on the server Codey runs (its deploy
@@ -256,22 +363,39 @@ ENVIRONMENT.md.
 
 ## Exact next action on `go`
 
-Choose iteration 11 from ROADMAP's Codey track, judged on B8 against
-EXP-0010's `rep1` and `rep2`:
+Choose iteration 14 from ROADMAP's Codey track, judged on B8 against
+references run beside the arms (`EXP-0013/run.sh ref<n>`, `compare.py`),
+four references or more, at night if the effect is under 3%:
 
-- **R25 (no new code, recommended first):** arms of B8, one launch each,
-  8.5 minutes: `LLAMA_MOE_PREFETCH=2`; `LLAMA_MOE_PIN_ONLINE=64`;
-  `--cache-ram 2048`; `-b 4096 -ub 4096`; then a larger `LLAMA_MOE_PIN_MIB`
-  with the smaller prompt cache. `run.sh` needs an arm per setting (it passes
-  extra arguments after the arm's name; variables go in front of `run`).
-  Fix the hypotheses first (ROADMAP has them).
+- **R32 for Codey (the user's decision, ask first):** the new build copied
+  to `C:/code/llama.cpp-moe-bin` (keep the present binaries beside it), and
+  `LLAMA_MOE_PIN_COUNTS=<file>` in the user environment. Neither is done.
+  The first server start then pins as today; the gain starts at the second.
+- **Q31 (70 minutes, no user needed):** four launches each of `deploy*` and
+  `ref*`, interleaved and mirrored, at night: is the new build as fast as
+  the deploy binary with the variable unset.
+- **Q29's last step:** after some days of Codey with the variable set, the
+  counts file is a profile of real work. A launch of B8 on a copy of it
+  gives its gain; `EXP-0012/coverage.py` needs a reader of the counts
+  format to give its coverage offline.
+- **Q28 / R30 (needs the user, may be the largest):** what of the card the
+  desktop can give back. Ask the user which of these they will try: Remote
+  Desktop without the hardware adapter, `codey-gui.exe` on the Radeon, the
+  display on the board's output. Then the server's query at exit, the
+  committed counters, and B8 with a window drawing: `-ub 4096` at the full
+  cache, and a larger cache.
+- **R26 (a) (if the user wants code now):** the tool history
+  after the conversation instead of at the end of the system text: 18 s of
+  B8's 212 s of reading and a 20 s wait per turn in use. It is a Codey change;
+  `agent_session.py` can give that shape of the session first. (b) is a small
+  server patch (about 7 s).
 - **Q24 (cheap, decides R27):** B7's trace on two server requests, 300 and
   2,048 tokens of source text, with the copy log.
-- **R26:** (a) and (c) are Codey changes; `agent_session.py` can give both
-  shapes of the session to measure them before Codey changes. (b) is a small
-  server patch.
+- **Q27 (offline, no GPU):** `C:/nsys/exp0011/trace_b8.csv` in `moe_sim.py`
+  at 2,048 to 4,096 MiB, against 57.56% at 2,560 and 61.84% at 3,072.
 - Before any arm: `nvidia-smi` for a few seconds and the GPU engines by
-  process (ENVIRONMENT.md: `alpaca.exe`), no game, Codey's server stopped.
+  process (ENVIRONMENT.md: `alpaca.exe`, `codey-gui.exe`), no game, Codey's
+  server stopped, and no sampler left from the check (`tasklist`).
 - To test a change to the fork on B8, build `llama-server` in this tree
   first (`--target llama-server`) and pass `SERVER=build/bin/llama-server.exe`.
 
@@ -315,7 +439,7 @@ llama-bench rep checks (now with `GGML_CUDA_REGISTER_HOST` set explicitly).
 
 ## Pending benchmark commands
 
-None queued. `research/results/experiments/EXP-0010/run.sh [arm ...]` runs B8 (arms `rep*`, `lv4`, `lv4b`, `words`; it never overwrites an arm), `summarize.py` compares arms and `batches.py` gives batch times and uploads per request. `research/results/experiments/EXP-0009/gate.sh` runs B1 on the
+None queued. `research/results/experiments/EXP-0013/run.sh [arm ...]` runs B8 on a server built from this tree (`SERVER` to change it; arms `ref*`, `counts*` on a copy of the seed counts, `prof*` with session 2's trace, `deploy*` on Codey's binary; `learn2` records session 2's counts and trace, `kill2` kills the server after 25 requests; it never overwrites an arm) and logs the 3D engine of every process beside it; `compare.py <arms>` gives EXP-0011's tables and the verdicts, `check_counts.py <counts> <trace> [--passes N] [--minus <counts>]` compares a counts file with a trace, `others.py <arms>` lists the other programs on the 3D engine. `research/results/experiments/EXP-0012/run.sh [arm ...]` runs B8 with a pin profile (arms `ref*`, `own*`, `other*`, `prose*`; `trace2` records session 2; it never overwrites an arm) and logs the processes above 500 MiB beside it; `compare.py [--base=<refs>] <arms>` gives EXP-0011's tables, the verdicts and three other readings, `coverage.py` the coverage of each profile. `research/results/experiments/EXP-0011/run.sh [arm ...]` runs B8 with `-lv 4` and the samplers (arms `ref*`, `pf2*`, `online64*`, `ram2048`, `pin10240`, `ub4096`, `ub4096c` with `UB_CACHE_CUT`, `trace`, `profile`, `combo*` with `COMBO_ENV` and `COMBO_ARGS`; it never overwrites an arm) and `compare.py --base=<refs> <arms>` compares them. `research/results/experiments/EXP-0010/run.sh [arm ...]` runs B8 (arms `rep*`, `lv4`, `lv4b`, `words`; it never overwrites an arm), `summarize.py` compares arms and `batches.py` gives batch times and uploads per request. `research/results/experiments/EXP-0009/gate.sh` runs B1 on the
 four prompts with selection traces and checks every group against its policy
 (`decompose.py`), then B3 and the tests; `EXP-0009/bench.sh` is the decode A/B
 of two policies (B2 and 1024-token runs). `research/results/experiments/EXP-0008/runs.sh` is the light

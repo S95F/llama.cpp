@@ -1,0 +1,2 @@
+0.02.725.532 I read_counts: pinning the experts most selected in 'C:/nsys/exp0013/counts_kill2_load.dat' first (344216 selections)
+0.03.378.152 I register_ranges: registered 7942.68 MiB of host experts as pinned memory (10817.79 MiB left pageable) in 7389 ranges, 0.00 MiB refused

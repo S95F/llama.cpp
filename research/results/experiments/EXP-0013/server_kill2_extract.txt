@@ -1,0 +1,528 @@
+0.00.169.202 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.629.171 I common_params_fit_impl: projected to use 6210 MiB of device memory vs. 7075 MiB of free device memory
+0.00.629.179 I common_params_fit_impl: cannot meet free memory target of 1024 MiB, need to reduce device memory by 159 MiB
+0.00.629.180 I common_params_fit_impl: context size set by user to 49152 -> no change
+0.03.207.344 I llama_context: n_batch               = 2048
+0.03.207.344 I llama_context: n_ubatch              = 2048
+0.03.299.259 I impl:      CUDA0 MoE cache size =  3068.23 MiB for 18760.00 MiB of host experts, 0% of the misses on the CPU
+0.03.299.266 I impl: 36 layers, q5_K:  1508 slots (16.4%, 5.2 tokens worth)
+0.03.299.266 I impl: 36 layers, policy classlru (1508 slots, 288 experts per token)
+0.03.299.268 I impl:  1 layers, q6_K:    40 slots (15.6%, 5.0 tokens worth)
+0.03.299.268 I impl:  1 layers, policy classlru (40 slots, 8 experts per token)
+0.03.299.270 I impl:  3 layers, q6_K:   124 slots (16.1%, 5.2 tokens worth)
+0.03.299.271 I impl:  3 layers, policy classlru (124 slots, 24 experts per token)
+0.03.299.307 I impl: env LLAMA_MOE_CACHE_POLICY=- LLAMA_MOE_CACHE_SAMPLE=- LLAMA_MOE_CACHE_DIST=- LLAMA_MOE_CACHE_SLRU_RAMP=- LLAMA_MOE_CACHE_DIRECT_IO=- LLAMA_MOE_CACHE_IN_GRAPH=- LLAMA_MOE_PREFETCH=- LLAMA_MOE_PIN_MIB=- LLAMA_MOE_PIN_PROFILE=- LLAMA_MOE_PIN_ONLINE=- LLAMA_MOE_PIN_COUNTS=C:/nsys/exp0013/counts_kill2.dat LLAMA_MOE_CACHE_LOG=1000 LLAMA_MOE_CACHE_TRACE=C:/nsys/exp0013/trace_kill2.cs
+0.03.303.384 I read_counts: no MoE pin counts in 'C:/nsys/exp0013/counts_kill2.dat' yet
+0.03.305.349 I register_ranges: registered 7842.20 MiB of host experts as pinned memory (10918.27 MiB left pageable) in 50 ranges, 0.00 MiB refused
+0.03.305.381 I impl: 10.66 GiB of unpinned mmap'd host experts, 13.04 GiB of memory available, direct I/O off
+0.03.334.128 I sched_reserve:      CUDA0 compute buffer size =   768.02 MiB
+0.03.334.133 I sched_reserve:  CUDA_Host compute buffer size =   256.09 MiB
+0.04.722.747 I srv    load_model: speculative decoding will use checkpoints
+0.04.723.366 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.04.723.368 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.04.723.369 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+0.04.723.533 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+0.07.005.460 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.005.461 I srv  update_promp: updating prompt cache
+0.07.005.470 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 49152 tokens, 8589934592 est)
+0.07.005.471 I srv  update_promp: prompt cache update took 0.01 ms
+0.21.178.909 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 10287, pos_max = 10287, n_tokens = 10288, size = 62.813 MiB)
+0.23.648.547 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 12331, pos_max = 12331, n_tokens = 12332, size = 62.813 MiB)
+0.24.874.617 I llama_moe_cache: stats after 1000 slot-map copies:
+0.24.874.627 I llama_moe_cache: ubatch <= 8: hits = 4597, misses = 4518 (0 on the CPU), hit rate = 50.43%, uploaded = 8306.70 MiB
+0.24.874.628 I llama_moe_cache: large batches: 20259 experts copied from the cache, 12350.98 MiB
+0.24.874.628 I llama_moe_cache: large batches: 28197 uploads of uncached experts, 99817.76 MiB
+0.25.978.069 I llama_moe_cache: stats after 2000 slot-map copies:
+0.25.978.081 I llama_moe_cache: ubatch <= 8: hits = 9217, misses = 7898 (0 on the CPU), hit rate = 53.85%, uploaded = 14511.40 MiB
+0.25.978.082 I llama_moe_cache: large batches: 20259 experts copied from the cache, 12350.98 MiB
+0.25.978.083 I llama_moe_cache: large batches: 28197 uploads of uncached experts, 99817.76 MiB
+0.26.549.951 I slot print_timing: id  0 | task 0 | prompt eval time =   16840.24 ms / 12336 tokens (    1.37 ms per token,   732.53 tokens per second)
+0.26.549.956 I slot print_timing: id  0 | task 0 |        eval time =    2704.16 ms /    64 tokens (   42.92 ms per token,    23.30 tokens per second)
+0.26.584.821 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 12399, t_last = 26489734
+0.26.584.822 I srv  update_promp: updating prompt cache
+0.26.610.736 I slot  prompt_save: id  0 | task -1 | prompt cache save took 25.91 ms
+0.26.610.744 I srv        update:  - cache state: 1 prompts, 256.833 MiB (limits: 8192.000 MiB, 49152 tokens, 395480 est)
+0.26.610.746 I srv        update:    - prompt 000002280F97FD40:   12399 tokens, checkpoints:  2,   256.833 MiB
+0.26.610.747 I srv  update_promp: prompt cache update took 25.92 ms
+0.26.611.103 I slot  operator (): id  0 | task 72 | erased invalidated context checkpoint (pos_min = 10287, pos_max = 10287, n_tokens = 10288, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+0.26.611.104 I slot  operator (): id  0 | task 72 | erased invalidated context checkpoint (pos_min = 12331, pos_max = 12331, n_tokens = 12332, n_swa = 0, pos_next = 0, size = 62.813 MiB)
+0.31.052.497 I slot create_check: id  0 | task 72 | created context checkpoint 1 of 32 (pos_min = 3666, pos_max = 3666, n_tokens = 3667, size = 62.813 MiB)
+0.33.377.520 I slot create_check: id  0 | task 72 | created context checkpoint 2 of 32 (pos_min = 5657, pos_max = 5657, n_tokens = 5658, size = 62.813 MiB)
+0.34.111.627 I slot create_check: id  0 | task 72 | created context checkpoint 3 of 32 (pos_min = 5710, pos_max = 5710, n_tokens = 5711, size = 62.813 MiB)
+0.34.618.618 I llama_moe_cache: stats after 3000 slot-map copies:
+0.34.618.626 I llama_moe_cache: ubatch <= 8: hits = 14327, misses = 11057 (0 on the CPU), hit rate = 56.44%, uploaded = 20322.30 MiB
+0.34.618.629 I llama_moe_cache: large batches: 36531 experts copied from the cache, 22272.27 MiB
+0.34.618.630 I llama_moe_cache: large batches: 51384 uploads of uncached experts, 147995.83 MiB
+0.35.557.998 I llama_moe_cache: stats after 4000 slot-map copies:
+0.35.558.008 I llama_moe_cache: ubatch <= 8: hits = 19726, misses = 13658 (0 on the CPU), hit rate = 59.09%, uploaded = 25114.56 MiB
+0.35.558.011 I llama_moe_cache: large batches: 36531 experts copied from the cache, 22272.27 MiB
+0.35.558.012 I llama_moe_cache: large batches: 51384 uploads of uncached experts, 147995.83 MiB
+0.36.477.251 I slot print_timing: id  0 | task 72 | prompt eval time =    7619.15 ms /  5715 tokens (    1.33 ms per token,   750.08 tokens per second)
+0.36.477.256 I slot print_timing: id  0 | task 72 |        eval time =    2246.99 ms /    57 tokens (   40.12 ms per token,    24.92 tokens per second)
+0.36.500.661 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.881 (> 0.100 thold), f_keep = 0.990
+0.36.501.014 I srv   operator (): checking checkpoint with [5710, 5710] against 5716...
+0.36.509.741 I slot  operator (): id  0 | task 134 | restored context checkpoint (pos_min = 5710, pos_max = 5710, n_tokens = 5711, n_past = 5711, size = 62.813 MiB)
+0.36.509.778 I slot create_check: id  0 | task 134 | superseding context checkpoint at n_tokens = 5711
+0.36.525.035 I slot create_check: id  0 | task 134 | created context checkpoint 3 of 32 (pos_min = 5710, pos_max = 5710, n_tokens = 5711, size = 62.813 MiB)
+0.38.480.784 I slot create_check: id  0 | task 134 | created context checkpoint 4 of 32 (pos_min = 6486, pos_max = 6486, n_tokens = 6487, size = 62.813 MiB)
+0.38.604.984 I llama_moe_cache: stats after 5000 slot-map copies:
+0.38.604.993 I llama_moe_cache: ubatch <= 8: hits = 25078, misses = 16644 (0 on the CPU), hit rate = 60.11%, uploaded = 30598.17 MiB
+0.38.604.994 I llama_moe_cache: large batches: 41409 experts copied from the cache, 25245.33 MiB
+0.38.604.995 I llama_moe_cache: large batches: 57783 uploads of uncached experts, 161392.04 MiB
+0.39.434.474 I llama_moe_cache: stats after 6000 slot-map copies:
+0.39.434.483 I llama_moe_cache: ubatch <= 8: hits = 30887, misses = 18835 (0 on the CPU), hit rate = 62.12%, uploaded = 34621.62 MiB
+0.39.434.484 I llama_moe_cache: large batches: 41409 experts copied from the cache, 25245.33 MiB
+0.39.434.485 I llama_moe_cache: large batches: 57783 uploads of uncached experts, 161392.04 MiB
+0.39.881.040 I slot print_timing: id  0 | task 134 | prompt eval time =    2074.93 ms /   780 tokens (    2.66 ms per token,   375.92 tokens per second)
+0.39.881.045 I slot print_timing: id  0 | task 134 |        eval time =    1305.07 ms /    39 tokens (   34.34 ms per token,    29.12 tokens per second)
+0.39.900.794 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.956 (> 0.100 thold), f_keep = 0.994
+0.39.901.151 I srv   operator (): checking checkpoint with [6486, 6486] against 6491...
+0.39.909.964 I slot  operator (): id  0 | task 175 | restored context checkpoint (pos_min = 6486, pos_max = 6486, n_tokens = 6487, n_past = 6487, size = 62.813 MiB)
+0.39.909.994 I slot create_check: id  0 | task 175 | superseding context checkpoint at n_tokens = 6487
+0.39.924.408 I slot create_check: id  0 | task 175 | created context checkpoint 4 of 32 (pos_min = 6486, pos_max = 6486, n_tokens = 6487, size = 62.813 MiB)
+0.41.576.171 I slot create_check: id  0 | task 175 | created context checkpoint 5 of 32 (pos_min = 6787, pos_max = 6787, n_tokens = 6788, size = 62.813 MiB)
+0.42.122.472 I llama_moe_cache: stats after 7000 slot-map copies:
+0.42.122.483 I llama_moe_cache: ubatch <= 8: hits = 36443, misses = 21689 (0 on the CPU), hit rate = 62.69%, uploaded = 39870.70 MiB
+0.42.122.484 I llama_moe_cache: large batches: 46194 experts copied from the cache, 28161.94 MiB
+0.42.122.485 I llama_moe_cache: large batches: 65424 uploads of uncached experts, 173314.55 MiB
+0.43.045.661 I llama_moe_cache: stats after 8000 slot-map copies:
+0.43.045.675 I llama_moe_cache: ubatch <= 8: hits = 41869, misses = 24263 (0 on the CPU), hit rate = 63.31%, uploaded = 44605.37 MiB
+0.43.045.677 I llama_moe_cache: large batches: 46194 experts copied from the cache, 28161.94 MiB
+0.43.045.678 I llama_moe_cache: large batches: 65424 uploads of uncached experts, 173314.55 MiB
+0.43.172.402 I slot print_timing: id  0 | task 175 | prompt eval time =    1782.55 ms /   305 tokens (    5.84 ms per token,   171.10 tokens per second)
+0.43.172.407 I slot print_timing: id  0 | task 175 |        eval time =    1488.68 ms /    41 tokens (   37.22 ms per token,    26.87 tokens per second)
+0.43.196.040 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.915 (> 0.100 thold), f_keep = 0.994
+0.43.196.397 I srv   operator (): checking checkpoint with [6787, 6787] against 6792...
+0.43.205.032 I slot  operator (): id  0 | task 218 | restored context checkpoint (pos_min = 6787, pos_max = 6787, n_tokens = 6788, n_past = 6788, size = 62.813 MiB)
+0.43.205.065 I slot create_check: id  0 | task 218 | superseding context checkpoint at n_tokens = 6788
+0.43.219.176 I slot create_check: id  0 | task 218 | created context checkpoint 5 of 32 (pos_min = 6787, pos_max = 6787, n_tokens = 6788, size = 62.813 MiB)
+0.45.081.586 I slot create_check: id  0 | task 218 | created context checkpoint 6 of 32 (pos_min = 7421, pos_max = 7421, n_tokens = 7422, size = 62.813 MiB)
+0.45.987.028 I llama_moe_cache: stats after 9000 slot-map copies:
+0.45.987.043 I llama_moe_cache: ubatch <= 8: hits = 47293, misses = 27235 (0 on the CPU), hit rate = 63.46%, uploaded = 50074.40 MiB
+0.45.987.044 I llama_moe_cache: large batches: 51048 experts copied from the cache, 31119.97 MiB
+0.45.987.045 I llama_moe_cache: large batches: 72060 uploads of uncached experts, 186494.80 MiB
+0.46.700.520 I slot print_timing: id  0 | task 218 | prompt eval time =    1976.83 ms /   638 tokens (    3.10 ms per token,   322.74 tokens per second)
+0.46.700.524 I slot print_timing: id  0 | task 218 |        eval time =    1527.28 ms /    39 tokens (   40.19 ms per token,    24.88 tokens per second)
+0.46.736.465 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.877 (> 0.100 thold), f_keep = 0.995
+0.46.736.903 I srv   operator (): checking checkpoint with [7421, 7421] against 7426...
+0.46.745.581 I slot  operator (): id  0 | task 259 | restored context checkpoint (pos_min = 7421, pos_max = 7421, n_tokens = 7422, n_past = 7422, size = 62.813 MiB)
+0.46.745.622 I slot create_check: id  0 | task 259 | superseding context checkpoint at n_tokens = 7422
+0.46.760.617 I slot create_check: id  0 | task 259 | created context checkpoint 6 of 32 (pos_min = 7421, pos_max = 7421, n_tokens = 7422, size = 62.813 MiB)
+0.48.823.560 I slot create_check: id  0 | task 259 | created context checkpoint 7 of 32 (pos_min = 8462, pos_max = 8462, n_tokens = 8463, size = 62.813 MiB)
+0.49.205.602 I llama_moe_cache: stats after 10000 slot-map copies:
+0.49.205.615 I llama_moe_cache: ubatch <= 8: hits = 52425, misses = 30511 (0 on the CPU), hit rate = 63.21%, uploaded = 56088.93 MiB
+0.49.205.616 I llama_moe_cache: large batches: 55908 experts copied from the cache, 34081.62 MiB
+0.49.205.617 I llama_moe_cache: large batches: 77697 uploads of uncached experts, 200578.86 MiB
+0.50.175.146 I llama_moe_cache: stats after 11000 slot-map copies:
+0.50.175.157 I llama_moe_cache: ubatch <= 8: hits = 57664, misses = 33272 (0 on the CPU), hit rate = 63.41%, uploaded = 61168.63 MiB
+0.50.175.158 I llama_moe_cache: large batches: 55908 experts copied from the cache, 34081.62 MiB
+0.50.175.159 I llama_moe_cache: large batches: 77697 uploads of uncached experts, 200578.86 MiB
+0.50.804.261 I slot print_timing: id  0 | task 259 | prompt eval time =    2175.93 ms /  1045 tokens (    2.08 ms per token,   480.25 tokens per second)
+0.50.804.266 I slot print_timing: id  0 | task 259 |        eval time =    1891.42 ms /    49 tokens (   39.40 ms per token,    25.38 tokens per second)
+0.50.830.501 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.973 (> 0.100 thold), f_keep = 0.994
+0.50.831.003 I srv   operator (): checking checkpoint with [8462, 8462] against 8467...
+0.50.839.730 I slot  operator (): id  0 | task 310 | restored context checkpoint (pos_min = 8462, pos_max = 8462, n_tokens = 8463, n_past = 8463, size = 62.813 MiB)
+0.50.839.758 I slot create_check: id  0 | task 310 | superseding context checkpoint at n_tokens = 8463
+0.50.856.655 I slot create_check: id  0 | task 310 | created context checkpoint 7 of 32 (pos_min = 8462, pos_max = 8462, n_tokens = 8463, size = 62.813 MiB)
+0.52.256.546 I slot create_check: id  0 | task 310 | created context checkpoint 8 of 32 (pos_min = 8701, pos_max = 8701, n_tokens = 8702, size = 62.813 MiB)
+0.52.668.787 I llama_moe_cache: stats after 12000 slot-map copies:
+0.52.668.800 I llama_moe_cache: ubatch <= 8: hits = 63053, misses = 36325 (0 on the CPU), hit rate = 63.45%, uploaded = 66779.67 MiB
+0.52.668.801 I llama_moe_cache: large batches: 60600 experts copied from the cache, 36942.18 MiB
+0.52.668.802 I llama_moe_cache: large batches: 86346 uploads of uncached experts, 210469.89 MiB
+0.53.632.089 I llama_moe_cache: stats after 13000 slot-map copies:
+0.53.632.099 I llama_moe_cache: ubatch <= 8: hits = 68310, misses = 39068 (0 on the CPU), hit rate = 63.62%, uploaded = 71821.16 MiB
+0.53.632.100 I llama_moe_cache: large batches: 60600 experts copied from the cache, 36942.18 MiB
+0.53.632.101 I llama_moe_cache: large batches: 86346 uploads of uncached experts, 210469.89 MiB
+0.54.245.712 I slot print_timing: id  0 | task 310 | prompt eval time =    1522.92 ms /   243 tokens (    6.27 ms per token,   159.56 tokens per second)
+0.54.245.717 I slot print_timing: id  0 | task 310 |        eval time =    1891.78 ms /    49 tokens (   39.41 ms per token,    25.37 tokens per second)
+0.54.276.651 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.961 (> 0.100 thold), f_keep = 1.000
+0.54.292.824 I slot create_check: id  0 | task 361 | created context checkpoint 9 of 32 (pos_min = 8753, pos_max = 8753, n_tokens = 8754, size = 62.813 MiB)
+0.55.887.507 I slot create_check: id  0 | task 361 | created context checkpoint 10 of 32 (pos_min = 9106, pos_max = 9106, n_tokens = 9107, size = 62.813 MiB)
+0.56.348.702 I llama_moe_cache: stats after 14000 slot-map copies:
+0.56.348.715 I llama_moe_cache: ubatch <= 8: hits = 73505, misses = 42274 (0 on the CPU), hit rate = 63.49%, uploaded = 77713.48 MiB
+0.56.348.716 I llama_moe_cache: large batches: 65241 experts copied from the cache, 39771.66 MiB
+0.56.348.717 I llama_moe_cache: large batches: 94374 uploads of uncached experts, 221754.92 MiB
+0.57.358.881 I llama_moe_cache: stats after 15000 slot-map copies:
+0.57.358.892 I llama_moe_cache: ubatch <= 8: hits = 78577, misses = 45202 (0 on the CPU), hit rate = 63.48%, uploaded = 83095.26 MiB
+0.57.358.895 I llama_moe_cache: large batches: 65241 experts copied from the cache, 39771.66 MiB
+0.57.358.896 I llama_moe_cache: large batches: 94374 uploads of uncached experts, 221754.92 MiB
+0.57.943.320 I slot print_timing: id  0 | task 361 | prompt eval time =    1696.91 ms /   357 tokens (    4.75 ms per token,   210.38 tokens per second)
+0.57.943.325 I slot print_timing: id  0 | task 361 |        eval time =    1969.28 ms /    49 tokens (   41.03 ms per token,    24.37 tokens per second)
+0.57.971.450 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.954 (> 0.100 thold), f_keep = 0.995
+0.57.971.932 I srv   operator (): checking checkpoint with [9106, 9106] against 9111...
+0.57.980.670 I slot  operator (): id  0 | task 412 | restored context checkpoint (pos_min = 9106, pos_max = 9106, n_tokens = 9107, n_past = 9107, size = 62.813 MiB)
+0.57.980.704 I slot create_check: id  0 | task 412 | superseding context checkpoint at n_tokens = 9107
+0.57.997.121 I slot create_check: id  0 | task 412 | created context checkpoint 10 of 32 (pos_min = 9106, pos_max = 9106, n_tokens = 9107, size = 62.813 MiB)
+0.59.766.066 I slot create_check: id  0 | task 412 | created context checkpoint 11 of 32 (pos_min = 9543, pos_max = 9543, n_tokens = 9544, size = 62.813 MiB)
+1.00.255.212 I llama_moe_cache: stats after 16000 slot-map copies:
+1.00.255.229 I llama_moe_cache: ubatch <= 8: hits = 83841, misses = 48395 (0 on the CPU), hit rate = 63.40%, uploaded = 88964.13 MiB
+1.00.255.230 I llama_moe_cache: large batches: 70053 experts copied from the cache, 42704.58 MiB
+1.00.255.234 I llama_moe_cache: large batches: 101397 uploads of uncached experts, 234415.49 MiB
+1.01.250.124 I llama_moe_cache: stats after 17000 slot-map copies:
+1.01.250.134 I llama_moe_cache: ubatch <= 8: hits = 88974, misses = 51262 (0 on the CPU), hit rate = 63.45%, uploaded = 94234.18 MiB
+1.01.250.135 I llama_moe_cache: large batches: 70053 experts copied from the cache, 42704.58 MiB
+1.01.250.136 I llama_moe_cache: large batches: 101397 uploads of uncached experts, 234415.49 MiB
+1.01.805.410 I slot print_timing: id  0 | task 412 | prompt eval time =    1885.20 ms /   441 tokens (    4.27 ms per token,   233.93 tokens per second)
+1.01.805.415 I slot print_timing: id  0 | task 412 |        eval time =    1948.27 ms /    49 tokens (   40.59 ms per token,    24.64 tokens per second)
+1.01.841.782 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.990 (> 0.100 thold), f_keep = 0.995
+1.01.842.261 I srv   operator (): checking checkpoint with [9543, 9543] against 9548...
+1.01.851.332 I slot  operator (): id  0 | task 463 | restored context checkpoint (pos_min = 9543, pos_max = 9543, n_tokens = 9544, n_past = 9544, size = 62.813 MiB)
+1.01.851.364 I slot create_check: id  0 | task 463 | superseding context checkpoint at n_tokens = 9544
+1.01.869.420 I slot create_check: id  0 | task 463 | created context checkpoint 11 of 32 (pos_min = 9543, pos_max = 9543, n_tokens = 9544, size = 62.813 MiB)
+1.03.093.392 I slot create_check: id  0 | task 463 | created context checkpoint 12 of 32 (pos_min = 9642, pos_max = 9642, n_tokens = 9643, size = 62.813 MiB)
+1.03.624.095 I llama_moe_cache: stats after 18000 slot-map copies:
+1.03.624.103 I llama_moe_cache: ubatch <= 8: hits = 94173, misses = 54498 (0 on the CPU), hit rate = 63.34%, uploaded = 100179.96 MiB
+1.03.624.105 I llama_moe_cache: large batches: 74835 experts copied from the cache, 45619.24 MiB
+1.03.624.106 I llama_moe_cache: large batches: 110514 uploads of uncached experts, 243016.08 MiB
+1.04.626.239 I llama_moe_cache: stats after 19000 slot-map copies:
+1.04.626.248 I llama_moe_cache: ubatch <= 8: hits = 99274, misses = 57397 (0 on the CPU), hit rate = 63.36%, uploaded = 105505.09 MiB
+1.04.626.249 I llama_moe_cache: large batches: 74835 experts copied from the cache, 45619.24 MiB
+1.04.626.252 I llama_moe_cache: large batches: 110514 uploads of uncached experts, 243016.08 MiB
+1.05.228.983 I slot print_timing: id  0 | task 463 | prompt eval time =    1339.26 ms /   103 tokens (   13.00 ms per token,    76.91 tokens per second)
+1.05.228.988 I slot print_timing: id  0 | task 463 |        eval time =    2047.44 ms /    49 tokens (   42.66 ms per token,    23.44 tokens per second)
+1.05.244.952 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.969 (> 0.100 thold), f_keep = 0.995
+1.05.245.510 I srv   operator (): checking checkpoint with [9642, 9642] against 9647...
+1.05.257.287 I slot  operator (): id  0 | task 514 | restored context checkpoint (pos_min = 9642, pos_max = 9642, n_tokens = 9643, n_past = 9643, size = 62.813 MiB)
+1.05.257.344 I slot create_check: id  0 | task 514 | superseding context checkpoint at n_tokens = 9643
+1.05.279.761 I slot create_check: id  0 | task 514 | created context checkpoint 12 of 32 (pos_min = 9642, pos_max = 9642, n_tokens = 9643, size = 62.813 MiB)
+1.07.064.844 I slot create_check: id  0 | task 514 | created context checkpoint 13 of 32 (pos_min = 9946, pos_max = 9946, n_tokens = 9947, size = 62.813 MiB)
+1.07.649.730 I llama_moe_cache: stats after 20000 slot-map copies:
+1.07.649.738 I llama_moe_cache: ubatch <= 8: hits = 104380, misses = 60760 (0 on the CPU), hit rate = 63.21%, uploaded = 111685.08 MiB
+1.07.649.741 I llama_moe_cache: large batches: 79500 experts copied from the cache, 48463.09 MiB
+1.07.649.742 I llama_moe_cache: large batches: 118332 uploads of uncached experts, 254489.26 MiB
+1.08.722.316 I llama_moe_cache: stats after 21000 slot-map copies:
+1.08.722.328 I llama_moe_cache: ubatch <= 8: hits = 109446, misses = 63694 (0 on the CPU), hit rate = 63.21%, uploaded = 117071.95 MiB
+1.08.722.329 I llama_moe_cache: large batches: 79500 experts copied from the cache, 48463.09 MiB
+1.08.722.330 I llama_moe_cache: large batches: 118332 uploads of uncached experts, 254489.26 MiB
+1.09.238.111 I slot print_timing: id  0 | task 514 | prompt eval time =    1915.44 ms /   308 tokens (    6.22 ms per token,   160.80 tokens per second)
+1.09.238.119 I slot print_timing: id  0 | task 514 |        eval time =    2077.14 ms /    49 tokens (   43.27 ms per token,    23.11 tokens per second)
+1.09.266.405 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.976 (> 0.100 thold), f_keep = 0.995
+1.09.266.916 I srv   operator (): checking checkpoint with [9946, 9946] against 9951...
+1.09.277.848 I slot  operator (): id  0 | task 565 | restored context checkpoint (pos_min = 9946, pos_max = 9946, n_tokens = 9947, n_past = 9947, size = 62.813 MiB)
+1.09.277.886 I slot create_check: id  0 | task 565 | superseding context checkpoint at n_tokens = 9947
+1.09.297.144 I slot create_check: id  0 | task 565 | created context checkpoint 13 of 32 (pos_min = 9946, pos_max = 9946, n_tokens = 9947, size = 62.813 MiB)
+1.10.958.784 I slot create_check: id  0 | task 565 | created context checkpoint 14 of 32 (pos_min = 10190, pos_max = 10190, n_tokens = 10191, size = 62.813 MiB)
+1.11.616.187 I llama_moe_cache: stats after 22000 slot-map copies:
+1.11.616.198 I llama_moe_cache: ubatch <= 8: hits = 114613, misses = 66962 (0 on the CPU), hit rate = 63.12%, uploaded = 123078.90 MiB
+1.11.616.199 I llama_moe_cache: large batches: 84201 experts copied from the cache, 51328.68 MiB
+1.11.616.200 I llama_moe_cache: large batches: 126621 uploads of uncached experts, 265372.86 MiB
+1.12.587.242 I llama_moe_cache: stats after 23000 slot-map copies:
+1.12.587.252 I llama_moe_cache: ubatch <= 8: hits = 120117, misses = 69458 (0 on the CPU), hit rate = 63.36%, uploaded = 127664.44 MiB
+1.12.587.253 I llama_moe_cache: large batches: 84201 experts copied from the cache, 51328.68 MiB
+1.12.587.254 I llama_moe_cache: large batches: 126621 uploads of uncached experts, 265372.86 MiB
+1.13.057.826 I slot print_timing: id  0 | task 565 | prompt eval time =    1784.37 ms /   248 tokens (    7.20 ms per token,   138.98 tokens per second)
+1.13.057.830 I slot print_timing: id  0 | task 565 |        eval time =    2006.53 ms /    50 tokens (   40.95 ms per token,    24.42 tokens per second)
+1.13.098.648 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.615 (> 0.100 thold), f_keep = 0.997
+1.13.099.046 I srv   operator (): checking checkpoint with [10190, 10190] against 10209...
+1.13.109.819 I slot  operator (): id  0 | task 617 | restored context checkpoint (pos_min = 10190, pos_max = 10190, n_tokens = 10191, n_past = 10191, size = 62.813 MiB)
+1.19.672.508 I slot create_check: id  0 | task 617 | erasing context checkpoint too close to a later one (pos_min = 5710, pos_max = 5710, n_tokens = 5711, size = 62.813 MiB)
+1.19.675.148 I slot create_check: id  0 | task 617 | erasing context checkpoint too close to a later one (pos_min = 5657, pos_max = 5657, n_tokens = 5658, size = 62.813 MiB)
+1.19.691.387 I slot create_check: id  0 | task 617 | created context checkpoint 13 of 32 (pos_min = 14543, pos_max = 14543, n_tokens = 14544, size = 62.813 MiB)
+1.22.095.957 I slot create_check: id  0 | task 617 | erasing context checkpoint too close to a later one (pos_min = 7421, pos_max = 7421, n_tokens = 7422, size = 62.813 MiB)
+1.22.099.807 I slot create_check: id  0 | task 617 | erasing context checkpoint too close to a later one (pos_min = 6787, pos_max = 6787, n_tokens = 6788, size = 62.813 MiB)
+1.22.101.445 I slot create_check: id  0 | task 617 | erasing context checkpoint too close to a later one (pos_min = 6486, pos_max = 6486, n_tokens = 6487, size = 62.813 MiB)
+1.22.115.183 I slot create_check: id  0 | task 617 | created context checkpoint 11 of 32 (pos_min = 16587, pos_max = 16587, n_tokens = 16588, size = 62.813 MiB)
+1.22.745.438 I llama_moe_cache: stats after 24000 slot-map copies:
+1.22.745.448 I llama_moe_cache: ubatch <= 8: hits = 125465, misses = 72512 (0 on the CPU), hit rate = 63.37%, uploaded = 133285.53 MiB
+1.22.745.451 I llama_moe_cache: large batches: 103083 experts copied from the cache, 62835.88 MiB
+1.22.745.451 I llama_moe_cache: large batches: 149532 uploads of uncached experts, 320801.46 MiB
+1.23.699.986 I llama_moe_cache: stats after 25000 slot-map copies:
+1.23.699.996 I llama_moe_cache: ubatch <= 8: hits = 130850, misses = 75127 (0 on the CPU), hit rate = 63.53%, uploaded = 138089.48 MiB
+1.23.699.997 I llama_moe_cache: large batches: 103083 experts copied from the cache, 62835.88 MiB
+1.23.699.997 I llama_moe_cache: large batches: 149532 uploads of uncached experts, 320801.46 MiB
+1.24.122.038 I slot print_timing: id  0 | task 617 | prompt eval time =    9115.94 ms /  6401 tokens (    1.42 ms per token,   702.18 tokens per second)
+1.24.122.043 I slot print_timing: id  0 | task 617 |        eval time =    1907.04 ms /    49 tokens (   39.73 ms per token,    25.17 tokens per second)
+1.24.152.899 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.969 (> 0.100 thold), f_keep = 0.997
+1.24.153.287 I srv   operator (): checking checkpoint with [16587, 16587] against 16592...
+1.24.161.800 I slot  operator (): id  0 | task 671 | restored context checkpoint (pos_min = 16587, pos_max = 16587, n_tokens = 16588, n_past = 16588, size = 62.813 MiB)
+1.24.161.838 I slot create_check: id  0 | task 671 | superseding context checkpoint at n_tokens = 16588
+1.24.175.695 I slot create_check: id  0 | task 671 | created context checkpoint 11 of 32 (pos_min = 16587, pos_max = 16587, n_tokens = 16588, size = 62.813 MiB)
+1.26.026.512 I slot create_check: id  0 | task 671 | erasing context checkpoint too close to a later one (pos_min = 8753, pos_max = 8753, n_tokens = 8754, size = 62.813 MiB)
+1.26.029.632 I slot create_check: id  0 | task 671 | erasing context checkpoint too close to a later one (pos_min = 8701, pos_max = 8701, n_tokens = 8702, size = 62.813 MiB)
+1.26.033.315 I slot create_check: id  0 | task 671 | erasing context checkpoint too close to a later one (pos_min = 8462, pos_max = 8462, n_tokens = 8463, size = 62.813 MiB)
+1.26.049.421 I slot create_check: id  0 | task 671 | created context checkpoint 9 of 32 (pos_min = 17121, pos_max = 17121, n_tokens = 17122, size = 62.813 MiB)
+1.26.705.210 I llama_moe_cache: stats after 26000 slot-map copies:
+1.26.705.220 I llama_moe_cache: ubatch <= 8: hits = 136184, misses = 78217 (0 on the CPU), hit rate = 63.52%, uploaded = 143772.73 MiB
+1.26.705.221 I llama_moe_cache: large batches: 107880 experts copied from the cache, 65759.88 MiB
+1.26.705.222 I llama_moe_cache: large batches: 156150 uploads of uncached experts, 334008.56 MiB
+1.27.548.111 I slot print_timing: id  0 | task 671 | prompt eval time =    1991.83 ms /   538 tokens (    3.70 ms per token,   270.10 tokens per second)
+1.27.548.116 I slot print_timing: id  0 | task 671 |        eval time =    1402.98 ms /    36 tokens (   40.09 ms per token,    24.95 tokens per second)
+1.27.566.755 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.959 (> 0.100 thold), f_keep = 0.999
+1.27.567.253 I srv   operator (): checking checkpoint with [17121, 17121] against 17140...
+1.27.576.606 I slot  operator (): id  0 | task 709 | restored context checkpoint (pos_min = 17121, pos_max = 17121, n_tokens = 17122, n_past = 17122, size = 62.813 MiB)
+1.27.576.646 I slot create_check: id  0 | task 709 | superseding context checkpoint at n_tokens = 17122
+1.27.590.857 I slot create_check: id  0 | task 709 | created context checkpoint 9 of 32 (pos_min = 17121, pos_max = 17121, n_tokens = 17122, size = 62.813 MiB)
+1.29.574.874 I slot create_check: id  0 | task 709 | erasing context checkpoint too close to a later one (pos_min = 9642, pos_max = 9642, n_tokens = 9643, size = 62.813 MiB)
+1.29.578.776 I slot create_check: id  0 | task 709 | erasing context checkpoint too close to a later one (pos_min = 9543, pos_max = 9543, n_tokens = 9544, size = 62.813 MiB)
+1.29.583.585 I slot create_check: id  0 | task 709 | erasing context checkpoint too close to a later one (pos_min = 9106, pos_max = 9106, n_tokens = 9107, size = 62.813 MiB)
+1.29.600.922 I slot create_check: id  0 | task 709 | created context checkpoint 7 of 32 (pos_min = 17863, pos_max = 17863, n_tokens = 17864, size = 62.813 MiB)
+1.29.810.081 I llama_moe_cache: stats after 27000 slot-map copies:
+1.29.810.092 I llama_moe_cache: ubatch <= 8: hits = 141734, misses = 81097 (0 on the CPU), hit rate = 63.61%, uploaded = 149063.87 MiB
+1.29.810.093 I llama_moe_cache: large batches: 112734 experts copied from the cache, 68717.64 MiB
+1.29.810.096 I llama_moe_cache: large batches: 161979 uploads of uncached experts, 347963.95 MiB
+1.30.766.004 I llama_moe_cache: stats after 28000 slot-map copies:
+1.30.766.018 I llama_moe_cache: ubatch <= 8: hits = 147129, misses = 83702 (0 on the CPU), hit rate = 63.74%, uploaded = 153856.70 MiB
+1.30.766.018 I llama_moe_cache: large batches: 112734 experts copied from the cache, 68717.64 MiB
+1.30.766.020 I llama_moe_cache: large batches: 161979 uploads of uncached experts, 347963.95 MiB
+1.31.433.742 I slot print_timing: id  0 | task 709 | prompt eval time =    2120.28 ms /   746 tokens (    2.84 ms per token,   351.84 tokens per second)
+1.31.433.747 I slot print_timing: id  0 | task 709 |        eval time =    1746.23 ms /    45 tokens (   39.69 ms per token,    25.20 tokens per second)
+1.31.469.712 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.984 (> 0.100 thold), f_keep = 0.998
+1.31.470.090 I srv   operator (): checking checkpoint with [17863, 17863] against 17868...
+1.31.478.664 I slot  operator (): id  0 | task 756 | restored context checkpoint (pos_min = 17863, pos_max = 17863, n_tokens = 17864, n_past = 17864, size = 62.813 MiB)
+1.31.478.698 I slot create_check: id  0 | task 756 | superseding context checkpoint at n_tokens = 17864
+1.31.492.950 I slot create_check: id  0 | task 756 | created context checkpoint 7 of 32 (pos_min = 17863, pos_max = 17863, n_tokens = 17864, size = 62.813 MiB)
+1.33.055.534 I slot create_check: id  0 | task 756 | erasing context checkpoint too close to a later one (pos_min = 9946, pos_max = 9946, n_tokens = 9947, size = 62.813 MiB)
+1.33.071.733 I slot create_check: id  0 | task 756 | created context checkpoint 7 of 32 (pos_min = 18149, pos_max = 18149, n_tokens = 18150, size = 62.813 MiB)
+1.33.500.748 I llama_moe_cache: stats after 29000 slot-map copies:
+1.33.500.758 I llama_moe_cache: ubatch <= 8: hits = 152448, misses = 86848 (0 on the CPU), hit rate = 63.71%, uploaded = 159640.02 MiB
+1.33.500.761 I llama_moe_cache: large batches: 117477 experts copied from the cache, 71608.48 MiB
+1.33.500.762 I llama_moe_cache: large batches: 170103 uploads of uncached experts, 359253.77 MiB
+1.34.511.365 I llama_moe_cache: stats after 30000 slot-map copies:
+1.34.511.376 I llama_moe_cache: ubatch <= 8: hits = 157607, misses = 89689 (0 on the CPU), hit rate = 63.73%, uploaded = 164858.55 MiB
+1.34.511.380 I llama_moe_cache: large batches: 117477 experts copied from the cache, 71608.48 MiB
+1.34.511.380 I llama_moe_cache: large batches: 170103 uploads of uncached experts, 359253.77 MiB
+1.35.136.433 I slot print_timing: id  0 | task 756 | prompt eval time =    1691.58 ms /   290 tokens (    5.83 ms per token,   171.44 tokens per second)
+1.35.136.438 I slot print_timing: id  0 | task 756 |        eval time =    1974.75 ms /    49 tokens (   41.14 ms per token,    24.31 tokens per second)
+1.35.179.568 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.985 (> 0.100 thold), f_keep = 0.997
+1.35.179.949 I srv   operator (): checking checkpoint with [18149, 18149] against 18154...
+1.35.188.507 I slot  operator (): id  0 | task 807 | restored context checkpoint (pos_min = 18149, pos_max = 18149, n_tokens = 18150, n_past = 18150, size = 62.813 MiB)
+1.35.188.546 I slot create_check: id  0 | task 807 | superseding context checkpoint at n_tokens = 18150
+1.35.202.703 I slot create_check: id  0 | task 807 | created context checkpoint 7 of 32 (pos_min = 18149, pos_max = 18149, n_tokens = 18150, size = 62.813 MiB)
+1.36.796.426 I slot create_check: id  0 | task 807 | erasing context checkpoint too close to a later one (pos_min = 10190, pos_max = 10190, n_tokens = 10191, size = 62.813 MiB)
+1.36.814.046 I slot create_check: id  0 | task 807 | created context checkpoint 7 of 32 (pos_min = 18421, pos_max = 18421, n_tokens = 18422, size = 62.813 MiB)
+1.37.319.919 I llama_moe_cache: stats after 31000 slot-map copies:
+1.37.319.928 I llama_moe_cache: ubatch <= 8: hits = 162756, misses = 93011 (0 on the CPU), hit rate = 63.63%, uploaded = 170960.32 MiB
+1.37.319.929 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.37.319.932 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.38.321.493 I llama_moe_cache: stats after 32000 slot-map copies:
+1.38.321.503 I llama_moe_cache: ubatch <= 8: hits = 167899, misses = 95868 (0 on the CPU), hit rate = 63.65%, uploaded = 176204.69 MiB
+1.38.321.505 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.38.321.506 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.39.463.877 I llama_moe_cache: stats after 33000 slot-map copies:
+1.39.463.888 I llama_moe_cache: ubatch <= 8: hits = 172399, misses = 99368 (0 on the CPU), hit rate = 63.44%, uploaded = 182636.77 MiB
+1.39.463.889 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.39.463.890 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.40.621.895 I llama_moe_cache: stats after 34000 slot-map copies:
+1.40.621.904 I llama_moe_cache: ubatch <= 8: hits = 176764, misses = 103003 (0 on the CPU), hit rate = 63.18%, uploaded = 189316.58 MiB
+1.40.621.907 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.40.621.908 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.41.649.087 I llama_moe_cache: stats after 35000 slot-map copies:
+1.41.649.096 I llama_moe_cache: ubatch <= 8: hits = 181757, misses = 106010 (0 on the CPU), hit rate = 63.16%, uploaded = 194850.30 MiB
+1.41.649.098 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.41.649.099 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.42.568.621 I llama_moe_cache: stats after 36000 slot-map copies:
+1.42.568.629 I llama_moe_cache: ubatch <= 8: hits = 187173, misses = 108594 (0 on the CPU), hit rate = 63.28%, uploaded = 199596.23 MiB
+1.42.568.631 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.42.568.632 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.43.500.665 I llama_moe_cache: stats after 37000 slot-map copies:
+1.43.500.676 I llama_moe_cache: ubatch <= 8: hits = 192657, misses = 111110 (0 on the CPU), hit rate = 63.42%, uploaded = 204213.43 MiB
+1.43.500.677 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.43.500.679 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.44.542.468 I llama_moe_cache: stats after 38000 slot-map copies:
+1.44.542.481 I llama_moe_cache: ubatch <= 8: hits = 197521, misses = 114246 (0 on the CPU), hit rate = 63.36%, uploaded = 209958.83 MiB
+1.44.542.482 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.44.542.483 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.45.596.334 I llama_moe_cache: stats after 39000 slot-map copies:
+1.45.596.343 I llama_moe_cache: ubatch <= 8: hits = 202317, misses = 117450 (0 on the CPU), hit rate = 63.27%, uploaded = 215826.98 MiB
+1.45.596.346 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.45.596.347 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.46.712.621 I llama_moe_cache: stats after 40000 slot-map copies:
+1.46.712.633 I llama_moe_cache: ubatch <= 8: hits = 206832, misses = 120935 (0 on the CPU), hit rate = 63.10%, uploaded = 222214.83 MiB
+1.46.712.637 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.46.712.638 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.47.738.286 I llama_moe_cache: stats after 41000 slot-map copies:
+1.47.738.295 I llama_moe_cache: ubatch <= 8: hits = 211751, misses = 124016 (0 on the CPU), hit rate = 63.06%, uploaded = 227861.64 MiB
+1.47.738.298 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.47.738.299 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.48.639.583 I llama_moe_cache: stats after 42000 slot-map copies:
+1.48.639.594 I llama_moe_cache: ubatch <= 8: hits = 217324, misses = 126443 (0 on the CPU), hit rate = 63.22%, uploaded = 232316.84 MiB
+1.48.639.595 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.48.639.596 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.49.614.285 I llama_moe_cache: stats after 43000 slot-map copies:
+1.49.614.296 I llama_moe_cache: ubatch <= 8: hits = 222555, misses = 129212 (0 on the CPU), hit rate = 63.27%, uploaded = 237400.02 MiB
+1.49.614.300 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.49.614.301 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.50.624.077 I llama_moe_cache: stats after 44000 slot-map copies:
+1.50.624.086 I llama_moe_cache: ubatch <= 8: hits = 227604, misses = 132163 (0 on the CPU), hit rate = 63.26%, uploaded = 242824.19 MiB
+1.50.624.087 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.50.624.090 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.51.686.900 I llama_moe_cache: stats after 45000 slot-map copies:
+1.51.686.909 I llama_moe_cache: ubatch <= 8: hits = 232402, misses = 135365 (0 on the CPU), hit rate = 63.19%, uploaded = 248714.36 MiB
+1.51.686.911 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.51.686.912 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.52.861.114 I llama_moe_cache: stats after 46000 slot-map copies:
+1.52.861.125 I llama_moe_cache: ubatch <= 8: hits = 236647, misses = 139120 (0 on the CPU), hit rate = 62.98%, uploaded = 255606.70 MiB
+1.52.861.126 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.52.861.127 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.54.029.255 I llama_moe_cache: stats after 47000 slot-map copies:
+1.54.029.264 I llama_moe_cache: ubatch <= 8: hits = 240924, misses = 142843 (0 on the CPU), hit rate = 62.78%, uploaded = 262442.48 MiB
+1.54.029.265 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.54.029.266 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.55.255.398 I llama_moe_cache: stats after 48000 slot-map copies:
+1.55.255.411 I llama_moe_cache: ubatch <= 8: hits = 244929, misses = 146838 (0 on the CPU), hit rate = 62.52%, uploaded = 269767.45 MiB
+1.55.255.412 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.55.255.413 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.56.394.791 I llama_moe_cache: stats after 49000 slot-map copies:
+1.56.394.800 I llama_moe_cache: ubatch <= 8: hits = 249424, misses = 150343 (0 on the CPU), hit rate = 62.39%, uploaded = 276185.86 MiB
+1.56.394.803 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.56.394.804 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.57.664.365 I llama_moe_cache: stats after 50000 slot-map copies:
+1.57.664.375 I llama_moe_cache: ubatch <= 8: hits = 253361, misses = 154406 (0 on the CPU), hit rate = 62.13%, uploaded = 283627.32 MiB
+1.57.664.378 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.57.664.379 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.58.857.296 I llama_moe_cache: stats after 51000 slot-map copies:
+1.58.857.305 I llama_moe_cache: ubatch <= 8: hits = 257655, misses = 158112 (0 on the CPU), hit rate = 61.97%, uploaded = 290423.45 MiB
+1.58.857.307 I llama_moe_cache: large batches: 122241 experts copied from the cache, 74512.00 MiB
+1.58.857.312 I llama_moe_cache: large batches: 178068 uploads of uncached experts, 370769.79 MiB
+1.58.961.606 I slot print_timing: id  0 | task 807 | prompt eval time =    1721.72 ms /   276 tokens (    6.24 ms per token,   160.31 tokens per second)
+1.58.961.611 I slot print_timing: id  0 | task 807 |        eval time =   22059.93 ms /   512 tokens (   43.17 ms per token,    23.16 tokens per second)
+1.59.004.661 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.983 (> 0.100 thold), f_keep = 0.973
+1.59.005.046 I srv   operator (): checking checkpoint with [18421, 18421] against 18426...
+1.59.013.671 I slot  operator (): id  0 | task 1321 | restored context checkpoint (pos_min = 18421, pos_max = 18421, n_tokens = 18422, n_past = 18422, size = 62.813 MiB)
+1.59.013.765 I slot create_check: id  0 | task 1321 | superseding context checkpoint at n_tokens = 18422
+1.59.027.987 I slot create_check: id  0 | task 1321 | created context checkpoint 7 of 32 (pos_min = 18421, pos_max = 18421, n_tokens = 18422, size = 62.813 MiB)
+2.00.737.682 I slot create_check: id  0 | task 1321 | created context checkpoint 8 of 32 (pos_min = 18745, pos_max = 18745, n_tokens = 18746, size = 62.813 MiB)
+2.01.819.053 I llama_moe_cache: stats after 52000 slot-map copies:
+2.01.819.060 I llama_moe_cache: ubatch <= 8: hits = 262457, misses = 161803 (0 on the CPU), hit rate = 61.86%, uploaded = 297202.64 MiB
+2.01.819.061 I llama_moe_cache: large batches: 126885 experts copied from the cache, 77342.51 MiB
+2.01.819.064 I llama_moe_cache: large batches: 185313 uploads of uncached experts, 383166.41 MiB
+2.02.753.804 I slot print_timing: id  0 | task 1321 | prompt eval time =    1880.36 ms /   328 tokens (    5.73 ms per token,   174.43 tokens per second)
+2.02.753.808 I slot print_timing: id  0 | task 1321 |        eval time =    1868.39 ms /    45 tokens (   42.46 ms per token,    23.55 tokens per second)
+2.02.789.116 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.984 (> 0.100 thold), f_keep = 0.998
+2.02.789.495 I srv   operator (): checking checkpoint with [18745, 18745] against 18750...
+2.02.798.148 I slot  operator (): id  0 | task 1368 | restored context checkpoint (pos_min = 18745, pos_max = 18745, n_tokens = 18746, n_past = 18746, size = 62.813 MiB)
+2.02.798.185 I slot create_check: id  0 | task 1368 | superseding context checkpoint at n_tokens = 18746
+2.02.812.253 I slot create_check: id  0 | task 1368 | created context checkpoint 8 of 32 (pos_min = 18745, pos_max = 18745, n_tokens = 18746, size = 62.813 MiB)
+2.04.455.070 I slot create_check: id  0 | task 1368 | created context checkpoint 9 of 32 (pos_min = 19050, pos_max = 19050, n_tokens = 19051, size = 62.813 MiB)
+2.04.648.617 I llama_moe_cache: stats after 53000 slot-map copies:
+2.04.648.626 I llama_moe_cache: ubatch <= 8: hits = 267552, misses = 165205 (0 on the CPU), hit rate = 61.82%, uploaded = 303448.81 MiB
+2.04.648.629 I llama_moe_cache: large batches: 131658 experts copied from the cache, 80251.73 MiB
+2.04.648.630 I llama_moe_cache: large batches: 192990 uploads of uncached experts, 395006.02 MiB
+2.05.723.283 I llama_moe_cache: stats after 54000 slot-map copies:
+2.05.723.294 I llama_moe_cache: ubatch <= 8: hits = 272366, misses = 168391 (0 on the CPU), hit rate = 61.80%, uploaded = 309307.52 MiB
+2.05.723.295 I llama_moe_cache: large batches: 131658 experts copied from the cache, 80251.73 MiB
+2.05.723.296 I llama_moe_cache: large batches: 192990 uploads of uncached experts, 395006.02 MiB
+2.06.624.374 I slot print_timing: id  0 | task 1368 | prompt eval time =    1768.36 ms /   309 tokens (    5.72 ms per token,   174.74 tokens per second)
+2.06.624.379 I slot print_timing: id  0 | task 1368 |        eval time =    2066.51 ms /    49 tokens (   43.05 ms per token,    23.23 tokens per second)
+2.06.657.813 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.991 (> 0.100 thold), f_keep = 0.998
+2.06.658.188 I srv   operator (): checking checkpoint with [19050, 19050] against 19056...
+2.06.666.814 I slot  operator (): id  0 | task 1419 | restored context checkpoint (pos_min = 19050, pos_max = 19050, n_tokens = 19051, n_past = 19051, size = 62.813 MiB)
+2.06.666.847 I slot create_check: id  0 | task 1419 | superseding context checkpoint at n_tokens = 19051
+2.06.680.844 I slot create_check: id  0 | task 1419 | created context checkpoint 9 of 32 (pos_min = 19050, pos_max = 19050, n_tokens = 19051, size = 62.813 MiB)
+2.08.116.944 I slot create_check: id  0 | task 1419 | created context checkpoint 10 of 32 (pos_min = 19233, pos_max = 19233, n_tokens = 19234, size = 62.813 MiB)
+2.08.358.728 I llama_moe_cache: stats after 55000 slot-map copies:
+2.08.358.741 I llama_moe_cache: ubatch <= 8: hits = 277471, misses = 171799 (0 on the CPU), hit rate = 61.76%, uploaded = 315561.33 MiB
+2.08.358.742 I llama_moe_cache: large batches: 136356 experts copied from the cache, 83115.38 MiB
+2.08.358.743 I llama_moe_cache: large batches: 201564 uploads of uncached experts, 405241.24 MiB
+2.09.363.255 I llama_moe_cache: stats after 56000 slot-map copies:
+2.09.363.265 I llama_moe_cache: ubatch <= 8: hits = 282595, misses = 174675 (0 on the CPU), hit rate = 61.80%, uploaded = 320848.00 MiB
+2.09.363.267 I llama_moe_cache: large batches: 136356 experts copied from the cache, 83115.38 MiB
+2.09.363.268 I llama_moe_cache: large batches: 201564 uploads of uncached experts, 405241.24 MiB
+2.10.048.199 I slot print_timing: id  0 | task 1419 | prompt eval time =    1568.91 ms /   187 tokens (    8.39 ms per token,   119.19 tokens per second)
+2.10.048.204 I slot print_timing: id  0 | task 1419 |        eval time =    1821.09 ms /    45 tokens (   41.39 ms per token,    24.16 tokens per second)
+2.10.078.799 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.995 (> 0.100 thold), f_keep = 0.998
+2.10.079.174 I srv   operator (): checking checkpoint with [19233, 19233] against 19238...
+2.10.087.831 I slot  operator (): id  0 | task 1466 | restored context checkpoint (pos_min = 19233, pos_max = 19233, n_tokens = 19234, n_past = 19234, size = 62.813 MiB)
+2.10.087.858 I slot create_check: id  0 | task 1466 | superseding context checkpoint at n_tokens = 19234
+2.10.102.165 I slot create_check: id  0 | task 1466 | created context checkpoint 10 of 32 (pos_min = 19233, pos_max = 19233, n_tokens = 19234, size = 62.813 MiB)
+2.11.348.650 I slot create_check: id  0 | task 1466 | created context checkpoint 11 of 32 (pos_min = 19334, pos_max = 19334, n_tokens = 19335, size = 62.813 MiB)
+2.11.790.634 I llama_moe_cache: stats after 57000 slot-map copies:
+2.11.790.646 I llama_moe_cache: ubatch <= 8: hits = 287782, misses = 178018 (0 on the CPU), hit rate = 61.78%, uploaded = 326992.07 MiB
+2.11.790.648 I llama_moe_cache: large batches: 140955 experts copied from the cache, 85918.16 MiB
+2.11.790.649 I llama_moe_cache: large batches: 210474 uploads of uncached experts, 414075.47 MiB
+2.12.748.660 I llama_moe_cache: stats after 58000 slot-map copies:
+2.12.748.670 I llama_moe_cache: ubatch <= 8: hits = 293098, misses = 180702 (0 on the CPU), hit rate = 61.86%, uploaded = 331924.29 MiB
+2.12.748.673 I llama_moe_cache: large batches: 140955 experts copied from the cache, 85918.16 MiB
+2.12.748.674 I llama_moe_cache: large batches: 210474 uploads of uncached experts, 414075.47 MiB
+2.13.224.541 I slot print_timing: id  0 | task 1466 | prompt eval time =    1373.01 ms /   105 tokens (   13.08 ms per token,    76.47 tokens per second)
+2.13.224.545 I slot print_timing: id  0 | task 1466 |        eval time =    1772.35 ms /    45 tokens (   40.28 ms per token,    24.83 tokens per second)
+2.13.245.523 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.994 (> 0.100 thold), f_keep = 0.292
+2.13.245.524 I srv  update_promp: updating prompt cache
+2.13.296.329 I slot  prompt_save: id  0 | task -1 | prompt cache save took 50.80 ms
+2.13.296.349 I srv        update:  - cache state: 2 prompts, 1117.510 MiB (limits: 8192.000 MiB, 49152 tokens, 232980 est)
+2.13.296.351 I srv        update:    - prompt 000002280F97FD40:   12399 tokens, checkpoints:  2,   256.833 MiB
+2.13.296.352 I srv        update:    - prompt 0000022805A578D0:   19383 tokens, checkpoints: 11,   860.676 MiB
+2.13.296.352 I srv  update_promp: prompt cache update took 50.83 ms
+2.13.296.764 I srv   operator (): checking checkpoint with [19334, 19334] against 5661...
+2.13.296.764 I srv   operator (): checking checkpoint with [19233, 19233] against 5661...
+2.13.296.765 I srv   operator (): checking checkpoint with [19050, 19050] against 5661...
+2.13.296.765 I srv   operator (): checking checkpoint with [18745, 18745] against 5661...
+2.13.296.765 I srv   operator (): checking checkpoint with [18421, 18421] against 5661...
+2.13.296.766 I srv   operator (): checking checkpoint with [18149, 18149] against 5661...
+2.13.296.766 I srv   operator (): checking checkpoint with [17863, 17863] against 5661...
+2.13.296.767 I srv   operator (): checking checkpoint with [17121, 17121] against 5661...
+2.13.296.767 I srv   operator (): checking checkpoint with [16587, 16587] against 5661...
+2.13.296.767 I srv   operator (): checking checkpoint with [14543, 14543] against 5661...
+2.13.296.768 I srv   operator (): checking checkpoint with [3666, 3666] against 5661...
+2.13.306.216 I slot  operator (): id  0 | task 1513 | restored context checkpoint (pos_min = 3666, pos_max = 3666, n_tokens = 3667, n_past = 3667, size = 62.813 MiB)
+2.13.306.220 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 14543, pos_max = 14543, n_tokens = 14544, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.222 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 16587, pos_max = 16587, n_tokens = 16588, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.224 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 17121, pos_max = 17121, n_tokens = 17122, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.224 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 17863, pos_max = 17863, n_tokens = 17864, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.225 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 18149, pos_max = 18149, n_tokens = 18150, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.227 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 18421, pos_max = 18421, n_tokens = 18422, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.228 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 18745, pos_max = 18745, n_tokens = 18746, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.229 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 19050, pos_max = 19050, n_tokens = 19051, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.231 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 19233, pos_max = 19233, n_tokens = 19234, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.306.232 I slot  operator (): id  0 | task 1513 | erased invalidated context checkpoint (pos_min = 19334, pos_max = 19334, n_tokens = 19335, n_swa = 0, pos_next = 3667, size = 62.813 MiB)
+2.13.307.853 I slot create_check: id  0 | task 1513 | superseding context checkpoint at n_tokens = 3667
+2.13.328.895 I slot create_check: id  0 | task 1513 | created context checkpoint 1 of 32 (pos_min = 3666, pos_max = 3666, n_tokens = 3667, size = 62.813 MiB)
+2.15.667.298 I slot create_check: id  0 | task 1513 | created context checkpoint 2 of 32 (pos_min = 5657, pos_max = 5657, n_tokens = 5658, size = 62.813 MiB)
+2.16.257.689 I slot create_check: id  0 | task 1513 | created context checkpoint 3 of 32 (pos_min = 5692, pos_max = 5692, n_tokens = 5693, size = 62.813 MiB)
+2.16.812.419 I llama_moe_cache: stats after 59000 slot-map copies:
+2.16.812.428 I llama_moe_cache: ubatch <= 8: hits = 298421, misses = 183667 (0 on the CPU), hit rate = 61.90%, uploaded = 337370.16 MiB
+2.16.812.429 I llama_moe_cache: large batches: 148011 experts copied from the cache, 90222.71 MiB
+2.16.812.430 I llama_moe_cache: large batches: 222027 uploads of uncached experts, 432693.36 MiB
+2.17.656.500 I llama_moe_cache: stats after 60000 slot-map copies:
+2.17.656.515 I llama_moe_cache: ubatch <= 8: hits = 304163, misses = 185925 (0 on the CPU), hit rate = 62.06%, uploaded = 341528.27 MiB
+2.17.656.516 I llama_moe_cache: large batches: 148011 experts copied from the cache, 90222.71 MiB
+2.17.656.519 I llama_moe_cache: large batches: 222027 uploads of uncached experts, 432693.36 MiB
+2.17.974.114 I slot print_timing: id  0 | task 1513 | prompt eval time =    3046.00 ms /  2030 tokens (    1.50 ms per token,   666.45 tokens per second)
+2.17.974.119 I slot print_timing: id  0 | task 1513 |        eval time =    1631.34 ms /    47 tokens (   35.46 ms per token,    28.20 tokens per second)
+2.18.003.383 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.492 (> 0.100 thold), f_keep = 0.992
+2.18.003.892 I srv   operator (): checking checkpoint with [5692, 5692] against 5697...
+2.18.012.739 I slot  operator (): id  0 | task 1563 | restored context checkpoint (pos_min = 5692, pos_max = 5692, n_tokens = 5693, n_past = 5693, size = 62.813 MiB)
+2.22.658.082 I slot create_check: id  0 | task 1563 | created context checkpoint 4 of 32 (pos_min = 9519, pos_max = 9519, n_tokens = 9520, size = 62.813 MiB)
+2.25.053.204 I slot create_check: id  0 | task 1563 | created context checkpoint 5 of 32 (pos_min = 11563, pos_max = 11563, n_tokens = 11564, size = 62.813 MiB)
+2.25.738.780 I llama_moe_cache: stats after 61000 slot-map copies:
+2.25.738.793 I llama_moe_cache: ubatch <= 8: hits = 309632, misses = 188754 (0 on the CPU), hit rate = 62.13%, uploaded = 346733.27 MiB
+2.25.738.794 I llama_moe_cache: large batches: 162618 experts copied from the cache, 99124.79 MiB
+2.25.738.795 I llama_moe_cache: large batches: 237360 uploads of uncached experts, 476473.90 MiB
+2.26.719.301 I llama_moe_cache: stats after 62000 slot-map copies:
+2.26.719.309 I llama_moe_cache: ubatch <= 8: hits = 315010, misses = 191376 (0 on the CPU), hit rate = 62.21%, uploaded = 351553.22 MiB
+2.26.719.311 I llama_moe_cache: large batches: 162618 experts copied from the cache, 99124.79 MiB
+2.26.719.312 I llama_moe_cache: large batches: 237360 uploads of uncached experts, 476473.90 MiB
+2.27.663.297 I llama_moe_cache: stats after 63000 slot-map copies:
+2.27.663.307 I llama_moe_cache: ubatch <= 8: hits = 320372, misses = 194014 (0 on the CPU), hit rate = 62.28%, uploaded = 356414.27 MiB
+2.27.663.308 I llama_moe_cache: large batches: 162618 experts copied from the cache, 99124.79 MiB
+2.27.663.309 I llama_moe_cache: large batches: 237360 uploads of uncached experts, 476473.90 MiB
+2.27.783.488 I slot print_timing: id  0 | task 1563 | prompt eval time =    7132.80 ms /  5875 tokens (    1.21 ms per token,   823.66 tokens per second)
+2.27.783.493 I slot print_timing: id  0 | task 1563 |        eval time =    2646.78 ms /    70 tokens (   38.36 ms per token,    26.07 tokens per second)
+2.27.821.874 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.993 (> 0.100 thold), f_keep = 0.994
+2.27.822.375 I srv   operator (): checking checkpoint with [11563, 11563] against 11568...
+2.27.831.487 I slot  operator (): id  0 | task 1637 | restored context checkpoint (pos_min = 11563, pos_max = 11563, n_tokens = 11564, n_past = 11564, size = 62.813 MiB)
+2.27.831.522 I slot create_check: id  0 | task 1637 | superseding context checkpoint at n_tokens = 11564
+2.27.848.902 I slot create_check: id  0 | task 1637 | created context checkpoint 5 of 32 (pos_min = 11563, pos_max = 11563, n_tokens = 11564, size = 62.813 MiB)
+2.28.844.367 I slot create_check: id  0 | task 1637 | created context checkpoint 6 of 32 (pos_min = 11644, pos_max = 11644, n_tokens = 11645, size = 62.813 MiB)
+2.29.678.207 I llama_moe_cache: stats after 64000 slot-map copies:
+2.29.678.217 I llama_moe_cache: ubatch <= 8: hits = 326112, misses = 196694 (0 on the CPU), hit rate = 62.38%, uploaded = 361339.09 MiB
+2.29.678.218 I llama_moe_cache: large batches: 166872 experts copied from the cache, 101717.66 MiB
+2.29.678.219 I llama_moe_cache: large batches: 246264 uploads of uncached experts, 483258.79 MiB
+2.30.349.619 I slot print_timing: id  0 | task 1637 | prompt eval time =    1115.27 ms /    85 tokens (   13.12 ms per token,    76.21 tokens per second)
+2.30.349.624 I slot print_timing: id  0 | task 1637 |        eval time =    1411.96 ms /    39 tokens (   37.16 ms per token,    26.91 tokens per second)
+2.30.387.080 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.962 (> 0.100 thold), f_keep = 0.997
+2.30.387.605 I srv   operator (): checking checkpoint with [11644, 11644] against 11649...
+2.30.399.012 I slot  operator (): id  0 | task 1678 | restored context checkpoint (pos_min = 11644, pos_max = 11644, n_tokens = 11645, n_past = 11645, size = 62.813 MiB)
+2.30.399.079 I slot create_check: id  0 | task 1678 | superseding context checkpoint at n_tokens = 11645
+2.30.421.204 I slot create_check: id  0 | task 1678 | created context checkpoint 6 of 32 (pos_min = 11644, pos_max = 11644, n_tokens = 11645, size = 62.813 MiB)
+2.32.170.145 I slot create_check: id  0 | task 1678 | created context checkpoint 7 of 32 (pos_min = 12101, pos_max = 12101, n_tokens = 12102, size = 62.813 MiB)
+2.32.532.747 I llama_moe_cache: stats after 65000 slot-map copies:
+2.32.532.758 I llama_moe_cache: ubatch <= 8: hits = 331524, misses = 199660 (0 on the CPU), hit rate = 62.41%, uploaded = 366795.68 MiB
+2.32.532.760 I llama_moe_cache: large batches: 171696 experts copied from the cache, 104657.70 MiB
+2.32.532.761 I llama_moe_cache: large batches: 253563 uploads of uncached experts, 495675.40 MiB
+2.33.390.369 I llama_moe_cache: stats after 66000 slot-map copies:
+2.33.390.386 I llama_moe_cache: ubatch <= 8: hits = 337264, misses = 201920 (0 on the CPU), hit rate = 62.55%, uploaded = 370954.56 MiB
+2.33.390.387 I llama_moe_cache: large batches: 171696 experts copied from the cache, 104657.70 MiB
+2.33.390.388 I llama_moe_cache: large batches: 253563 uploads of uncached experts, 495675.40 MiB
+2.33.524.639 I slot print_timing: id  0 | task 1678 | prompt eval time =    1870.96 ms /   461 tokens (    4.06 ms per token,   246.40 tokens per second)
+2.33.524.644 I slot print_timing: id  0 | task 1678 |        eval time =    1266.06 ms /    36 tokens (   36.17 ms per token,    27.64 tokens per second)

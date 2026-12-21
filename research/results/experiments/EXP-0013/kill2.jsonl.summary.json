@@ -1,0 +1,112 @@
+{
+ "by_label": {
+  "warmup": {
+   "n": 1,
+   "read_tokens": 12336,
+   "reused_tokens": 0,
+   "read_s": 16.84,
+   "gen_tokens": 64,
+   "gen_s": 2.704,
+   "other_s": 0.033
+  },
+  "first": {
+   "n": 1,
+   "read_tokens": 5715,
+   "reused_tokens": 0,
+   "read_s": 7.619,
+   "gen_tokens": 57,
+   "gen_s": 2.247,
+   "other_s": 0.06
+  },
+  "append_small": {
+   "n": 18,
+   "read_tokens": 7247,
+   "reused_tokens": 227043,
+   "read_s": 32.27,
+   "gen_tokens": 1289,
+   "gen_s": 52.865,
+   "other_s": 0.54
+  },
+  "append_page": {
+   "n": 1,
+   "read_tokens": 6401,
+   "reused_tokens": 10191,
+   "read_s": 9.116,
+   "gen_tokens": 49,
+   "gen_s": 1.907,
+   "other_s": 0.041
+  },
+  "sub_first": {
+   "n": 1,
+   "read_tokens": 2030,
+   "reused_tokens": 3667,
+   "read_s": 3.046,
+   "gen_tokens": 47,
+   "gen_s": 1.631,
+   "other_s": 0.072
+  },
+  "sub_page": {
+   "n": 1,
+   "read_tokens": 5875,
+   "reused_tokens": 5693,
+   "read_s": 7.133,
+   "gen_tokens": 70,
+   "gen_s": 2.647,
+   "other_s": 0.03
+  },
+  "sub_small": {
+   "n": 2,
+   "read_tokens": 546,
+   "reused_tokens": 23209,
+   "read_s": 2.986,
+   "gen_tokens": 75,
+   "gen_s": 2.678,
+   "other_s": 0.076
+  }
+ },
+ "session": {
+  "n": 24,
+  "read_tokens": 27814,
+  "reused_tokens": 269803,
+  "read_s": 62.171,
+  "gen_tokens": 1587,
+  "gen_s": 63.975,
+  "other_s": 0.818,
+  "read_share": 0.49,
+  "read_tok_s": 447.4,
+  "gen_tok_s": 24.81
+ },
+ "one_ubatch_fit": {
+  "n": 15,
+  "intercept_ms": 1171.8,
+  "ms_per_token": 1.8142,
+  "r2": 0.767
+ },
+ "reread": [],
+ "info": {
+  "requests": "C:/nsys/exp0013/session2_head.jsonl",
+  "url": "http://127.0.0.1:18436",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "seed": 1,
+  "server": null,
+  "server_args": [],
+  "start": {
+   "avail_mib": 11723,
+   "gpu_used_mib": 7006,
+   "gpu_util": 0
+  },
+  "build_info": "b13361-a3fffc31e",
+  "n_ctx": 49152,
+  "loaded": {
+   "avail_mib": 11708,
+   "gpu_used_mib": 7006,
+   "gpu_util": 0
+  },
+  "end": {
+   "avail_mib": 432,
+   "gpu_used_mib": 7078,
+   "gpu_util": 91
+  }
+ }
+}

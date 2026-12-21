@@ -416,8 +416,10 @@ the online pinning with the direct-I/O reader, with the SLRU's fills, since the
 2048 MiB rows plan with ClassLRU); `cache2048-dio` (upstream's direct-I/O reader,
 `LLAMA_MOE_CACHE_DIRECT_IO=1`), `cache2048-pinonline-dio` and with
 `PIN_PROFILE` `cache2048-pinprof-dio` (the reader next to pinned experts; since
-the merge of upstream `0da2b846c`); and `upstream-off` and `upstream-2048` when a
-baseline build is given.
+the merge of upstream `0da2b846c`); `cache2048-pincounts-first` and
+`cache2048-pincounts` (EXP-0013: `LLAMA_MOE_PIN_COUNTS` on a file the script
+removes first, so the first run counts and writes it and the second pins by
+it); and `upstream-off` and `upstream-2048` when a baseline build is given.
 
 **The script exports `GGML_CUDA_REGISTER_HOST=0`** (since EXP-0007), so only the
 rows that set it pin. Since EXP-0008 it sources `moe-bench/env.sh`, which does
@@ -439,7 +441,11 @@ short of that.
 **Reference: all configurations byte-identical.** This is a pass/fail gate, not
 a measurement. Any difference is a bug.
 
-Last run in EXP-0009 (2026-12-15, the hybrid default): 22 of 22 OK,
+Last run in EXP-0013 (2026-12-20, the `LLAMA_MOE_PIN_COUNTS` patch): 24 of
+24 OK, `PIN_PROFILE` set, with the two new rows
+(`experiments/EXP-0013/b3.txt`).
+
+Before it, in EXP-0009 (2026-12-15, the hybrid default): 22 of 22 OK,
 `PIN_PROFILE` set, with the four new rows; the 19 outputs with a counterpart
 are byte-identical to EXP-0008's (`experiments/EXP-0009/b3_correctness_gpu256.txt`).
 
@@ -789,6 +795,38 @@ environment does, and refuses to start beside another llama process.
   request, and `EXP-0010/batches.py` turns them into uploads per request.
 - A read is judged on source text. A prompt of few distinct words uploads
   less than half the bytes and reads 1.8 times as fast (EXP-0010, `words`).
+- **By day the references run beside the arms** (EXP-0011). With the user at
+  the machine, a launch during which the Codey window repaints reads 6 to 30%
+  slower, and three quiet references still differ by 1.9% (read) and 2.1%
+  (generation), against 1.6% and 0.4% at night. `EXP-0011/run.sh` logs the GPU
+  engines of `alpaca.exe` and `codey-gui.exe`, the memory counters and the GPU
+  memory of every process beside each arm, and writes the cache's lines of
+  the `-lv 4` log to `server_<arm>_extract.txt`; `EXP-0011/compare.py
+  --base=<refs> <arms>` compares against the mean of the named references, as
+  a whole and on the requests that ran undisturbed in both, and prints the
+  cache's counters and the memory of each arm.
+- A setting that takes GPU memory needs one launch with the desktop drawing
+  (Finding 18).
+- **Session 2** (EXP-0012): `agent_session.py --session 2 --seed 2` gives a
+  second session of the same shape and fixed prompt on another task and four
+  other source files (66 requests; sha256 in
+  `EXP-0012/session2_info.txt`). It is for a profile or a setting that must
+  hold on a task B8 did not see; B8 itself stays session 1, the same bytes
+  as before. `EXP-0012/run.sh` runs B8 with a pin profile (`own*`, `other*`,
+  `prose*`) beside `ref*` and records session 2's trace (`trace2`);
+  `coverage.py` gives each profile's coverage offline.
+- By day with no window drawing, three references still differed by 4.9%
+  (generation) and 7.6% (reading) on 2026-12-16 12:15 to 13:27 (EXP-0012:
+  43.56, 41.47, 42.34 ms per token; a fourth at 42.36). Use four or more.
+- **At night** four references differed by 1.1% (generation) and 1.9%
+  (reading) on 2026-12-20 22:11 to 23:27 (EXP-0013, a server built from
+  this tree: 41.42, 40.96, 41.25, 41.13 ms per token; 198.8 to 202.5 s of
+  reading). `EXP-0013/run.sh` runs B8 on a server of this tree by default
+  (arms `ref*`, `counts*`, `prof*`, `deploy*` for Codey's binary), also logs
+  the 3D engine of every process beside each arm (`others.py`), and has two
+  arms on session 2: `learn2` records its counts and its trace, `kill2`
+  kills the server after 25 requests as Codey does. `check_counts.py`
+  compares a counts file with a trace.
 
 ### Reference, `b1494-dd13a9889` (`b138db4e0` plus a test-only commit), 2026-12-16
 
@@ -810,6 +848,21 @@ requests, the warm-up left out. Exact rows first.
 | file pages, 4 requests, read s | 39.2 | 38.3 |
 | cut moves, 2 requests, read s | 30.9 | 32.4 |
 | changed system text, read s | 20.0 | 20.9 |
+
+By day, 2026-12-16 10:11 to 11:24, the user at the machine, with `-lv 4` and
+`LLAMA_MOE_CACHE_LOG=1000` (EXP-0011's `ref3`, `ref4`, `ref5`; the Codey window
+on the GPU in 0%, 19% and 0% of the samples):
+
+| | ref3 | ref4 | ref5 |
+|---|---:|---:|---:|
+| read s | 209.7 | 212.6 | 213.6 |
+| generate ms per token | 42.70 | 43.61 | 43.41 |
+| appends of one batch, read s | 105.4 | 107.9 | 107.4 |
+| the 7 long reads, read s | 88.7 | 89.9 | 90.6 |
+
+The counters are the same in all three: hit rate 61.98% over the launch (the
+warm-up included), 1,236.7 GiB by the cache path, 1,223.5 GiB by the batches
+above 32 tokens, 272.6 GiB copied inside the GPU.
 
 Exact counters from the `-lv 4` arms (`lv4b`, warm-up left out): 1,223 GiB
 uploaded by the batches above 32 tokens and 1,235 GiB by the cache path, hit

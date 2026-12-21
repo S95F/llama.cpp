@@ -192,7 +192,40 @@ Recorded explicitly so no document implies these were tested.
   it: read `nvidia-smi` for a few seconds before every run, and
   `Get-Counter '\GPU Engine(*)\Utilization Percentage'` to name the process.
   Never stop it; ask the user. `EXP-0010/run.sh` logs its GPU engines beside
-  every arm; it was at 0.0% through all of EXP-0010's runs.
+  every arm; it was at 0.0% through all of EXP-0010's runs. On 2026-12-20
+  it was running at 21:38 and at no launch from 21:58 on (EXP-0013 ran
+  without it); nothing of the experiment stopped it, and the event log has
+  no crash of it.
+- **The desktop is part of every server benchmark here.** The user works on
+  this machine over Remote Desktop. While the Codey window repaints
+  (`codey-gui` at 2 to 8% of the GPU's 3D engine) a B8 request reads 6 to 30%
+  slower and generates 5 to 15% slower (EXP-0011, six launches); at night
+  with the display asleep there is none of it (EXP-0010). The server's own
+  query at exit finds 314 to 327 MiB of the card free in Codey's
+  configuration. By the per-process counters (`\GPU Process Memory(*)\Dedicated
+  Usage`, one instance per process and adapter) the server has 6,441 MiB
+  committed on the card and the other programs 2,381 MiB, 1,540 of it the
+  `dwm` of the Remote Desktop session (the console session's holds 182): 8.8
+  GiB on a card of 8.2. The machine has two more
+  adapters, the processor's Radeon (39 to 67 MiB in use) and the Remote
+  Display Adapter. Log the GPU
+  engines of `codey-gui.exe` beside every arm (`EXP-0011/run.sh` does), take
+  the baseline from launches it stayed out of, and compare the rest on
+  matched requests (`EXP-0011/compare.py`).
+- **The paging of a B8 launch varies fourfold by day with nothing drawing.**
+  EXP-0012: 6.5 to 13.8 GiB of hard-fault input per session in four launches
+  of one hour, 1.6 to 3.5 in the next four, the Codey window off the GPU in
+  all of them; the references moved 4.9% in generation with it. The cause was
+  not found. `EXP-0012/run.sh` now logs the processes above 500 MiB of
+  private bytes every 30 s beside each launch (outside the repository); it
+  named a compiler beside the one launch that ran 25% slow. At night
+  (EXP-0013, 22:11 to 23:27) nine of ten launches had 0.8 to 2.8 GiB and
+  one 4.7, the one during which a second desktop session opened; the
+  references were 1.1% apart in generation.
+- **A sampler started with `&` in the Bash tool may outlive `kill $!`.** An
+  `nvidia-smi -l 2` from the machine check of EXP-0011 ran for 56 minutes
+  beside its first six launches. After a check, look with `tasklist` and stop
+  a leftover by its Windows process id.
 - **Codey's server leaves this machine almost no RAM.** With 16.3 GiB available
   before the launch, a B8 session ran at a median of 0.5 to 0.6 GiB available
   (EXP-0010). The driver also moves other programs' GPU memory out when the
