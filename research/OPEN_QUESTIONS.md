@@ -20,9 +20,9 @@ the gains follow that order.
 (`LLAMA_MOE_PIN_COUNTS`), and the counts of session 2 give what its trace
 gives: -4.7% against -4.4% on B8.
 
-**Still to settle:** a profile of real Codey work. With the variable set for
-Codey (the user's decision), the counts file after some days of use is that
-profile: one launch of B8 on a copy of it gives its gain, and
+**Still to settle:** a profile of real Codey work. The variable is
+set for Codey since 2026-12-21, so the counts file after some days of use is
+that profile: one launch of B8 on a copy of it gives its gain, and
 `EXP-0012/coverage.py` with a reader of the counts format gives its coverage
 on B8 offline. Whether the coverage gives the gain as a number and not only
 an order needs references closer than a day's 4.9%; at night they were 1.1%
@@ -43,8 +43,16 @@ adds one test of an empty string per expert copy (level 2), which is not
 0.8% of a token; a difference between two builds could be. With equal
 builds, one launch of five is the fastest one time in five.
 
+**From Codey's speed log, 2026-12-21 (level 1, not B8):** the new build
+(`0be1facff`), the one before it (`dd13a9889`) and the new one again, two
+passes each on the same prompts with the variable unset: every column agrees
+within the spread between passes, which reaches 5% and more. No sign that the
+new build is slower, but not fine enough to see 1%.
+
 **To settle:** four launches each of `deploy*` and `ref*`, interleaved and
-mirrored (`EXP-0013/run.sh`), at night. That shows a difference of 1%.
+mirrored (`EXP-0013/run.sh`), at night. That shows a difference of 1%. Codey's
+deploy folder holds the new build since 2026-12-21, so the `deploy*` arm takes
+the old one from `C:/code/llama.cpp-moe-bin-dd13a9889`.
 
 **Why it matters:** it decides whether the patch is free when it is off.
 With the counts on, the new build generated 3.9% faster than the deploy

@@ -242,8 +242,9 @@ Recorded explicitly so no document implies these were tested.
   The 2026-10-31 fetch worked, and the merge to `a91eab67d` (`2ca33f0d7`, 120
   upstream commits) was done in-session at the user's request.
 - **`GGML_CUDA_REGISTER_HOST=1` is set in the user's environment** (Windows User
-  scope, `HKCU\Environment`, which was last written 2026-10-24 17:49 -06:00,
-  before EXP-0001), and it is the only `LLAMA`/`GGML` variable set there. Every
+  scope, `HKCU\Environment`, last written 2026-10-24 17:49 -06:00 when EXP-0007
+  looked, so before EXP-0001), and it is the only `LLAMA`/`GGML` variable set
+  there. Every
   process that does not set it pins host experts: at the default cap, in
   address order, whenever the MoE cache is on. Found by EXP-0007's pre-run
   review. EXP-0004 to EXP-0007's timed harnesses set it explicitly for every arm.
@@ -252,5 +253,15 @@ Recorded explicitly so no document implies these were tested.
   not set it, so they most likely ran pinned. Their processes' environments
   were not recorded, so this is not certain. Set it explicitly, or unset it, in
   every harness.
+- **`LLAMA_MOE_PIN_COUNTS` belongs to Codey's server alone.** It was in the user
+  environment from 2026-12-21 to 2026-12-22, where every MoE run with
+  registration on that did not clear it could add to Codey's live counts file,
+  or replace it when the model differs. It is now in the `env` of the
+  `qwen3.6-35b` entry of `C:/code/codey-user.config.json` (Codey reads that field
+  since its commit `7bea233`; an older Codey ignores it and the server pins in
+  address order). A program started before the change, and every shell started
+  from it, holds the old value until it restarts. `moe-bench/env.sh` clears it;
+  `run-bench.sh` and the merge check's `check.sh` do not source that file, so
+  unset the variable before them.
 - **Only one MoE model.** No second MoE architecture, expert count, or
   quantization has been tested.

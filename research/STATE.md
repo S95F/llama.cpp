@@ -6,13 +6,13 @@ Restart checkpoint. Read this first in every session.
 |---|---|
 | Status | `COMPLETE` - iteration 13 complete on 2026-12-20; iteration 14 not started. Iterations 11, 12 and 13 were committed on 2026-12-21, on the user's word |
 | Iteration | 13 (EXP-0013) complete |
-| Experiment ID | EXP-0013 (R32: the server keeps its own pin profile, `LLAMA_MOE_PIN_COUNTS`), **Adopt**; the new build and the variable proposed for Codey, not applied |
-| Phase | idle; the next `go` starts iteration 14. Open with the user: the new build and the variable for Codey |
+| Experiment ID | EXP-0013 (R32: the server keeps its own pin profile, `LLAMA_MOE_PIN_COUNTS`), **Adopt**; the new build and the variable are live in Codey since 2026-12-21 |
+| Phase | idle; the next `go` starts iteration 14 |
 | Branch | `moe-gpu-optimize` |
 | Last code commit | the EXP-0013 commit (iteration 13: `LLAMA_MOE_PIN_COUNTS` in `src/llama-moe-cache.cpp`), on the EXP-0012 commit. Before it: the EXP-0009 commit (iteration 9) |
 | Upstream base | `0da2b846c`, merged 2026-12-14 (was `08cd108a1` via `f57909ecf`); the router did not move, B1's `cddaa915a` references and the four traces stand |
-| Build | `llama.dll`, `llama-server` and `llama-completion` rebuilt 2026-12-20 21:35 local from the tree of the EXP-0013 commit before it was committed (`a3fffc31e` plus the patch; build 13361, MSVC 19.29); `llama-bench.exe` is from 2026-12-14 and loads the new `llama.dll`. Codey's deploy binary (`C:/code/llama.cpp-moe-bin/llama-server.exe`, `b1494-dd13a9889`) is unchanged and does not have the patch |
-| Tree | clean after the commits of EXP-0011, EXP-0012 and EXP-0013, one each on `a3fffc31e` (EXP-0010): the record and results of EXP-0011; those of EXP-0012 with `moe-bench/agent_session.py` (session 2); those of EXP-0013 with `src/llama-moe-cache.cpp` (`LLAMA_MOE_PIN_COUNTS`), `moe-bench/env.sh` and `moe-bench/check-correctness.sh` (two B3 rows). The shared files of `research/` for all three iterations are in the EXP-0013 commit |
+| Build | `llama.dll`, `llama-server` and `llama-completion` rebuilt 2026-12-20 21:35 local from the tree of the EXP-0013 commit before it was committed (`a3fffc31e` plus the patch; build 13361, MSVC 19.29); `llama-bench.exe` is from 2026-12-14 and loads the new `llama.dll`. Codey's deploy binary (`C:/code/llama.cpp-moe-bin/llama-server.exe`) is `b1498-0be1facff` since 2026-12-21 07:46: `683d57ca0` plus a test-only commit, so it has the patch. The one before it (`b1494-dd13a9889`) is kept in `C:/code/llama.cpp-moe-bin-dd13a9889` |
+| Tree | clean after the commits of EXP-0011, EXP-0012 and EXP-0013, one each on `a3fffc31e` (EXP-0010): the record and results of EXP-0011; those of EXP-0012 with `moe-bench/agent_session.py` (session 2); those of EXP-0013 with `src/llama-moe-cache.cpp` (`LLAMA_MOE_PIN_COUNTS`), `moe-bench/env.sh` and `moe-bench/check-correctness.sh` (two B3 rows). The shared files of `research/` for all three iterations are in the EXP-0013 commit. On 2026-12-22 the notes were corrected for what Codey runs, with `docs/moe-cache.md` and the `deploy` path of `EXP-0013/run.sh`; no code changed |
 
 ## Last completed iteration
 
@@ -42,8 +42,9 @@ B3, a learning launch, a kill test and ten timed launches of B8 at night on a
   (generation) and 0.5% (reading) under the fastest of the four references
   of the new build. One launch; not settled either way (Q31). Against that
   launch the counts still generate 3.9% faster.
-- **Proposed to the user, not applied:** the new build in place of the
-  deploy binary and `LLAMA_MOE_PIN_COUNTS` in the user environment.
+- **Applied for Codey on 2026-12-21:** the new build in place of the deploy
+  binary, and `LLAMA_MOE_PIN_COUNTS`. The variable was in the user environment
+  at first and is in the `env` of Codey's server entry since 2026-12-22.
 - Deviations, all in the record: paused once at the game check (the user
   said `go`); H2 judged by the trace because the server's log at `-lv 4`
   has no debug line of the library; the kill fell in the second save
@@ -73,9 +74,9 @@ Codey's was changed.
   on B8 for the three profiles, 41.8% by default. The order held in every
   reading; the rule's numbers are not shown to its 1.5 points, because the
   references were 4.9% apart.
-- **Proposed to the user, not applied:** a profile of Codey's own traffic
-  (one session traced with `LLAMA_MOE_CACHE_TRACE`), then the variable in
-  the server's environment. R32 would make the server keep its own profile.
+- **Proposed to the user, then replaced by R32 (EXP-0013):** a profile of
+  Codey's own traffic (one session traced with `LLAMA_MOE_CACHE_TRACE`). The
+  server now keeps its own profile.
 - **The day's spread was twice EXP-0011's** with no window drawing: the
   first four launches paged two to four times as much as the later ones,
   cause not found. Deviations, all in the record: five launches added after
@@ -108,8 +109,7 @@ at the machine. No llama.cpp file changed, and nothing of Codey's was changed.
   (noise); online pinning 1 to 4% of generation for 5 to 13 s more on the
   first read; a pin cap of 10,240 MiB reads +5.0% and generation +4.8%.
 - **`--cache-ram 2048`** keeps both restores and 1.8 GiB less private memory,
-  with no change in time: proposed to the user for Codey's server arguments,
-  not applied.
+  with no change in time: in Codey's server arguments since 2026-12-21.
 - **The desktop is in every measurement by day.** A repainting Codey window
   costs a request 6 to 30% of its reading at the usual settings. The plan's baseline (first
   and last launch) broke on it; the baseline became three later quiet
@@ -367,15 +367,18 @@ Choose iteration 14 from ROADMAP's Codey track, judged on B8 against
 references run beside the arms (`EXP-0013/run.sh ref<n>`, `compare.py`),
 four references or more, at night if the effect is under 3%:
 
-- **R32 for Codey (the user's decision, ask first):** the new build copied
-  to `C:/code/llama.cpp-moe-bin` (keep the present binaries beside it), and
-  `LLAMA_MOE_PIN_COUNTS=<file>` in the user environment. Neither is done.
-  The first server start then pins as today; the gain starts at the second.
+- **R32 for Codey is done (2026-12-21):** Codey runs the new build with
+  `--cache-ram 2048` and the counts file
+  `C:/code/Codey/models/qwen3.6-35b/moe-pin-counts.txt`. The variable is in
+  the `env` of the `qwen3.6-35b` entry of `C:/code/codey-user.config.json`,
+  not in the user environment, so that no other program writes to the file.
+  Runs on real counts use a copy of it.
 - **Q31 (70 minutes, no user needed):** four launches each of `deploy*` and
   `ref*`, interleaved and mirrored, at night: is the new build as fast as
-  the deploy binary with the variable unset.
-- **Q29's last step:** after some days of Codey with the variable set, the
-  counts file is a profile of real work. A launch of B8 on a copy of it
+  the one before it with the variable unset. Codey's own comparison on
+  2026-12-21 showed no difference (OPEN_QUESTIONS.md), so this is not urgent.
+- **Q29's last step:** Codey has run with the variable set since 2026-12-21,
+  so the counts file becomes a profile of real work. A launch of B8 on a copy of it
   gives its gain; `EXP-0012/coverage.py` needs a reader of the counts
   format to give its coverage offline.
 - **Q28 / R30 (needs the user, may be the largest):** what of the card the

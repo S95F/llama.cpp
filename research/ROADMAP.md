@@ -5,8 +5,8 @@ followed blindly. Each item carries an estimate of gain, complexity, risk and
 cost, and names the evidence that motivates it.
 
 Last reprioritized: 2026-12-20, after EXP-0013: the Codey track comes first,
-in the order R32 for Codey (the user's decision) with Q31, R30 (Q28), R26,
-R27. Priorities 1 to 4 keep their order of 2026-11-01 behind it.
+in the order Q31, R30 (Q28), R26, R27 (R32 is live in Codey since
+2026-12-21). Priorities 1 to 4 keep their order of 2026-11-01 behind it.
 
 **What EXP-0013 changed.** R32 is built and holds: with
 `LLAMA_MOE_PIN_COUNTS=<file>` the server counts the experts its small batches
@@ -14,8 +14,8 @@ select, saves the counts while it runs (Codey kills its server, so nothing
 is written at exit) and pins by them at the next load. On another session's
 counts B8 generates 4.7% faster per token, as with a recorded trace (4.4%),
 at no cost that shows; the counts are exact and survive a hard kill (Finding
-21). The manual step of R31 is gone. What is left is the user's: the new
-build and the variable for Codey. One launch of the deploy binary was a
+21). The manual step of R31 is gone. Codey has run the new build with the
+variable since 2026-12-21. One launch of the deploy binary was a
 little faster than every reference of the new build, which one launch cannot
 settle (Q31). At night four references were 1.1% apart, a quarter of the
 day's spread: effects under 3% should be measured then.
@@ -266,7 +266,7 @@ Judged on B8 (BENCHMARKS.md), against references run beside the arms
 | Complexity | None for the arms. Adopted ones become Codey's arguments or user environment, then arguments in place of variables. |
 | Risk | RAM for (d), VRAM for (c): the card peaked at 7.5 to 7.6 of 8.19 GiB. B3 has no row at `-ub 4096`. |
 | Cost | Low: 8.5 minutes an arm. |
-| Status | **Done in EXP-0011: Reject** as a source of speed. (a) fails for the prefetch (-1.5%, noise) and holds for online pinning in one launch of three (1 to 4% of generation, 5 to 13 s more on the first read); a file profile of the session's own trace gives -6.1% in one quiet launch of two (R31). (b) keeps both restores and frees 1.8 GiB of private memory, but the available RAM does not rise and no time changes: `--cache-ram 2048` is proposed for Codey for memory only. (c) reads long prompts 23 to 29% faster and does not fit: 0 MiB free, a collapse when the desktop drew; with the cache cut by 512 MiB the sum is -0.9%. (d) is reversed: reads +5.0%, generation +4.8%. |
+| Status | **Done in EXP-0011: Reject** as a source of speed. (a) fails for the prefetch (-1.5%, noise) and holds for online pinning in one launch of three (1 to 4% of generation, 5 to 13 s more on the first read); a file profile of the session's own trace gives -6.1% in one quiet launch of two (R31). (b) keeps both restores and frees 1.8 GiB of private memory, but the available RAM does not rise and no time changes: `--cache-ram 2048` was proposed for Codey for memory only, and is in its arguments since 2026-12-21. (c) reads long prompts 23 to 29% faster and does not fit: 0 MiB free, a collapse when the desktop drew; with the cache cut by 512 MiB the sum is -0.9%. (d) is reversed: reads +5.0%, generation +4.8%. |
 
 ### R30 - Give the server more of the card (Q28)
 
@@ -303,7 +303,7 @@ Judged on B8 (BENCHMARKS.md), against references run beside the arms
 | Complexity | Low to moderate: online pinning already counts selections; add a file of 10,240 counts beside the model or at a path from an argument, written at exit and merged with decay at the load. A server argument, since Codey passes arguments only. |
 | Risk | A profile of one kind of work pinned for another: prose's profile still did not lose to the default in three launches. A stale file after the model changes: key it by the model's size and expert shape. |
 | Cost | Moderate: a patch to `src/llama-moe-cache.cpp` and the argument parser, B3 for the new path, 8 launches. |
-| Status | **Done in EXP-0013: Adopt** (the patch). As built: a variable, `LLAMA_MOE_PIN_COUNTS`, not an argument; saved every 1,024 small batches and at teardown, not only at exit, because Codey stops its server with a hard kill; no decay; the file is checked by each layer's expert count and bytes. Generation -4.7% per token with the counts of session 2 (-4.2, -4.9, -4.9), -4.4% with session 2's trace as the profile, reads -0.3%. The comparison with B8's own trace named above was not run: the experiment fixed the comparison with the same session's trace instead (0.2 points apart). Left: the new build and the variable for Codey (the user's), Q31, and a decay if Codey's work turns out to shift (not justified yet). |
+| Status | **Done in EXP-0013: Adopt** (the patch). As built: a variable, `LLAMA_MOE_PIN_COUNTS`, not an argument; saved every 1,024 small batches and at teardown, not only at exit, because Codey stops its server with a hard kill; no decay; the file is checked by each layer's expert count and bytes. Generation -4.7% per token with the counts of session 2 (-4.2, -4.9, -4.9), -4.4% with session 2's trace as the profile, reads -0.3%. The comparison with B8's own trace named above was not run: the experiment fixed the comparison with the same session's trace instead (0.2 points apart). Live in Codey since 2026-12-21. Left: Q31, and a decay if Codey's work turns out to shift (not justified yet). |
 
 ### R26 - Stop reading the same tokens again
 

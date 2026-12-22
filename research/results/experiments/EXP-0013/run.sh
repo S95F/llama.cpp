@@ -6,7 +6,7 @@
 #   ref*      B8, no pin variable
 #   counts*   B8 with LLAMA_MOE_PIN_COUNTS on a fresh copy of the seed
 #   prof*     B8 with LLAMA_MOE_PIN_PROFILE on learn2's trace
-#   deploy*   B8 on Codey's deploy binary, no pin variable
+#   deploy*   B8 on the binary that Codey ran until 2026-12-21 (b1494-dd13a9889), no pin variable
 # Logs and samplers as in EXP-0012/run.sh. Codey's own server must be stopped.
 #
 #   ./research/results/experiments/EXP-0013/run.sh arm [arm ...]
@@ -21,7 +21,7 @@ unset LLAMA_MOE_CACHE_DIRECT_IO
 export LLAMA_MOE_CACHE_LOG=1000
 
 SERVER=${SERVER:-C:/code/llama.cpp-fork/build/bin/llama-server.exe}
-DEPLOY=C:/code/llama.cpp-moe-bin/llama-server.exe
+DEPLOY=C:/code/llama.cpp-moe-bin-dd13a9889/llama-server.exe
 MODEL=${MODEL:-C:/code/Codey/models/qwen3.6-35b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf}
 DIR=research/results/experiments/EXP-0013
 REF=research/results/experiments/EXP-0010
